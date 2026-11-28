@@ -163,6 +163,14 @@ def validate_dispatch_request(adapter: dict, task: dict, ref: str) -> dict:
     supplied = task.get("input")
     if not isinstance(supplied, dict):
         raise ValueError("workflow task input must be an object")
+    metadata_fields = workflow.get("task_metadata_fields", [])
+    if (not isinstance(metadata_fields, list)
+            or any(not isinstance(name, str) or not name for name in metadata_fields)
+            or len(metadata_fields) != len(set(metadata_fields))):
+        raise ValueError("workflow task_metadata_fields must be a unique array of non-empty names")
+    if set(metadata_fields) & {item.get("name") for item in workflow.get("inputs", []) if isinstance(item, dict)}:
+        raise ValueError("workflow task metadata fields cannot also be dispatch inputs")
+    dispatch_supplied = {name: value for name, value in supplied.items() if name not in metadata_fields}
     declared = workflow.get("inputs")
     if not isinstance(declared, list):
         raise ValueError("workflow input contract is missing")
@@ -171,10 +179,10 @@ def validate_dispatch_request(adapter: dict, task: dict, ref: str) -> dict:
         raise ValueError("workflow must declare a unique automation_task_id correlation input")
     if "automation_task_id" in supplied:
         raise ValueError("automation_task_id is reserved and cannot be supplied by the caller")
-    unknown = sorted(set(supplied) - set(by_name))
+    unknown = sorted(set(dispatch_supplied) - set(by_name))
     if unknown:
         raise ValueError("unsupported workflow input(s): " + ", ".join(unknown))
-    inputs = dict(supplied)
+    inputs = dict(dispatch_supplied)
     inputs["automation_task_id"] = f"{task_id}-a{correlation_attempt}"
     for name, spec in by_name.items():
         value = inputs.get(name)

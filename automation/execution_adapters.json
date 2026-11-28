@@ -1555,6 +1555,11 @@
         ],
         "caller_permissions_required": [
           "actions:write"
+        ],
+        "task_metadata_fields": [
+          "source_assessment_cursor_sha256",
+          "source_assessment_discovery_fingerprint",
+          "source_assessment_pending_count"
         ]
       },
       "timeout_seconds": 30,
