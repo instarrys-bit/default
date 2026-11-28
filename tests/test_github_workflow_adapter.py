@@ -100,6 +100,33 @@ class WorkflowAdapterTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not allowlisted"):
             validate_dispatch_request(self.adapter, self.task, "feature")
 
+    def test_task_metadata_is_retained_in_queue_but_not_sent_to_workflow(self):
+        self.adapter["workflow"]["task_metadata_fields"] = [
+            "source_assessment_cursor_sha256",
+            "source_assessment_discovery_fingerprint",
+            "source_assessment_pending_count",
+        ]
+        task = dict(self.task, input={
+            "domains": "example.com",
+            "source_assessment_cursor_sha256": "b" * 64,
+            "source_assessment_discovery_fingerprint": "c" * 64,
+            "source_assessment_pending_count": 47987,
+        })
+        inputs = validate_dispatch_request(self.adapter, task, "main")
+        self.assertEqual(inputs["domains"], "example.com")
+        self.assertNotIn("source_assessment_cursor_sha256", inputs)
+        self.assertNotIn("source_assessment_discovery_fingerprint", inputs)
+        self.assertNotIn("source_assessment_pending_count", inputs)
+        self.assertIn("source_assessment_cursor_sha256", task["input"])
+
+    def test_rejects_duplicate_or_dispatch_overlapping_task_metadata_fields(self):
+        self.adapter["workflow"]["task_metadata_fields"] = ["domains", "domains"]
+        with self.assertRaisesRegex(ValueError, "unique array"):
+            validate_dispatch_request(self.adapter, self.task, "main")
+        self.adapter["workflow"]["task_metadata_fields"] = ["domains"]
+        with self.assertRaisesRegex(ValueError, "cannot also be dispatch inputs"):
+            validate_dispatch_request(self.adapter, self.task, "main")
+
     def test_rejects_missing_required_unknown_and_reserved_inputs(self):
         with self.assertRaisesRegex(ValueError, "required workflow input"):
             validate_dispatch_request(self.adapter, dict(self.task, input={}), "main")
