@@ -3,49 +3,49 @@
   "format": "jsonl-gzip-shards-v1",
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
-  "record_count": 50091,
-  "total_shard_bytes": 10847047,
-  "total_document_bytes": 10848399,
+  "record_count": 50094,
+  "total_shard_bytes": 13019504,
+  "total_document_bytes": 13020853,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-f0bfeb7b950fe1a1-fb3461a1cc",
+  "shard_directory": "source_candidate_registry.json.parts-185e06039a3e2902-ec71836e6d",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-11-28T11:37:28.763441+00:00",
+    "updated_at": "2026-11-28T16:32:13.848292+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46139293248",
-      "workflow_head_sha": "5abd888a8a6406ab2755f85b75ae1b5bf075f8a3",
-      "artifact_sha256": "639a90763cf9f31d295f0e71ad6808e93ddb17b90727b076e02c4cfcdb8bbd73",
+      "workflow_run_id": "46164271609",
+      "workflow_head_sha": "27eb5cd11608e59e497a7d2eaab018ae9746be2c",
+      "artifact_sha256": "a530d5f33249e03ee7f60c15960443c77f1eb535bfe9ea9f555fb7bc88b24af0",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-11-28T11:37:28.763441+00:00"
+      "recorded_at": "2026-11-28T16:32:13.848292+00:00"
     },
-    "repository_count": 1787,
-    "source_file_count": 48304,
-    "pending_assessment_count": 47987,
-    "discovery_fingerprint": "18bf5ae03a98ab7f9119e0f47e28c3892897e379b409230e6181c14ef3a9909a",
+    "repository_count": 1789,
+    "source_file_count": 48305,
+    "pending_assessment_count": 47911,
+    "discovery_fingerprint": "1cc0fa8aec336b262ab207590acef6869a239b31783cb17a9144d25c13f45390",
     "latest_assessment": {
-      "workflow_run_id": "46139293248",
-      "updated_at": "2026-11-28T11:37:28.763441+00:00",
+      "workflow_run_id": "46164271609",
+      "updated_at": "2026-11-28T16:32:13.848292+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 84,
-      "next_cursor_url": "https://raw.githubusercontent.com/Hsiao0427/shadowrocket-rules/main/PlayStation.list",
-      "batch_id": "2026-11-28T11:28:48.275851+00:00",
-      "candidate_url_count": 36686
+      "persisted_success_count": 92,
+      "next_cursor_url": "https://raw.githubusercontent.com/aklover00/aklover00.github.io/main/Banlist.conf",
+      "batch_id": "2026-11-28T16:24:30.883624+00:00",
+      "candidate_url_count": 36619
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
     "schema_version": 2,
     "storage_format": "typed-jsonl-shards-v1",
-    "record_count": 50091
+    "record_count": 50094
   },
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
-      "records": 50091,
-      "bytes": 10847047,
-      "sha256": "82fb1fcff37e25541144374622c9c92aa1705fc6bbb269e4189f2d529c3b4c64",
-      "uncompressed_bytes": 56893030
+      "records": 50094,
+      "bytes": 13019504,
+      "sha256": "8313d54b7a7e123a7c29a3fa3e14a457214cae665db59948e3d1b97a6f22762c",
+      "uncompressed_bytes": 60957213
     }
   ]
 }

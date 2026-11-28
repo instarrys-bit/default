@@ -255,7 +255,7 @@
         "zakird/crux-top-lists"
       ],
       "status": "STALE_QUARANTINED",
-      "error": "hagezi-domains-pro source drift exceeds automatic safety limit: 56849 added + 40189 removed = 97038; limit 22263",
+      "error": "hagezi-domains-pro source drift exceeds automatic safety limit: 56951 added + 40979 removed = 97930; limit 22263",
       "pending_confirmations": 1,
       "new_entries": 0,
       "removed_entries": 0,
@@ -320,26 +320,26 @@
   "lineage_not_fully_verified_sources": 13,
   "source_candidate_summary": {
     "DIRECT": {
-      "candidate_publishers": 1,
-      "eligible_publishers": 0,
-      "independent_eligible_groups": 0,
-      "candidate_files": 1,
+      "candidate_publishers": 3,
+      "eligible_publishers": 2,
+      "independent_eligible_groups": 2,
+      "candidate_files": 3,
       "cross_policy_conflict_count": 2,
-      "activation_ready": false
+      "activation_ready": true
     },
     "PROXY": {
-      "candidate_publishers": 6,
-      "eligible_publishers": 2,
+      "candidate_publishers": 8,
+      "eligible_publishers": 4,
       "independent_eligible_groups": 1,
-      "candidate_files": 6,
+      "candidate_files": 8,
       "cross_policy_conflict_count": 2,
       "activation_ready": false
     },
     "REJECT": {
-      "candidate_publishers": 16,
-      "eligible_publishers": 8,
-      "independent_eligible_groups": 8,
-      "candidate_files": 16,
+      "candidate_publishers": 18,
+      "eligible_publishers": 9,
+      "independent_eligible_groups": 9,
+      "candidate_files": 18,
       "cross_policy_conflict_count": 2,
       "activation_ready": true
     }
@@ -361,7 +361,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L556: DOMAIN-SUFFIX,51.la,REJECT [REJECT]",
+      "config_rule": "L561: DOMAIN-SUFFIX,51.la,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -371,7 +371,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L409: DOMAIN-SUFFIX,adcolony.com,REJECT [REJECT]",
+      "config_rule": "L414: DOMAIN-SUFFIX,adcolony.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -381,7 +381,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L461: DOMAIN-SUFFIX,adjust.com,REJECT [REJECT]",
+      "config_rule": "L466: DOMAIN-SUFFIX,adjust.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -391,7 +391,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L462: DOMAIN-SUFFIX,airpr.com,REJECT [REJECT]",
+      "config_rule": "L467: DOMAIN-SUFFIX,airpr.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -401,7 +401,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L504: DOMAIN-SUFFIX,appboy.com,REJECT [REJECT]",
+      "config_rule": "L509: DOMAIN-SUFFIX,appboy.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -411,7 +411,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L505: DOMAIN-SUFFIX,appier.net,REJECT [REJECT]",
+      "config_rule": "L510: DOMAIN-SUFFIX,appier.net,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -421,7 +421,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L506: DOMAIN-SUFFIX,applifier.com,REJECT [REJECT]",
+      "config_rule": "L511: DOMAIN-SUFFIX,applifier.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -431,7 +431,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L414: DOMAIN-SUFFIX,applovin.com,REJECT [REJECT]",
+      "config_rule": "L419: DOMAIN-SUFFIX,applovin.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -441,7 +441,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L507: DOMAIN-SUFFIX,appsflyer.com,REJECT [REJECT]",
+      "config_rule": "L512: DOMAIN-SUFFIX,appsflyer.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -451,7 +451,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L508: DOMAIN-SUFFIX,connexity.net,REJECT [REJECT]",
+      "config_rule": "L513: DOMAIN-SUFFIX,connexity.net,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -461,7 +461,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L466: DOMAIN-SUFFIX,effirst.com,REJECT [REJECT]",
+      "config_rule": "L471: DOMAIN-SUFFIX,effirst.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -471,7 +471,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L423: DOMAIN-SUFFIX,hyprmx.com,REJECT [REJECT]",
+      "config_rule": "L428: DOMAIN-SUFFIX,hyprmx.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -481,7 +481,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L426: DOMAIN-SUFFIX,inmobicdn.net,REJECT [REJECT]",
+      "config_rule": "L431: DOMAIN-SUFFIX,inmobicdn.net,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -491,7 +491,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L428: DOMAIN-SUFFIX,inner-active.mobi,REJECT [REJECT]",
+      "config_rule": "L433: DOMAIN-SUFFIX,inner-active.mobi,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -501,7 +501,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L471: DOMAIN-SUFFIX,kochava.com,REJECT [REJECT]",
+      "config_rule": "L476: DOMAIN-SUFFIX,kochava.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -511,7 +511,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L435: DOMAIN-SUFFIX,mintegral.com,REJECT [REJECT]",
+      "config_rule": "L440: DOMAIN-SUFFIX,mintegral.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -521,7 +521,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L515: DOMAIN-SUFFIX,moat.com,REJECT [REJECT]",
+      "config_rule": "L520: DOMAIN-SUFFIX,moat.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -531,7 +531,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L438: DOMAIN-SUFFIX,moatads.com,REJECT [REJECT]",
+      "config_rule": "L443: DOMAIN-SUFFIX,moatads.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -541,7 +541,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L440: DOMAIN-SUFFIX,omappapi.com,REJECT [REJECT]",
+      "config_rule": "L445: DOMAIN-SUFFIX,omappapi.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -551,7 +551,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L441: DOMAIN-SUFFIX,openx.net,REJECT [REJECT]",
+      "config_rule": "L446: DOMAIN-SUFFIX,openx.net,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -561,7 +561,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L518: DOMAIN-SUFFIX,optimix.asia,REJECT [REJECT]",
+      "config_rule": "L523: DOMAIN-SUFFIX,optimix.asia,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -571,7 +571,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L442: DOMAIN-SUFFIX,pubmatic.com,REJECT [REJECT]",
+      "config_rule": "L447: DOMAIN-SUFFIX,pubmatic.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -581,7 +581,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L481: DOMAIN-SUFFIX,quantcount.com,REJECT [REJECT]",
+      "config_rule": "L486: DOMAIN-SUFFIX,quantcount.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -591,7 +591,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L522: DOMAIN-SUFFIX,quantserve.com,REJECT [REJECT]",
+      "config_rule": "L527: DOMAIN-SUFFIX,quantserve.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -601,7 +601,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L484: DOMAIN-SUFFIX,segment.io,REJECT [REJECT]",
+      "config_rule": "L489: DOMAIN-SUFFIX,segment.io,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -611,7 +611,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L443: DOMAIN-SUFFIX,smartadserver.com,REJECT [REJECT]",
+      "config_rule": "L448: DOMAIN-SUFFIX,smartadserver.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -621,7 +621,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L445: DOMAIN-SUFFIX,supersonic.com,REJECT [REJECT]",
+      "config_rule": "L450: DOMAIN-SUFFIX,supersonic.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -631,7 +631,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L486: DOMAIN-SUFFIX,talkingdata.net,REJECT [REJECT]",
+      "config_rule": "L491: DOMAIN-SUFFIX,talkingdata.net,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -641,7 +641,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L448: DOMAIN-SUFFIX,tapjoy.com,REJECT [REJECT]",
+      "config_rule": "L453: DOMAIN-SUFFIX,tapjoy.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -651,7 +651,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L449: DOMAIN-SUFFIX,tapjoyads.com,REJECT [REJECT]",
+      "config_rule": "L454: DOMAIN-SUFFIX,tapjoyads.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -661,7 +661,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L527: DOMAIN-SUFFIX,tellapart.com,REJECT [REJECT]",
+      "config_rule": "L532: DOMAIN-SUFFIX,tellapart.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -671,7 +671,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L335: DOMAIN,track.tenjin.com,REJECT [REJECT]",
+      "config_rule": "L340: DOMAIN,track.tenjin.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -681,7 +681,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L379: DOMAIN,track.tenjin.io,REJECT [REJECT]",
+      "config_rule": "L384: DOMAIN,track.tenjin.io,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -691,7 +691,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L450: DOMAIN-SUFFIX,trafficjunky.net,REJECT [REJECT]",
+      "config_rule": "L455: DOMAIN-SUFFIX,trafficjunky.net,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -701,7 +701,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L453: DOMAIN-SUFFIX,unimhk.com,REJECT [REJECT]",
+      "config_rule": "L458: DOMAIN-SUFFIX,unimhk.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -711,7 +711,7 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L529: DOMAIN-SUFFIX,vungle.com,REJECT [REJECT]",
+      "config_rule": "L534: DOMAIN-SUFFIX,vungle.com,REJECT [REJECT]",
       "effective_config_policy": null
     },
     {
@@ -721,43 +721,31 @@
       "status": "CONFLICT",
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "config_line": null,
-      "config_rule": "L537: DOMAIN-SUFFIX,yoyi.tv,REJECT [REJECT]",
+      "config_rule": "L542: DOMAIN-SUFFIX,yoyi.tv,REJECT [REJECT]",
       "effective_config_policy": null
     }
   ],
   "pending_queue": "rulesets/pending_queue.json",
   "rule_lifecycle": {
     "DIRECT": {
-      "previous_count": 137,
+      "previous_count": 145,
       "current_count": 145,
-      "added_count": 8,
+      "added_count": 0,
       "removed_count": 0,
-      "previous_sha256": "7de3eaef281a559a5f16878a0bdcc6b69b933f5eb6ba23ad00753ebdf0a2e09e",
+      "previous_sha256": "4ffbbec5b2a039c1563c87d96efe28cfcf718f0b5560ea18936cfa7d74f45ed2",
       "current_sha256": "4ffbbec5b2a039c1563c87d96efe28cfcf718f0b5560ea18936cfa7d74f45ed2",
-      "added_sample": [
-        "DOMAIN,cn.download.nvidia.com",
-        "DOMAIN,gstore.val.manlaxy.com",
-        "DOMAIN-SUFFIX,focuschina.com",
-        "DOMAIN-SUFFIX,gcloudsvcs.com",
-        "DOMAIN-SUFFIX,made-in-china.com",
-        "DOMAIN-SUFFIX,micstatic.com",
-        "DOMAIN-SUFFIX,trademessenger.com",
-        "DOMAIN-SUFFIX,vemic.com"
-      ],
+      "added_sample": [],
       "removed_sample": [],
       "baseline_initialized": false
     },
     "PROXY": {
-      "previous_count": 3281,
+      "previous_count": 3283,
       "current_count": 3283,
-      "added_count": 2,
+      "added_count": 0,
       "removed_count": 0,
-      "previous_sha256": "976ae76aa9848aba51b3923d679299877e7e50c9a5f5260095e2dcefe9f910f5",
+      "previous_sha256": "f88f61bb789dd0a1c242827181274f47086e8aacff45d0a72f93d0ef94b4a240",
       "current_sha256": "f88f61bb789dd0a1c242827181274f47086e8aacff45d0a72f93d0ef94b4a240",
-      "added_sample": [
-        "DOMAIN-SUFFIX,danmakus.com",
-        "DOMAIN-SUFFIX,spacedesk.net"
-      ],
+      "added_sample": [],
       "removed_sample": [],
       "baseline_initialized": false
     },
@@ -775,13 +763,13 @@
   },
   "reviewed_total": 166714,
   "approved_total": 20049,
-  "promoted_queue_total": 10,
+  "promoted_queue_total": 0,
   "publication_accounting": {
     "published_rule_total": 20054,
     "approved_review_total": 20049,
     "approved_review_published_total": 20049,
     "approved_review_not_published_total": 0,
-    "promoted_queue_total": 10,
+    "promoted_queue_total": 0,
     "promoted_queue_published_without_current_approval_total": 0,
     "promoted_queue_not_published_total": 0,
     "retained_published_without_current_approval_total": 5,
