@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 50094,
-  "total_shard_bytes": 13532087,
-  "total_document_bytes": 13533442,
+  "total_shard_bytes": 13979775,
+  "total_document_bytes": 13981139,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-16b03adcbf2d7f40-80abd21cc4",
+  "shard_directory": "source_candidate_registry.json.parts-7bee4fa95a7add09-d25b56f997",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-11-28T20:52:33.035341+00:00",
+    "updated_at": "2026-11-29T01:58:33.750978+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46187429045",
-      "workflow_head_sha": "a7699c019cf99daa512661ebdc0595d08281d0e6",
-      "artifact_sha256": "d3dacdee2a54d7ea4bcd3c8f9bd70ca874009aa368a7e7338a54c65852e40772",
+      "workflow_run_id": "46212300157",
+      "workflow_head_sha": "e797afd31023cd613cc22e0adfd0ab359613f44c",
+      "artifact_sha256": "5d36a1a4d6fb5f6ac6d66c2f8bbbcd957842f187866564c02be6b91e3d1c41ce",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-11-28T20:52:33.035341+00:00"
+      "recorded_at": "2026-11-29T01:58:33.750978+00:00"
     },
     "repository_count": 1789,
     "source_file_count": 48305,
-    "pending_assessment_count": 47837,
+    "pending_assessment_count": 47769,
     "discovery_fingerprint": "1cc0fa8aec336b262ab207590acef6869a239b31783cb17a9144d25c13f45390",
     "latest_assessment": {
-      "workflow_run_id": "46187429045",
-      "updated_at": "2026-11-28T20:52:33.035341+00:00",
+      "workflow_run_id": "46212300157",
+      "updated_at": "2026-11-29T01:58:33.750978+00:00",
       "assessed_this_run_count": 100,
       "persisted_success_count": 95,
-      "next_cursor_url": "https://raw.githubusercontent.com/ezoblocker/ezoblocker.app/main/adblock/ads/adtech.txt",
-      "batch_id": "2026-11-28T20:45:52.074124+00:00",
+      "next_cursor_url": "https://raw.githubusercontent.com/jeremiahlordxie-winterveil/PersonalProxyRules/main/Rule/AI.txt",
+      "batch_id": "2026-11-29T01:50:43.001129+00:00",
       "candidate_url_count": 36619
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -43,9 +43,9 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 50094,
-      "bytes": 13532087,
-      "sha256": "d4708bbea5d046ded8355017aa837ca056035d1ed4f901983acea4db76a602c8",
-      "uncompressed_bytes": 61939141
+      "bytes": 13979775,
+      "sha256": "dc42e11b2af246f5a7b641115865451ca6ef8a9e5884c1b89db6cd3691406d1f",
+      "uncompressed_bytes": 62807930
     }
   ]
 }

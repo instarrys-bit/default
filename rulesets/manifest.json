@@ -106,7 +106,7 @@
       "lineage_status": "unverified",
       "upstream_repositories": [],
       "status": "STALE_QUARANTINED",
-      "error": "auto-johnshall-shadowrocket-adblock-rules-forever-4d665bed source drift exceeds automatic safety limit: 6348 added + 5203 removed = 11551; limit 5312",
+      "error": "auto-johnshall-shadowrocket-adblock-rules-forever-4d665bed source drift exceeds automatic safety limit: 6720 added + 5203 removed = 11923; limit 5312",
       "pending_confirmations": 1,
       "new_entries": 0,
       "removed_entries": 0,
@@ -115,7 +115,7 @@
     },
     {
       "id": "auto-johnshall-shadowrocket-adblock-rules-forever-68903a21",
-      "sha256": "f71a11fcd62c852640d246d913a7502585431f2253c3c3e298acfde5af4fcc6a",
+      "sha256": "2709ac97be9a6994f6a64a339887a2d83f3daa65a832f0906a0169161de21333",
       "entries": 30194,
       "classification": "PROXY",
       "role": "primary_candidate_source",
@@ -255,7 +255,7 @@
         "zakird/crux-top-lists"
       ],
       "status": "STALE_QUARANTINED",
-      "error": "hagezi-domains-pro source drift exceeds automatic safety limit: 56951 added + 40979 removed = 97930; limit 22263",
+      "error": "hagezi-domains-pro source drift exceeds automatic safety limit: 57145 added + 41184 removed = 98329; limit 22263",
       "pending_confirmations": 1,
       "new_entries": 0,
       "removed_entries": 0,
@@ -328,18 +328,18 @@
       "activation_ready": true
     },
     "PROXY": {
-      "candidate_publishers": 10,
-      "eligible_publishers": 4,
-      "independent_eligible_groups": 1,
-      "candidate_files": 10,
+      "candidate_publishers": 15,
+      "eligible_publishers": 7,
+      "independent_eligible_groups": 3,
+      "candidate_files": 15,
       "cross_policy_conflict_count": 2,
-      "activation_ready": false
+      "activation_ready": true
     },
     "REJECT": {
-      "candidate_publishers": 23,
-      "eligible_publishers": 11,
-      "independent_eligible_groups": 11,
-      "candidate_files": 23,
+      "candidate_publishers": 25,
+      "eligible_publishers": 12,
+      "independent_eligible_groups": 12,
+      "candidate_files": 25,
       "cross_policy_conflict_count": 2,
       "activation_ready": true
     }
