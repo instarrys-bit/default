@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 50154,
-  "total_shard_bytes": 26299807,
-  "total_document_bytes": 26301167,
+  "total_shard_bytes": 27149712,
+  "total_document_bytes": 27151055,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-e5fe05ed9f93b57f-af77e49178",
+  "shard_directory": "source_candidate_registry.json.parts-673f5537d415e9c3-bbc85312ea",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-11-30T09:49:04.008003+00:00",
+    "updated_at": "2026-11-30T10:06:34.561990+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46391319670",
-      "workflow_head_sha": "cd56db5bb1483c0ca992d1cf1fea89ca14c0cb29",
-      "artifact_sha256": "d2e44db3092cea2ce5c87d5a96e19baef24d2d9bdc4f4145c376af4ada73b3b3",
+      "workflow_run_id": "46394565004",
+      "workflow_head_sha": "2fc12c6567b9383e995d3fefa5d7a8d6ac50a768",
+      "artifact_sha256": "f41e81b5e8cef6a4d9c05f9e5c6bea99b8ab4ba91b4e46701c79fed28d8f8161",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-11-30T09:49:04.008003+00:00"
+      "recorded_at": "2026-11-30T10:06:34.561990+00:00"
     },
     "repository_count": 1807,
     "source_file_count": 48347,
-    "pending_assessment_count": 47111,
+    "pending_assessment_count": 47076,
     "discovery_fingerprint": "021110d4699ebf50ffb41e9c16a00de81e8135d8326290c67295adb1c47a7b38",
     "latest_assessment": {
-      "workflow_run_id": "46391319670",
-      "updated_at": "2026-11-30T09:49:04.008003+00:00",
+      "workflow_run_id": "46394565004",
+      "updated_at": "2026-11-30T10:06:34.561990+00:00",
       "assessed_this_run_count": 100,
       "persisted_success_count": 95,
-      "next_cursor_url": "https://raw.githubusercontent.com/LianXia233/adguard-china-dns/main/config/domain_custom.txt",
-      "batch_id": "2026-11-30T09:39:29.060124+00:00",
+      "next_cursor_url": "https://raw.githubusercontent.com/sutchan/dnsmasq_ads_filter/main/hosts.txt",
+      "batch_id": "2026-11-30T09:59:42.711466+00:00",
       "candidate_url_count": 36595
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -43,9 +43,9 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 50154,
-      "bytes": 26299807,
-      "sha256": "9c6934f10e699cf05839e5f52148e6410dd146e88938c252d2dfecdfbdd799f1",
-      "uncompressed_bytes": 86130612
+      "bytes": 27149712,
+      "sha256": "aa802c5de91130a05cef7745a7784ba321a5c9903288ad11f66e08da70bbeab6",
+      "uncompressed_bytes": 87729574
     }
   ]
 }
