@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54525,
-  "total_shard_bytes": 43267283,
-  "total_document_bytes": 43268642,
+  "total_shard_bytes": 44748478,
+  "total_document_bytes": 44749829,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-da834f99f7d2fcad-26c32f4103",
+  "shard_directory": "source_candidate_registry.json.parts-14480c9c10d2d671-9606b44464",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-11-30T23:17:42.056874+00:00",
+    "updated_at": "2026-11-30T23:40:39.266041+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46532545502",
-      "workflow_head_sha": "e900bf459387da04758c45a8a6b4ea58e0be1c1d",
-      "artifact_sha256": "b9eb58e096f07bc5fd5319bc135d07dd68de09c443f9c374239bc89aa6753149",
+      "workflow_run_id": "46535750153",
+      "workflow_head_sha": "7c3a229a708260bdd8823a7302fe9b41823e5e24",
+      "artifact_sha256": "0f3eeb79b56302ee7a3082f7e152624cf8dac82df007122f834aff2a7cb46102",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-11-30T23:17:42.056874+00:00"
+      "recorded_at": "2026-11-30T23:40:39.266041+00:00"
     },
     "repository_count": 1811,
     "source_file_count": 52714,
-    "pending_assessment_count": 50412,
+    "pending_assessment_count": 50379,
     "discovery_fingerprint": "36c71875f4830ae8882ea13dbc9704ebfcad26f046479a7de2c614c725c10233",
     "latest_assessment": {
-      "workflow_run_id": "46532545502",
-      "updated_at": "2026-11-30T23:17:42.056874+00:00",
+      "workflow_run_id": "46535750153",
+      "updated_at": "2026-11-30T23:40:39.266041+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 95,
-      "next_cursor_url": "https://raw.githubusercontent.com/Kuroba-Sayuki/FuLing-AdRules/main/OtherRules/360Rules.txt",
-      "batch_id": "2026-11-30T23:09:51.433967+00:00",
+      "persisted_success_count": 93,
+      "next_cursor_url": "https://raw.githubusercontent.com/groveld/blocklists/master/data/groveld/white.list",
+      "batch_id": "2026-11-30T23:32:22.068927+00:00",
       "candidate_url_count": 40895
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -42,17 +42,17 @@
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
-      "records": 49127,
-      "bytes": 39293700,
-      "sha256": "46cd1b316281e78b38821b1d1e961d4f6834fb6086138173da8470806039371f",
-      "uncompressed_bytes": 110138200
+      "records": 49099,
+      "bytes": 39057310,
+      "sha256": "9d4198ef3d9a07acae068676da7349c4376b3c8926e2ad7425ab8d4c19815d81",
+      "uncompressed_bytes": 109687988
     },
     {
       "file": "part-000001.jsonl.gz",
-      "records": 5398,
-      "bytes": 3973583,
-      "sha256": "e66661db226c26e76fcf425144830b0090e7c860d9972f1c6d7b36e6bc9f8283",
-      "uncompressed_bytes": 11501787
+      "records": 5426,
+      "bytes": 5691168,
+      "sha256": "145ad75bb0331a2e36e4d2fe8b1739086644ef569b075f5a28b77a7cbec93059",
+      "uncompressed_bytes": 14712595
     }
   ]
 }
