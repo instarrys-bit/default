@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54525,
-  "total_shard_bytes": 44748478,
-  "total_document_bytes": 44749829,
+  "total_shard_bytes": 45022158,
+  "total_document_bytes": 45023512,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-14480c9c10d2d671-9606b44464",
+  "shard_directory": "source_candidate_registry.json.parts-73e2b7fec4d0103c-52c95ce1d9",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-11-30T23:40:39.266041+00:00",
+    "updated_at": "2026-11-30T23:58:09.151010+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46535750153",
-      "workflow_head_sha": "7c3a229a708260bdd8823a7302fe9b41823e5e24",
-      "artifact_sha256": "0f3eeb79b56302ee7a3082f7e152624cf8dac82df007122f834aff2a7cb46102",
+      "workflow_run_id": "46539135982",
+      "workflow_head_sha": "0e4fbdbd40d80b6d92ba42c783ff2fa204bf1481",
+      "artifact_sha256": "4f4b6d8f22081b2d9cd8f5386070c1a080ad44cfb38e96962e58889102b23718",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-11-30T23:40:39.266041+00:00"
+      "recorded_at": "2026-11-30T23:58:09.151010+00:00"
     },
     "repository_count": 1811,
     "source_file_count": 52714,
-    "pending_assessment_count": 50379,
+    "pending_assessment_count": 50343,
     "discovery_fingerprint": "36c71875f4830ae8882ea13dbc9704ebfcad26f046479a7de2c614c725c10233",
     "latest_assessment": {
-      "workflow_run_id": "46535750153",
-      "updated_at": "2026-11-30T23:40:39.266041+00:00",
+      "workflow_run_id": "46539135982",
+      "updated_at": "2026-11-30T23:58:09.151010+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 93,
-      "next_cursor_url": "https://raw.githubusercontent.com/groveld/blocklists/master/data/groveld/white.list",
-      "batch_id": "2026-11-30T23:32:22.068927+00:00",
+      "persisted_success_count": 96,
+      "next_cursor_url": "https://raw.githubusercontent.com/KuGouGo/Rules/main/sources/custom/ip/cloudflare.list",
+      "batch_id": "2026-11-30T23:51:07.859961+00:00",
       "candidate_url_count": 40895
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -43,16 +43,16 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 49099,
-      "bytes": 39057310,
-      "sha256": "9d4198ef3d9a07acae068676da7349c4376b3c8926e2ad7425ab8d4c19815d81",
-      "uncompressed_bytes": 109687988
+      "bytes": 39294810,
+      "sha256": "77608f0ca511730e00b6e9706b02ffae783683f9ddbc2c5a43a0270fa5c4a192",
+      "uncompressed_bytes": 110162919
     },
     {
       "file": "part-000001.jsonl.gz",
       "records": 5426,
-      "bytes": 5691168,
-      "sha256": "145ad75bb0331a2e36e4d2fe8b1739086644ef569b075f5a28b77a7cbec93059",
-      "uncompressed_bytes": 14712595
+      "bytes": 5727348,
+      "sha256": "2e7af4e6ef87a5b5bfb8ec40e911df0b1518d38f4eb7a04ca3697a992e2582a7",
+      "uncompressed_bytes": 14778266
     }
   ]
 }
