@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 50154,
-  "total_shard_bytes": 27149712,
-  "total_document_bytes": 27151055,
+  "total_shard_bytes": 27316930,
+  "total_document_bytes": 27318284,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-673f5537d415e9c3-bbc85312ea",
+  "shard_directory": "source_candidate_registry.json.parts-2712a34308c83a02-a2a5930c2e",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-11-30T10:06:34.561990+00:00",
+    "updated_at": "2026-11-30T10:27:38.043744+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46394565004",
-      "workflow_head_sha": "2fc12c6567b9383e995d3fefa5d7a8d6ac50a768",
-      "artifact_sha256": "f41e81b5e8cef6a4d9c05f9e5c6bea99b8ab4ba91b4e46701c79fed28d8f8161",
+      "workflow_run_id": "46397321874",
+      "workflow_head_sha": "c334ef77a471e894beb5723165af7f7ae0d71d3d",
+      "artifact_sha256": "db56564e3b39ab0215b3c1e60bb066170cc4efed87fd27103b31068cadf6d674",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-11-30T10:06:34.561990+00:00"
+      "recorded_at": "2026-11-30T10:27:38.043744+00:00"
     },
     "repository_count": 1807,
     "source_file_count": 48347,
-    "pending_assessment_count": 47076,
+    "pending_assessment_count": 47041,
     "discovery_fingerprint": "021110d4699ebf50ffb41e9c16a00de81e8135d8326290c67295adb1c47a7b38",
     "latest_assessment": {
-      "workflow_run_id": "46394565004",
-      "updated_at": "2026-11-30T10:06:34.561990+00:00",
+      "workflow_run_id": "46397321874",
+      "updated_at": "2026-11-30T10:27:38.043744+00:00",
       "assessed_this_run_count": 100,
       "persisted_success_count": 95,
-      "next_cursor_url": "https://raw.githubusercontent.com/sutchan/dnsmasq_ads_filter/main/hosts.txt",
-      "batch_id": "2026-11-30T09:59:42.711466+00:00",
+      "next_cursor_url": "https://raw.githubusercontent.com/P79N6A/Rules-2/master/Quantumult/Quantumult_URL.conf",
+      "batch_id": "2026-11-30T10:19:44.891709+00:00",
       "candidate_url_count": 36595
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -43,9 +43,9 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 50154,
-      "bytes": 27149712,
-      "sha256": "aa802c5de91130a05cef7745a7784ba321a5c9903288ad11f66e08da70bbeab6",
-      "uncompressed_bytes": 87729574
+      "bytes": 27316930,
+      "sha256": "05022d0aeedc6f6a8e8faff59afa3d4b0221f9f879c51a0f039a848d2d23a752",
+      "uncompressed_bytes": 88080869
     }
   ]
 }
