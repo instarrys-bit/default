@@ -63,16 +63,10 @@ def normalize_raw_url(url: str) -> str:
     parsed = urllib.parse.urlsplit(url)
     if parsed.scheme != "https" or parsed.hostname != "raw.githubusercontent.com" or parsed.username or parsed.password or parsed.port not in (None, 443):
         raise ValueError("assessment accepts only HTTPS raw.githubusercontent.com URLs")
-    encoded_path = urllib.parse.quote(parsed.path, safe="/%:@!class AssessmentBudgetExceeded(Exception):
-    pass
-
-
-def fetch_raw'()*+,;=-._~")
-    normalized = urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, encoded_path, parsed.query, parsed.fragment))
-    # Reject malformed percent escapes instead of passing ambiguous paths to urllib.
+    encoded_path = urllib.parse.quote(parsed.path, safe="/%:@!$&'()*+,;=-._~")
     if re.search(r"%(?![0-9a-fA-F]{2})", encoded_path):
         raise ValueError("rule-list URL contains an invalid percent escape")
-    return normalized
+    return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, encoded_path, parsed.query, parsed.fragment))
 
 
 def fetch_raw(url: str, repository: str, max_allowed_bytes: int | None = None, max_file_bytes: int = MAX_BYTES) -> bytes:
@@ -81,7 +75,7 @@ def fetch_raw(url: str, repository: str, max_allowed_bytes: int | None = None, m
     parts = [x for x in parsed.path.split("/") if x]
     if len(parts) < 4 or "/".join(parts[:2]).lower() != repository.lower():
         raise ValueError("rule-list URL does not belong to the declared repository")
-    if SENSITIVE_PATH_RE.search(parsed.path):
+    if SENSITIVE_PATH_RE.search(urllib.parse.unquote(parsed.path)):
         raise ValueError("sensitive path is excluded from assessment")
     request = urllib.request.Request(url, headers={"User-Agent": "Shadowrocket-Source-Assessor/1.0"})
     if isinstance(max_file_bytes, bool) or not isinstance(max_file_bytes, int) or max_file_bytes < 1 or max_file_bytes > MAX_BYTES:
@@ -99,6 +93,7 @@ def fetch_raw(url: str, repository: str, max_allowed_bytes: int | None = None, m
             raise AssessmentBudgetExceeded("source file deferred because it exceeds remaining aggregate byte budget")
         raise ValueError("rule-list exceeds assessment size limit")
     return data
+
 
 def readme_policy_claim(readme: str, url: str) -> list[str]:
     actions = set()
