@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 50294,
-  "total_shard_bytes": 34019836,
-  "total_document_bytes": 34021208,
+  "total_shard_bytes": 34317086,
+  "total_document_bytes": 34318444,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-e442af4b39493c01-31ca89091d",
+  "shard_directory": "source_candidate_registry.json.parts-6090b505a8b1bca9-d8459b28ba",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-11-30T15:27:36.730269+00:00",
+    "updated_at": "2026-11-30T15:49:51.805435+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46446884081",
-      "workflow_head_sha": "73da40c76286ea6cdae348bccbeaf8c990ee8ed3",
-      "artifact_sha256": "537192de9d498f7524762f12eecada1648011c51161141285d4092d229bd8988",
+      "workflow_run_id": "46451152882",
+      "workflow_head_sha": "248290842cdda478d4b38049a5bd359af38c68bc",
+      "artifact_sha256": "4092602582af171f2ab78bd0c43bdfcb78daacd3a9cf3d69b1f85f95fbd0c982",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-11-30T15:27:36.730269+00:00"
+      "recorded_at": "2026-11-30T15:49:51.805435+00:00"
     },
     "repository_count": 1810,
     "source_file_count": 48484,
-    "pending_assessment_count": 46824,
+    "pending_assessment_count": 46788,
     "discovery_fingerprint": "bccdebaac94d03326ba2cd094577926e7e4867b1f1ba203ddc0500485d3625f3",
     "latest_assessment": {
-      "workflow_run_id": "46446884081",
-      "updated_at": "2026-11-30T15:27:36.730269+00:00",
+      "workflow_run_id": "46451152882",
+      "updated_at": "2026-11-30T15:49:51.805435+00:00",
       "assessed_this_run_count": 100,
       "persisted_success_count": 96,
-      "next_cursor_url": "https://raw.githubusercontent.com/yindudegugezhanghao-lgtm/hk-brokers-rules/main/source-full/ip-cidr.txt",
-      "batch_id": "2026-11-30T15:17:54.293203+00:00",
+      "next_cursor_url": "https://raw.githubusercontent.com/MuMu2223/SSShadowrocket-Rules/main/Rules/ColdWallet.list",
+      "batch_id": "2026-11-30T15:41:13.168640+00:00",
       "candidate_url_count": 36732
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -43,9 +43,9 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 50294,
-      "bytes": 34019836,
-      "sha256": "68041c713fceabbd300a2a1b7cead5e1570a4c062c9ecde41e7afa24ef82ee65",
-      "uncompressed_bytes": 100945639
+      "bytes": 34317086,
+      "sha256": "7d523cd226cf78fd1611127e6e4dfb2618bfb8b4a4ec2ea21f2575edf3a1455a",
+      "uncompressed_bytes": 101519916
     }
   ]
 }
