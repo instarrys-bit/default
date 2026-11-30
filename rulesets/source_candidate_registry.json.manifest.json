@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54500,
-  "total_shard_bytes": 36487587,
-  "total_document_bytes": 36488939,
+  "total_shard_bytes": 37073762,
+  "total_document_bytes": 37075123,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-95173112322e454c-150590ad1d",
+  "shard_directory": "source_candidate_registry.json.parts-19e8c6bddab4174e-b97ed9c636",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-11-30T18:50:36.172352+00:00",
+    "updated_at": "2026-11-30T19:10:20.177371+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46485433760",
-      "workflow_head_sha": "7865fddf28c576a4d6812545732fdd19b46c6953",
-      "artifact_sha256": "44ecf17fdf276723cd80d1b4b2b353266a4a1c090d52973d2b362145e01e85f3",
+      "workflow_run_id": "46489223428",
+      "workflow_head_sha": "b528e86b093d1e6ac79323310caf258742d93d3a",
+      "artifact_sha256": "f6ddce16ed771efdbcfecd0e0d954b26cb1e9c6e672791b6607587c50f80efe0",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-11-30T18:50:36.172352+00:00"
+      "recorded_at": "2026-11-30T19:10:20.177371+00:00"
     },
     "repository_count": 1811,
     "source_file_count": 52689,
-    "pending_assessment_count": 50815,
+    "pending_assessment_count": 50779,
     "discovery_fingerprint": "be221de40f84da8a395694e442ef85e1809f56418859e43423d228c72d612063",
     "latest_assessment": {
-      "workflow_run_id": "46485433760",
-      "updated_at": "2026-11-30T18:50:36.172352+00:00",
+      "workflow_run_id": "46489223428",
+      "updated_at": "2026-11-30T19:10:20.177371+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 94,
-      "next_cursor_url": "https://raw.githubusercontent.com/GrandpaNiuu/cn-direct-rules/main/dist/cn-ipv4.conf",
-      "batch_id": "2026-11-30T18:42:22.902560+00:00",
+      "persisted_success_count": 96,
+      "next_cursor_url": "https://raw.githubusercontent.com/KuGouGo/Rules/main/sources/custom/domain/fakeip-filter.list",
+      "batch_id": "2026-11-30T19:01:18.683297+00:00",
       "candidate_url_count": 40870
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -43,9 +43,9 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 54500,
-      "bytes": 36487587,
-      "sha256": "5d15cf1e9085728ed5c2830a2cddea71c14710f07e675f16355c49acf61d2b8a",
-      "uncompressed_bytes": 108798525
+      "bytes": 37073762,
+      "sha256": "eb3f447d7ae3f7c860b6320312b8e3ef5c70c1f16c5688d932d115ee1ab74bf5",
+      "uncompressed_bytes": 109901760
     }
   ]
 }
