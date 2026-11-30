@@ -36,6 +36,7 @@ class WatchdogV2ControlPlaneTests(unittest.TestCase):
         scheduler = "Recover leases and run scheduler once"
         re_wake = "Re-wake Watchdog after scheduler releases an orphaned claim"
         self.assertIn("id: scheduler", text)
+        self.assertIn(".initial_verification.verified", text)
         self.assertIn(".initial_verification.rejected", text)
         self.assertIn("released_task_ids=$released_task_ids", text)
         self.assertIn(re_wake, text)
