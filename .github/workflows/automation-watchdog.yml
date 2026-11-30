@@ -344,7 +344,7 @@ jobs:
             result="$(printf '%s' "$GH_TOKEN" | python3 scripts/task_scheduler.py \
               --repository "$REPO" --branch main --token-stdin --max-tasks 1 run-once)"
             echo "$result"
-            newly_released="$(jq -c '([(.superseded_stale_production_task_ids // []), (.initial_verification.rejected // [])] | add | unique)' <<< "$result")"
+            newly_released="$(jq -c '([(.superseded_stale_production_task_ids // []), (.initial_verification.verified // []), (.initial_verification.rejected // [])] | add | unique)' <<< "$result")"
             released_task_ids="$(jq -cn --argjson old "$released_task_ids" --argjson new "$newly_released" '$old + $new | unique')"
 
             python3 scripts/remote_task_queue_runtime.py \
