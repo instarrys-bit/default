@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 50140,
-  "total_shard_bytes": 19651034,
-  "total_document_bytes": 19652414,
+  "total_shard_bytes": 20343783,
+  "total_document_bytes": 20345126,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-1d9d1f63e7c7bfeb-5075533af1",
+  "shard_directory": "source_candidate_registry.json.parts-cd88188e229ec492-96a2ffb976",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-11-30T06:22:01.894605+00:00",
+    "updated_at": "2026-11-30T06:40:38.257426+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46363890980",
-      "workflow_head_sha": "cf2de38e6b573111eadcc8d3dd2c922cbf2bd7f2",
-      "artifact_sha256": "3b078055737bfe3a8aa09c63358f33246e8c5c7cbfcdb23cd4206370f24f28b4",
+      "workflow_run_id": "46366100022",
+      "workflow_head_sha": "45940e5aea9026702c9b32bce2058afe68c80267",
+      "artifact_sha256": "b2c40a061007dd5d6c4037bb3edf725178a2cd9039a1cc3eb1be8d7b392e8786",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-11-30T06:22:01.894605+00:00"
+      "recorded_at": "2026-11-30T06:40:38.257426+00:00"
     },
     "repository_count": 1803,
     "source_file_count": 48337,
-    "pending_assessment_count": 47468,
+    "pending_assessment_count": 47425,
     "discovery_fingerprint": "a6d83394fe0d799a4368fcc35e3fdcb35db2b38445f26194ce308e59c23023e2",
     "latest_assessment": {
-      "workflow_run_id": "46363890980",
-      "updated_at": "2026-11-30T06:22:01.894605+00:00",
+      "workflow_run_id": "46366100022",
+      "updated_at": "2026-11-30T06:40:38.257426+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 93,
-      "next_cursor_url": "https://raw.githubusercontent.com/Sam-Lumina/soho-network-rules/main/dist/data/community-v1/services-direct.list",
-      "batch_id": "2026-11-30T06:14:22.783513+00:00",
+      "persisted_success_count": 98,
+      "next_cursor_url": "https://raw.githubusercontent.com/18702540384/smbox-rules/main/Netflix.list",
+      "batch_id": "2026-11-30T06:32:01.330687+00:00",
       "candidate_url_count": 36585
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -43,9 +43,9 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 50140,
-      "bytes": 19651034,
-      "sha256": "cbd04aa8e27b156e5c5b320cbef200008c25e2d17b8f6b520f39da7524142f32",
-      "uncompressed_bytes": 73461155
+      "bytes": 20343783,
+      "sha256": "75dff3fc8abcc7ce268bcdc20305fbe06f7fa6a6c5a9ee79ffb4328c1abc2928",
+      "uncompressed_bytes": 74783272
     }
   ]
 }
