@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 50154,
-  "total_shard_bytes": 30683029,
-  "total_document_bytes": 30684384,
+  "total_shard_bytes": 30722035,
+  "total_document_bytes": 30723402,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-b96abd928d68a151-05690cc972",
+  "shard_directory": "source_candidate_registry.json.parts-894a3e32f0b18581-c7dd0b33bd",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-11-30T11:27:49.073815+00:00",
+    "updated_at": "2026-11-30T11:47:14.269537+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46406766414",
-      "workflow_head_sha": "2e7e3e5450b28f8124eb09dca47f0cb26d04dba5",
-      "artifact_sha256": "9ef0c177c11793c7972620a28eb2cf87d32e37861ee755cf0f16c3612e8e7680",
+      "workflow_run_id": "46410023799",
+      "workflow_head_sha": "41239b6974079046647c8e2d05adf5e9190c9794",
+      "artifact_sha256": "7285515c9318559fa4b032371dccc8dff9ec13f826c8bff269bc56356cd35ffa",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-11-30T11:27:49.073815+00:00"
+      "recorded_at": "2026-11-30T11:47:14.269537+00:00"
     },
     "repository_count": 1807,
     "source_file_count": 48347,
-    "pending_assessment_count": 46935,
+    "pending_assessment_count": 46896,
     "discovery_fingerprint": "021110d4699ebf50ffb41e9c16a00de81e8135d8326290c67295adb1c47a7b38",
     "latest_assessment": {
-      "workflow_run_id": "46406766414",
-      "updated_at": "2026-11-30T11:27:49.073815+00:00",
+      "workflow_run_id": "46410023799",
+      "updated_at": "2026-11-30T11:47:14.269537+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 95,
-      "next_cursor_url": "https://raw.githubusercontent.com/asuki-yashi/malicious-domains/main/sources/drb-ba.txt",
-      "batch_id": "2026-11-30T11:19:53.122480+00:00",
+      "persisted_success_count": 99,
+      "next_cursor_url": "https://raw.githubusercontent.com/haoyunlai888888/Rules/main/rule/Loon/CharacterAI/CharacterAI.list",
+      "batch_id": "2026-11-30T11:38:25.455834+00:00",
       "candidate_url_count": 36595
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -43,9 +43,9 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 50154,
-      "bytes": 30683029,
-      "sha256": "5899fe2f4d52961d2b37bec56800eaee477b1ac71cb000e2a5affa32228332ef",
-      "uncompressed_bytes": 94473957
+      "bytes": 30722035,
+      "sha256": "6715259d0426d53cf6059b0f042879e5dfca99f1ba659b182fc7620de0cd65ea",
+      "uncompressed_bytes": 94588225
     }
   ]
 }
