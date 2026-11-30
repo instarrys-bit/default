@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54525,
-  "total_shard_bytes": 38512388,
-  "total_document_bytes": 38513724,
+  "total_shard_bytes": 38603786,
+  "total_document_bytes": 38605156,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-0c2f17e7a6d7200d-802502b373",
+  "shard_directory": "source_candidate_registry.json.parts-69dbbe34c3e8cad3-eb2a5035f7",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-11-30T19:52:31.457132+00:00",
+    "updated_at": "2026-11-30T20:10:17.612642+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46496741580",
-      "workflow_head_sha": "d2467526641e4c5e0c2f0cd3e9ed1e53ecb4ecd8",
-      "artifact_sha256": "e91be128ba10aed5a6f587f9a4f834478489fb723d08ae33bf20db8f09c08714",
+      "workflow_run_id": "46500503036",
+      "workflow_head_sha": "72692166c789609889dfd8e7d2f6faec0d839564",
+      "artifact_sha256": "24deec76340b4967a5ee509d2c877b727189847688524eae6b3551b8749f25a7",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-11-30T19:52:31.457132+00:00"
+      "recorded_at": "2026-11-30T20:10:17.612642+00:00"
     },
     "repository_count": 1811,
     "source_file_count": 52714,
-    "pending_assessment_count": 50729,
+    "pending_assessment_count": 50691,
     "discovery_fingerprint": "36c71875f4830ae8882ea13dbc9704ebfcad26f046479a7de2c614c725c10233",
     "latest_assessment": {
-      "workflow_run_id": "46496741580",
-      "updated_at": "2026-11-30T19:52:31.457132+00:00",
+      "workflow_run_id": "46500503036",
+      "updated_at": "2026-11-30T20:10:17.612642+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 97,
-      "next_cursor_url": "https://raw.githubusercontent.com/astor012/sr-config/main/proxy.list",
-      "batch_id": "2026-11-30T19:44:27.294072+00:00",
+      "persisted_success_count": 98,
+      "next_cursor_url": "https://raw.githubusercontent.com/jeremiahlordxie-winterveil/PersonalProxyRules/main/Rule/BiliBili.txt",
+      "batch_id": "2026-11-30T20:03:17.466960+00:00",
       "candidate_url_count": 40895
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -43,9 +43,9 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 54525,
-      "bytes": 38512388,
-      "sha256": "d7bd5768f4bbcc7a4cec4c9d43456759c86e9a5b265c20db9e0556c2fd4d7da0",
-      "uncompressed_bytes": 112639087
+      "bytes": 38603786,
+      "sha256": "829b8157c7f54cc226f52c39fe22eaa4d5484ae4a4d96e69ac6185a1f97ab83e",
+      "uncompressed_bytes": 112829905
     }
   ]
 }
