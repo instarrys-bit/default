@@ -1907,7 +1907,23 @@
       "effective_config_policy": null,
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "restored_at": null
+    },
+    {
+      "id": "cfg-d50f88c00e28e2182ae4",
+      "policy": "DIRECT",
+      "rule": "DOMAIN-SUFFIX,ksyun.com",
+      "domain": "ksyun.com",
+      "scope": "suffix_candidate",
+      "origin": "published_ruleset",
+      "removed_at": "2026-11-30T17:16:45.365082+00:00",
+      "config_blob_sha": "a5498ed79eed8221ff2e7ef5185915f36a8ab195",
+      "config_sha256": "7bead4e4d052fcaf3fcfd2922104851ebbf52c311cce6f2644137b59f6bfc644",
+      "config_rule_line": null,
+      "config_rule": "L38: DOMAIN-SUFFIX,ksyun.com,REJECT [REJECT]",
+      "effective_config_policy": null,
+      "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
+      "restored_at": null
     }
   ],
-  "updated_at": "2026-11-21T21:00:21.217714+00:00"
+  "updated_at": "2026-11-30T17:16:45.365082+00:00"
 }
