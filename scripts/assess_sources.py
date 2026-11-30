@@ -383,7 +383,13 @@ def flatten_candidate_urls(candidates: list[dict]) -> list[dict]:
         repository = str(candidate.get("repository", ""))
         if not repository or "/" not in repository:
             continue
-        seeded = set(candidate.get("seeded_source_urls", []))
+        seeded = set()
+        for seeded_url in candidate.get("seeded_source_urls", []):
+            if isinstance(seeded_url, str):
+                try:
+                    seeded.add(normalize_raw_url(seeded_url))
+                except ValueError:
+                    continue
         urls = []
         for url in candidate.get("rule_list_urls", []):
             if not isinstance(url, str):
