@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 50154,
-  "total_shard_bytes": 30722035,
-  "total_document_bytes": 30723402,
+  "total_shard_bytes": 31217143,
+  "total_document_bytes": 31218505,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-894a3e32f0b18581-c7dd0b33bd",
+  "shard_directory": "source_candidate_registry.json.parts-6089900d08e8c15b-6bfa1cac73",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-11-30T11:47:14.269537+00:00",
+    "updated_at": "2026-11-30T12:09:51.013134+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46410023799",
-      "workflow_head_sha": "41239b6974079046647c8e2d05adf5e9190c9794",
-      "artifact_sha256": "7285515c9318559fa4b032371dccc8dff9ec13f826c8bff269bc56356cd35ffa",
+      "workflow_run_id": "46412929175",
+      "workflow_head_sha": "b17fef5934669c42627098ff73d6a3cf646b20fa",
+      "artifact_sha256": "f605292ab320b3001b06a4e45e04a8c0fef0a105acb215f9698893a659a35442",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-11-30T11:47:14.269537+00:00"
+      "recorded_at": "2026-11-30T12:09:51.013134+00:00"
     },
     "repository_count": 1807,
     "source_file_count": 48347,
-    "pending_assessment_count": 46896,
+    "pending_assessment_count": 46861,
     "discovery_fingerprint": "021110d4699ebf50ffb41e9c16a00de81e8135d8326290c67295adb1c47a7b38",
     "latest_assessment": {
-      "workflow_run_id": "46410023799",
-      "updated_at": "2026-11-30T11:47:14.269537+00:00",
+      "workflow_run_id": "46412929175",
+      "updated_at": "2026-11-30T12:09:51.013134+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 99,
-      "next_cursor_url": "https://raw.githubusercontent.com/haoyunlai888888/Rules/main/rule/Loon/CharacterAI/CharacterAI.list",
-      "batch_id": "2026-11-30T11:38:25.455834+00:00",
+      "persisted_success_count": 95,
+      "next_cursor_url": "https://raw.githubusercontent.com/mofanxt/shadowrocket-rules/main/flclash/licenses/GPL-3.0.txt",
+      "batch_id": "2026-11-30T11:59:46.947979+00:00",
       "candidate_url_count": 36595
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -43,9 +43,9 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 50154,
-      "bytes": 30722035,
-      "sha256": "6715259d0426d53cf6059b0f042879e5dfca99f1ba659b182fc7620de0cd65ea",
-      "uncompressed_bytes": 94588225
+      "bytes": 31217143,
+      "sha256": "e9c1fdad7bcb495f0e1b6a143e92e67cbb5c43fa92ad147794f9c7f33c97ddab",
+      "uncompressed_bytes": 95527121
     }
   ]
 }
