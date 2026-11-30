@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -53,14 +54,28 @@ class AssessmentBudgetExceeded(Exception):
     pass
 
 
-def fetch_raw(url: str, repository: str, max_allowed_bytes: int | None = None, max_file_bytes: int = MAX_BYTES) -> bytes:
-    parsed = urllib.parse.urlparse(url)
+def normalize_raw_url(url: str) -> str:
+    """Encode raw GitHub path characters without changing path separators or existing escapes."""
+    if not isinstance(url, str) or not url:
+        raise ValueError("rule-list URL must be a non-empty string")
+    if any(ord(char) < 32 or ord(char) == 127 for char in url):
+        raise ValueError("rule-list URL contains control characters")
+    parsed = urllib.parse.urlsplit(url)
     if parsed.scheme != "https" or parsed.hostname != "raw.githubusercontent.com" or parsed.username or parsed.password or parsed.port not in (None, 443):
         raise ValueError("assessment accepts only HTTPS raw.githubusercontent.com URLs")
+    encoded_path = urllib.parse.quote(parsed.path, safe="/%:@!$&'()*+,;=-._~")
+    if re.search(r"%(?![0-9a-fA-F]{2})", encoded_path):
+        raise ValueError("rule-list URL contains an invalid percent escape")
+    return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, encoded_path, parsed.query, parsed.fragment))
+
+
+def fetch_raw(url: str, repository: str, max_allowed_bytes: int | None = None, max_file_bytes: int = MAX_BYTES) -> bytes:
+    url = normalize_raw_url(url)
+    parsed = urllib.parse.urlparse(url)
     parts = [x for x in parsed.path.split("/") if x]
     if len(parts) < 4 or "/".join(parts[:2]).lower() != repository.lower():
         raise ValueError("rule-list URL does not belong to the declared repository")
-    if SENSITIVE_PATH_RE.search(parsed.path):
+    if SENSITIVE_PATH_RE.search(urllib.parse.unquote(parsed.path)):
         raise ValueError("sensitive path is excluded from assessment")
     request = urllib.request.Request(url, headers={"User-Agent": "Shadowrocket-Source-Assessor/1.0"})
     if isinstance(max_file_bytes, bool) or not isinstance(max_file_bytes, int) or max_file_bytes < 1 or max_file_bytes > MAX_BYTES:
@@ -78,6 +93,7 @@ def fetch_raw(url: str, repository: str, max_allowed_bytes: int | None = None, m
             raise AssessmentBudgetExceeded("source file deferred because it exceeds remaining aggregate byte budget")
         raise ValueError("rule-list exceeds assessment size limit")
     return data
+
 
 def readme_policy_claim(readme: str, url: str) -> list[str]:
     actions = set()
@@ -367,10 +383,22 @@ def flatten_candidate_urls(candidates: list[dict]) -> list[dict]:
         repository = str(candidate.get("repository", ""))
         if not repository or "/" not in repository:
             continue
-        seeded = set(candidate.get("seeded_source_urls", []))
+        seeded = set()
+        for seeded_url in candidate.get("seeded_source_urls", []):
+            if isinstance(seeded_url, str):
+                try:
+                    seeded.add(normalize_raw_url(seeded_url))
+                except ValueError:
+                    continue
         urls = []
         for url in candidate.get("rule_list_urls", []):
-            if not isinstance(url, str) or url in seen:
+            if not isinstance(url, str):
+                continue
+            try:
+                url = normalize_raw_url(url)
+            except ValueError:
+                continue
+            if url in seen:
                 continue
             priority = candidate_url_priority(url, url in seeded, repository)
             if priority is None:
@@ -914,7 +942,7 @@ def main(argv: list[str] | None = None) -> int:
         except AssessmentBudgetExceeded:
             budget_exhausted = True
             break
-        except (OSError, urllib.error.URLError, ValueError) as exc:
+        except (OSError, urllib.error.URLError, http.client.HTTPException, UnicodeError, ValueError) as exc:
             assessments.append({
                 "repository": repository, "url": url,
                 "parser_candidate": "fetch_or_validation_error",
