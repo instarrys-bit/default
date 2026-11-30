@@ -32,7 +32,7 @@ class AssessSourceUrlTests(unittest.TestCase):
             actual,
             "https://raw.githubusercontent.com/JohnyP36/Personal-List/main/other%20lists/My%20filters.txt",
         )
-        self.assertEqual(urlsplit(actual).path.count("/"), 6)
+        self.assertEqual(urlsplit(actual).path.count("/"), 5)
 
     def test_normalize_raw_url_preserves_existing_percent_escapes(self):
         actual = assess_sources.normalize_raw_url(
