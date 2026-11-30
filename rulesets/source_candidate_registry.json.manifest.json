@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 50149,
-  "total_shard_bytes": 22632256,
-  "total_document_bytes": 22633596,
+  "total_shard_bytes": 22692009,
+  "total_document_bytes": 22693371,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-070ab73f644a65bb-815a8f45ed",
+  "shard_directory": "source_candidate_registry.json.parts-5668556ad3c5d820-3413e4b6a1",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-11-30T07:56:43.374505+00:00",
+    "updated_at": "2026-11-30T08:16:39.644619+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46375444074",
-      "workflow_head_sha": "bd0a2132a5f5a3e1ca0259d9a1167ebc7df378c5",
-      "artifact_sha256": "b71162e7a7d0bcc074d0cae7d6d9a5cba166c2627b0eca8c666c07dfc4cfbbad",
+      "workflow_run_id": "46377959226",
+      "workflow_head_sha": "9d57d6a9e4636d6e25f167018f9b10b08b2a78a1",
+      "artifact_sha256": "d33033a372a05a6a507529874d17d1db49daa2200ba6aa5c8a11634ff1944b67",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-11-30T07:56:43.374505+00:00"
+      "recorded_at": "2026-11-30T08:16:39.644619+00:00"
     },
     "repository_count": 1804,
     "source_file_count": 48345,
-    "pending_assessment_count": 47284,
+    "pending_assessment_count": 47249,
     "discovery_fingerprint": "a9c789c8e4f37582b3d0c1932bf1cce1bf366a9b01bb2556338c71ce22013fc1",
     "latest_assessment": {
-      "workflow_run_id": "46375444074",
-      "updated_at": "2026-11-30T07:56:43.374505+00:00",
+      "workflow_run_id": "46377959226",
+      "updated_at": "2026-11-30T08:16:39.644619+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 97,
-      "next_cursor_url": "https://raw.githubusercontent.com/guliaev/Rules/main/ADBlock_Russia.list",
-      "batch_id": "2026-11-30T07:47:39.571754+00:00",
+      "persisted_success_count": 95,
+      "next_cursor_url": "https://raw.githubusercontent.com/kush-coder/autopilot-destroylist/main/dns/content_active.txt",
+      "batch_id": "2026-11-30T08:09:00.464127+00:00",
       "candidate_url_count": 36593
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -43,9 +43,9 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 50149,
-      "bytes": 22632256,
-      "sha256": "93c589b436c3cb2aa1b1fbc66b0b1e38c310d0c3a3a9f0cc2fd40189cbef90b3",
-      "uncompressed_bytes": 79216421
+      "bytes": 22692009,
+      "sha256": "230efe7ba2be240712889fb0a32e854d66082b0087aa5340e4e8dbeb9f9290c3",
+      "uncompressed_bytes": 79350697
     }
   ]
 }
