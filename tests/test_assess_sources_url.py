@@ -20,7 +20,7 @@ class _Response:
         return "https://raw.githubusercontent.com/JohnyP36/Personal-List/main/other%20lists/My%20filters.txt"
 
     def read(self, limit):
-        return b"example.com\\n"
+        return b"example.com"
 
 
 class AssessSourceUrlTests(unittest.TestCase):
@@ -45,7 +45,7 @@ class AssessSourceUrlTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             assess_sources.normalize_raw_url("https://example.com/a list.txt")
         with self.assertRaises(ValueError):
-            assess_sources.normalize_raw_url("https://raw.githubusercontent.com/a/b/main/list.txt\\n")
+            assess_sources.normalize_raw_url("https://raw.githubusercontent.com/a/b/main/list.txt" + chr(10))
 
     @patch("scripts.assess_sources.urllib.request.urlopen", return_value=_Response())
     def test_fetch_raw_uses_encoded_url(self, urlopen):
@@ -53,7 +53,7 @@ class AssessSourceUrlTests(unittest.TestCase):
             "https://raw.githubusercontent.com/JohnyP36/Personal-List/main/other lists/My filters.txt",
             "JohnyP36/Personal-List",
         )
-        self.assertEqual(payload, b"example.com\\n")
+        self.assertEqual(payload, b"example.com")
         self.assertIn("other%20lists/My%20filters.txt", urlopen.call_args.args[0].full_url)
 
     def test_flatten_candidate_urls_normalizes_before_deduplication(self):
