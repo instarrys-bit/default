@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54500,
-  "total_shard_bytes": 35321196,
-  "total_document_bytes": 35322552,
+  "total_shard_bytes": 35822561,
+  "total_document_bytes": 35823918,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-beafc104adec5030-5477649363",
+  "shard_directory": "source_candidate_registry.json.parts-b7a13c4d51fe7964-4436e9126d",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-11-30T18:08:13.398571+00:00",
+    "updated_at": "2026-11-30T18:29:32.617981+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46476993964",
-      "workflow_head_sha": "a1ec72de87da154b94b63ae243f33c742e5abd26",
-      "artifact_sha256": "fe67f4b076797258fb6ccaf9410e8f0930966cda4c51cc872a0978349aae90a6",
+      "workflow_run_id": "46481500384",
+      "workflow_head_sha": "6a0793c00a14335b85bbb359765b658456b38062",
+      "artifact_sha256": "560d3ce6f2ddabbbb0ecde32586bb8c6599a428e10f862c57f770cb8d10a4078",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-11-30T18:08:13.398571+00:00"
+      "recorded_at": "2026-11-30T18:29:32.617981+00:00"
     },
     "repository_count": 1811,
     "source_file_count": 52689,
-    "pending_assessment_count": 50884,
+    "pending_assessment_count": 50849,
     "discovery_fingerprint": "be221de40f84da8a395694e442ef85e1809f56418859e43423d228c72d612063",
     "latest_assessment": {
-      "workflow_run_id": "46476993964",
-      "updated_at": "2026-11-30T18:08:13.398571+00:00",
+      "workflow_run_id": "46481500384",
+      "updated_at": "2026-11-30T18:29:32.617981+00:00",
       "assessed_this_run_count": 100,
       "persisted_success_count": 95,
-      "next_cursor_url": "https://raw.githubusercontent.com/xPROMSx/ShadowRocket-Rules/main/rules/category-ru.list",
-      "batch_id": "2026-11-30T17:58:23.677794+00:00",
+      "next_cursor_url": "https://raw.githubusercontent.com/just22tu/surfing/main/rule/QutumultX/Reject/Reject.list",
+      "batch_id": "2026-11-30T18:21:34.315264+00:00",
       "candidate_url_count": 40870
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -43,9 +43,9 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 54500,
-      "bytes": 35321196,
-      "sha256": "2d173270839d491d765e08804b1a87ddcc806cd0fbca39b7f284c7f50b86718c",
-      "uncompressed_bytes": 106610539
+      "bytes": 35822561,
+      "sha256": "328d81d27d66b589531ed7fc8c3b43c5ea10123321a9c3a2de10f76b3e38dfad",
+      "uncompressed_bytes": 107549249
     }
   ]
 }
