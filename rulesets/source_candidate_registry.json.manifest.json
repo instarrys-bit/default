@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 50154,
-  "total_shard_bytes": 30578051,
-  "total_document_bytes": 30579412,
+  "total_shard_bytes": 30683029,
+  "total_document_bytes": 30684384,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-86c3d352c4794505-dd3b341080",
+  "shard_directory": "source_candidate_registry.json.parts-b96abd928d68a151-05690cc972",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-11-30T11:07:23.268784+00:00",
+    "updated_at": "2026-11-30T11:27:49.073815+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46403707958",
-      "workflow_head_sha": "b0d9e97d1f229a8c69a527695549dae1c3ca4d94",
-      "artifact_sha256": "285255aa23fd5d762ac7db36c61f75c399e2b004c3bf1273f145a5250a6050e5",
+      "workflow_run_id": "46406766414",
+      "workflow_head_sha": "2e7e3e5450b28f8124eb09dca47f0cb26d04dba5",
+      "artifact_sha256": "9ef0c177c11793c7972620a28eb2cf87d32e37861ee755cf0f16c3612e8e7680",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-11-30T11:07:23.268784+00:00"
+      "recorded_at": "2026-11-30T11:27:49.073815+00:00"
     },
     "repository_count": 1807,
     "source_file_count": 48347,
-    "pending_assessment_count": 46970,
+    "pending_assessment_count": 46935,
     "discovery_fingerprint": "021110d4699ebf50ffb41e9c16a00de81e8135d8326290c67295adb1c47a7b38",
     "latest_assessment": {
-      "workflow_run_id": "46403707958",
-      "updated_at": "2026-11-30T11:07:23.268784+00:00",
+      "workflow_run_id": "46406766414",
+      "updated_at": "2026-11-30T11:27:49.073815+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 94,
-      "next_cursor_url": "https://raw.githubusercontent.com/Korotkov113/shadowrocket-nx32u-rules/main/shadowrocket.conf",
-      "batch_id": "2026-11-30T10:59:33.651395+00:00",
+      "persisted_success_count": 95,
+      "next_cursor_url": "https://raw.githubusercontent.com/asuki-yashi/malicious-domains/main/sources/drb-ba.txt",
+      "batch_id": "2026-11-30T11:19:53.122480+00:00",
       "candidate_url_count": 36595
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -43,9 +43,9 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 50154,
-      "bytes": 30578051,
-      "sha256": "8433aaf4ad0bb457fe9abf2bf647b6d873b553acb9b364b7dbaa362deae6e1f1",
-      "uncompressed_bytes": 94224656
+      "bytes": 30683029,
+      "sha256": "5899fe2f4d52961d2b37bec56800eaee477b1ac71cb000e2a5affa32228332ef",
+      "uncompressed_bytes": 94473957
     }
   ]
 }
