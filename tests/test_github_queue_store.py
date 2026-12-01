@@ -171,6 +171,18 @@ class RepositoryJsonQueueStoreTests(unittest.TestCase):
                 self.store.read()
         self.assertEqual(len(self.put_payloads), 0)
 
+    def test_line_wrapped_git_blob_base64_is_accepted(self):
+        self.contents_encoding = "none"
+        self.contents_content_override = ""
+        raw = self._serialized_remote()
+        encoded = base64.b64encode(raw).decode("ascii")
+        self.blob_content_override = "\n".join(
+            encoded[index:index + 64] for index in range(0, len(encoded), 64)
+        )
+        with patch("storage.v2.queue_store.urlopen", side_effect=self.fake_urlopen):
+            snapshot = self.store.read()
+        self.assertEqual(snapshot.document, self.document)
+
     def test_empty_blob_content_fails_closed(self):
         self.contents_encoding = "none"
         self.contents_content_override = ""
