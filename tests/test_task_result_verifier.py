@@ -239,6 +239,7 @@ class TaskResultVerifierTests(unittest.TestCase):
         task = self.store.document["tasks"][0]
         task["created_at"] = "2026-11-03T03:50:44Z"
         task["status"] = "QUEUED"
+        task["attempts"] = 1
         task["lease"] = None
         task["resource_lease"] = {"status": "RELEASED"}
         task["last_error"] = {
@@ -300,7 +301,15 @@ class TaskResultVerifierTests(unittest.TestCase):
             eligible_task_ids={task_id}, now=self.now,
         )
         claimed["dispatch_intent"] = {
-            "workflow_id": 99, "correlation_id": f"{task_id}-a1",
+            "workflow_id": 99,
+            "workflow_path": ".github/workflows/auto_sync.yml",
+            "ref": "main",
+            "requested_head_sha": "b" * 40,
+            "task_id": task_id,
+            "dispatch_attempt": 1,
+            "correlation_id": f"{task_id}-a1",
+            "correlation_title": f"Automation task {task_id}-a1",
+            "prepared_at": "2026-11-03T03:50:51Z",
         }
         claimed["lease"]["expires_at"] = "2026-11-03T03:00:00Z"
 
