@@ -242,7 +242,7 @@
       "worker_id": "46648549043"
     }
   },
-  "revision": 1342,
+  "revision": 1343,
   "schema_version": 1,
   "tasks": [
     {
@@ -25903,8 +25903,14 @@
         "source_assessment_pending_count": 49923
       },
       "last_error": {
-        "message": "Worker lease expired before completion.",
-        "type": "lease_expired"
+        "evidence": {
+          "correlation_id": "task_8fae548a87114cad8afe1e52-a1",
+          "owner_conclusion": "failure",
+          "owner_run_id": 46571418498,
+          "owner_updated_at": "2026-12-01T03:50:56Z"
+        },
+        "message": "owning Watchdog run is terminal and no correlated child workflow run exists after the reconciliation grace period",
+        "type": "abandoned_scheduler_run_dispatch_outcome_unknown"
       },
       "lease": null,
       "max_attempts": 2,
@@ -26000,16 +26006,36 @@
         },
         "status": "RELEASED"
       },
-      "result": null,
+      "result": {
+        "correlation_id": "task_8fae548a87114cad8afe1e52-a1",
+        "correlation_title": "Automation task task_8fae548a87114cad8afe1e52-a1",
+        "dispatch_attempt": 1,
+        "dispatch_state": "unknown",
+        "dispatch_uncertainty": "owning Watchdog run is terminal and no correlated child workflow run exists after the reconciliation grace period",
+        "prepared_at": "2026-12-01T03:50:51Z",
+        "ref": "main",
+        "requested_head_sha": "aef742271596a8021d5949c462c09f093462ee22",
+        "task_id": "task_8fae548a87114cad8afe1e52",
+        "workflow_id": 402712272,
+        "workflow_path": ".github/workflows/auto_sync.yml"
+      },
       "state_history": [
         "QUEUED",
         "CLAIMED",
-        "QUEUED"
+        "QUEUED",
+        "VERIFYING",
+        "DEAD_LETTER"
       ],
-      "status": "QUEUED",
+      "status": "DEAD_LETTER",
       "target_program_id": "workflow_auto_sync",
       "task_id": "task_8fae548a87114cad8afe1e52",
-      "trace_id": "9a4b83bc89c3453682abdb46c2c6f992"
+      "trace_id": "9a4b83bc89c3453682abdb46c2c6f992",
+      "verification": {
+        "contract_sha256": "96f14cebfc71bf167e70880e86bf6d362e170a193031627828bb16aa7de066cd",
+        "status": "failed",
+        "verified_at": "2026-12-01T13:48:29Z",
+        "verifier_program_id": "script_task_result_verifier"
+      }
     },
     {
       "attempts": 2,
