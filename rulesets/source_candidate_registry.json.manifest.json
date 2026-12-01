@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54532,
-  "total_shard_bytes": 57593025,
-  "total_document_bytes": 57594388,
+  "total_shard_bytes": 59902117,
+  "total_document_bytes": 59903479,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-8ed32efe3af0dcc7-357f33e1d2",
+  "shard_directory": "source_candidate_registry.json.parts-855b29fb16c85145-960ea1a611",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-01T17:38:12.221057+00:00",
+    "updated_at": "2026-12-01T18:00:59.705687+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46701111265",
-      "workflow_head_sha": "ebbc4c17cd1fad4a5938678527a7adfa975087d9",
-      "artifact_sha256": "e3d6155155fc76349b04f1e4f7068ff990992bce1e5f6d116ad235b2b6c60829",
+      "workflow_run_id": "46706277868",
+      "workflow_head_sha": "6dd616e24be8dc100c270ee59ead6765f2be6bfc",
+      "artifact_sha256": "9f2f74a79e65cfa0ffd1ff88859e37d64397811985b4375d18e5fb47bf166d48",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-01T17:38:12.221057+00:00"
+      "recorded_at": "2026-12-01T18:00:59.705687+00:00"
     },
     "repository_count": 1814,
     "source_file_count": 52718,
-    "pending_assessment_count": 49682,
+    "pending_assessment_count": 49647,
     "discovery_fingerprint": "0b5177935a3740dde896d382a6cadb266312bae278e442641c848867999f705b",
     "latest_assessment": {
-      "workflow_run_id": "46701111265",
-      "updated_at": "2026-12-01T17:38:12.221057+00:00",
+      "workflow_run_id": "46706277868",
+      "updated_at": "2026-12-01T18:00:59.705687+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 94,
-      "next_cursor_url": "https://raw.githubusercontent.com/johnnyliat/shadowrocket-lazy-dns-split/main/rules/Disney.list",
-      "batch_id": "2026-12-01T17:27:44.129790+00:00",
+      "persisted_success_count": 95,
+      "next_cursor_url": "https://raw.githubusercontent.com/MyNicknme/shadowrocket-rules/main/rules/direct/duolingo.list",
+      "batch_id": "2026-12-01T17:52:50.055631+00:00",
       "candidate_url_count": 40898
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -42,17 +42,17 @@
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
-      "records": 42541,
-      "bytes": 39999843,
-      "sha256": "d91456b9bb4323b53f350f0b66c09076e2bc33ad6c34ab54d572f5ed68ba6ad2",
-      "uncompressed_bytes": 106655907
+      "records": 42089,
+      "bytes": 39981338,
+      "sha256": "0b20c392041cdc3961031f4b7449cddcf02db84b486d6720d445e2c79338cee2",
+      "uncompressed_bytes": 106231058
     },
     {
       "file": "part-000001.jsonl.gz",
-      "records": 11991,
-      "bytes": 17593182,
-      "sha256": "20b0ba694b87048f494379d29718a4449f14dc96dc75c1cc2f1e3471009919fe",
-      "uncompressed_bytes": 42018341
+      "records": 12443,
+      "bytes": 19920779,
+      "sha256": "c5148e6e04c4b5c14c8617f05366cda79d1350b54a0bef77af75e42c5752e5a6",
+      "uncompressed_bytes": 46744273
     }
   ]
 }
