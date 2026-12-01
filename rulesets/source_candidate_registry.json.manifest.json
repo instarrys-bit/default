@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54531,
-  "total_shard_bytes": 54314005,
-  "total_document_bytes": 54315356,
+  "total_shard_bytes": 55262296,
+  "total_document_bytes": 55263635,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-30ea2152f4a5b48c-41de691c56",
+  "shard_directory": "source_candidate_registry.json.parts-2300e650c77def17-a1d27cc9da",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-01T15:00:51.419862+00:00",
+    "updated_at": "2026-12-01T15:26:11.823666+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46670464379",
-      "workflow_head_sha": "ebfea6613dea40ca816fca076f8a15dfe05af8e9",
-      "artifact_sha256": "e78f32cadc333e6f380178e8725bd6bf3cdebd2fc7de411d4db0c6ea623d96d0",
+      "workflow_run_id": "46674922683",
+      "workflow_head_sha": "b2a601a473fb6a6fa9018a8da1882b9136bc398f",
+      "artifact_sha256": "332cca5987524a609e073f71caa6830abcd03ff266b4459b99d3db5f7d064dd1",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-01T15:00:51.419862+00:00"
+      "recorded_at": "2026-12-01T15:26:11.823666+00:00"
     },
     "repository_count": 1813,
     "source_file_count": 52718,
-    "pending_assessment_count": 49891,
+    "pending_assessment_count": 49856,
     "discovery_fingerprint": "0b5177935a3740dde896d382a6cadb266312bae278e442641c848867999f705b",
     "latest_assessment": {
-      "workflow_run_id": "46670464379",
-      "updated_at": "2026-12-01T15:00:51.419862+00:00",
+      "workflow_run_id": "46674922683",
+      "updated_at": "2026-12-01T15:26:11.823666+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 96,
-      "next_cursor_url": "https://raw.githubusercontent.com/v-artw/shadowrocket-rules/main/rules/Alibaba.list",
-      "batch_id": "2026-12-01T14:51:02.523843+00:00",
+      "persisted_success_count": 95,
+      "next_cursor_url": "https://raw.githubusercontent.com/hejaya/proxy_rule/main/duckduckgo.txt",
+      "batch_id": "2026-12-01T15:17:29.562153+00:00",
       "candidate_url_count": 40898
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -42,17 +42,17 @@
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
-      "records": 42652,
-      "bytes": 39947599,
-      "sha256": "10634a8d580e4723234cb9c2efd6dd9fdda096c0ff37387d0e413578c64600fd",
-      "uncompressed_bytes": 106565093
+      "records": 42594,
+      "bytes": 39864929,
+      "sha256": "e56291a03c09d5b8a71c8326d0056f58678426e4ebadbde7c91dbf0edd204d28",
+      "uncompressed_bytes": 106343427
     },
     {
       "file": "part-000001.jsonl.gz",
-      "records": 11879,
-      "bytes": 14366406,
-      "sha256": "3a9e3bf06f1ea7ace5a2fa0cc13f71f1baa56c1ab62904e5e629e7c89ab7037b",
-      "uncompressed_bytes": 35906219
+      "records": 11937,
+      "bytes": 15397367,
+      "sha256": "821942ac2d6a2fbe1e85eaf0713dbc923b51e77aae82e8f9a0bf1d748ccc9c8e",
+      "uncompressed_bytes": 37890807
     }
   ]
 }
