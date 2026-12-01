@@ -28,7 +28,7 @@ class ParallelReviewParityTests(unittest.TestCase):
             "index": RuleIndex([]),
             "conditional": [],
             "protected": {},
-            "base": "[General]\\nskip-proxy = \\n[Rule]\\n[Host]\\n",
+            "base": "[General]\nskip-proxy = \n[Rule]\n[Host]\n",
             "skip_proxy": [],
         }
         now = "2026-11-09T00:00:00+00:00"
@@ -252,7 +252,7 @@ class IndexedConfigScopePerformanceTests(unittest.TestCase):
         ])
         status, reason = inspect(
             "api.example.com", rules, [],
-            "[General]\\nskip-proxy = \\n[Rule]\\n[Host]\\n", {}, "DIRECT"
+            "[General]\nskip-proxy = \n[Rule]\n[Host]\n", {}, "DIRECT"
         )
         self.assertEqual(status, "REVIEW")
         self.assertIn("DOMAIN-SUFFIX example.com => DIRECT", reason)
@@ -267,7 +267,7 @@ class IndexedConfigScopePerformanceTests(unittest.TestCase):
         ])
         status, reason = inspect(
             "example.com", rules, [],
-            "[General]\\nskip-proxy = \\n[Rule]\\n[Host]\\n", {}, "DIRECT",
+            "[General]\nskip-proxy = \n[Rule]\n[Host]\n", {}, "DIRECT",
             candidate_suffix=True
         )
         self.assertIsNone(status)

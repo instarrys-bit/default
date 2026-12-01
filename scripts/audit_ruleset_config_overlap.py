@@ -2,6 +2,8 @@
 """Read-only scope-coverage audit between candidate domains and user-owned config."""
 from __future__ import annotations
 
+from shadowrocket_ini import section_lines
+
 
 import json
 import re
@@ -19,17 +21,12 @@ from json_document_store import read_document
 
 
 def all_rule_lines(config_text: str) -> list[tuple[int, str]]:
-    """Return all active [Rule] entries without assigning precedence."""
-    in_rules = False
-    result = []
-    for number, raw in enumerate(config_text.splitlines(), 1):
-        line = raw.strip()
-        if line.startswith("[") and line.endswith("]"):
-            in_rules = line[1:-1].strip().lower() == "rule"
-            continue
-        if in_rules and line and not line.startswith("#"):
-            result.append((number, line))
-    return result
+    """Return all active entries from every real [Rule] section."""
+    return [
+        (number, raw.strip())
+        for number, raw in section_lines(config_text, "Rule", required=False)
+        if raw.strip() and not raw.strip().startswith(("#", ";"))
+    ]
 
 
 def scope_covers_candidate(candidate_scope: str, domain: str, rule_kind: str, target: str) -> bool:
@@ -59,27 +56,11 @@ def scope_intersects(candidate_scope: str, domain: str, kind: str, target: str) 
 
 
 def parse_skip_proxy(config_text: str) -> list[str]:
-    """Read skip-proxy only from the single General section.
-
-    Shadowrocket configurations may contain multiple [Rule] sections; section
-    boundaries, not a global count of [Rule], determine the General block.
-    """
-    general_blocks: list[list[str]] = []
-    current_section = None
-    for raw in config_text.splitlines():
+    """Read skip-proxy from the unique real General section."""
+    general_lines = section_lines(config_text, "General", required=True, unique=True)
+    for _, raw in general_lines:
         line = raw.strip()
-        if line.startswith("[") and line.endswith("]"):
-            current_section = line[1:-1].strip().lower()
-            if current_section == "general":
-                general_blocks.append([])
-            continue
-        if current_section == "general":
-            general_blocks[-1].append(raw)
-    if len(general_blocks) != 1:
-        raise ValueError("cannot isolate a unique [General] section for skip-proxy audit")
-    for raw in general_blocks[0]:
-        line = raw.strip()
-        if line and not line.startswith("#") and line.lower().startswith("skip-proxy") and "=" in line:
+        if line and not line.startswith(("#", ";")) and line.lower().startswith("skip-proxy") and "=" in line:
             return [item.strip().lower() for item in line.split("=", 1)[1].split(",") if item.strip()]
     return []
 

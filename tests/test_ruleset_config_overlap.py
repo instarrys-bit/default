@@ -15,6 +15,21 @@ from audit_ruleset_config_overlap import (
 
 
 class RulesetConfigOverlapTests(unittest.TestCase):
+    def test_all_rule_lines_ignores_comment_headers_and_aggregates_repeated_sections(self):
+        config = """[Rule]
+DOMAIN,first.example.com,DIRECT
+# [Rule] is only a comment
+[Host]
+127.0.0.1 localhost
+[Rule]
+; [Rule] semicolon comment
+DOMAIN,second.example.com,PROXY
+"""
+        self.assertEqual(all_rule_lines(config), [
+            (2, "DOMAIN,first.example.com,DIRECT"),
+            (8, "DOMAIN,second.example.com,PROXY"),
+        ])
+
     def test_scope_audit_reads_all_rule_lines_without_ordering(self):
         config = """[Rule]
 RULE-SET,https://example.invalid/proxy.list,PROXY
@@ -40,7 +55,7 @@ DOMAIN,second.example.com,PROXY
 
     def test_skip_proxy_parser_rejects_duplicate_general_sections(self):
         config = "[General]\nskip-proxy = localhost\n[Rule]\n[General]\nskip-proxy = example.com\n"
-        with self.assertRaisesRegex(ValueError, "unique \\[General\\]"):
+        with self.assertRaisesRegex(ValueError, "expected one real \\[General\\]"):
             parse_skip_proxy(config)
 
     def test_exact_candidate_is_covered_by_exact_or_parent_suffix(self):

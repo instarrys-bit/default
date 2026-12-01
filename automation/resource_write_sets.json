@@ -1408,9 +1408,9 @@
   ],
   "review_context": {
     "release_id": "shadowrocket-automation-four-workflow-monolithic-2026.11.22.1",
-    "release_manifest_blob_sha": "6d07764b2abe5b433717bc14f40e45c674f0c32d",
-    "program_registry_blob_sha": "356b9d57093a034311ce5d3abe316d3a9b69d2c2",
-    "execution_adapters_blob_sha": "eef8ec81ecf0a79f554293ac54484a134c4eb9bd",
+    "release_manifest_blob_sha": "e0b1844c247320a354e328adb0166ab226b0ad8b",
+    "program_registry_blob_sha": "e7ad0cb8a5af1ca3ae2abfa88aaeb51889b3050e",
+    "execution_adapters_blob_sha": "ae7cc180413e20840c383c555b0a5326ce4b7818",
     "note": "Static entrypoint inventory for registered Python components and workflow-native write sites. It is not a complete transitive/runtime trace; remaining gaps are enumerated in not_yet_proven. Storage Management is the only V2 segmented event-state writer; the approved-config baseline metadata writer is active under owner-attributed history verification and the metadata-only allowlist. Production publisher scope remains rulesets/**; modules/uu.conf content remains protected."
   },
   "scheduler_lock_contract": {
@@ -1633,6 +1633,12 @@
       "source": "scripts/source_assessment_demand.py",
       "classification": "read_only_watchdog_demand_classifier",
       "evidence": "Reads only the source candidate registry manifest and the Watchdog's already-exported durable queue snapshot. Computes a cursor/discovery-scoped idempotency key and returns a decision to stdout; it has no network client, GitHub API client, repository write, queue mutation, source activation, ruleset publication or modules/uu.conf access. Queue writes remain exclusively in the registered Watchdog task-queue supervision job through the existing SHA-CAS and fencing path."
+    },
+    {
+      "program_id": "script_shadowrocket_ini",
+      "source": "scripts/shadowrocket_ini.py",
+      "classification": "pure_library_no_repository_mutation",
+      "evidence": "Consumes UTF-8 config text and a section name, returns comment-aware section blocks and source line numbers. It has no filesystem, network, GitHub API, queue, workflow-dispatch, repository-write, source-activation or protected-config mutation capability."
     }
   ],
   "control_plane_side_effects": [
@@ -1742,7 +1748,7 @@
   "direct_mutation_scan": {
     "status": "partial_python_direct_callsite_scan",
     "scanner": "tests/test_transitive_write_site_inventory.py",
-    "registered_component_count": 70,
+    "registered_component_count": 71,
     "mutation_api_families": [
       "Path/open write modes",
       "Path write_text/write_bytes/unlink/mkdir/replace/rename/touch",
