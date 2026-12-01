@@ -59,12 +59,27 @@ def scope_intersects(candidate_scope: str, domain: str, kind: str, target: str) 
 
 
 def parse_skip_proxy(config_text: str) -> list[str]:
-    if config_text.count("[General]") != 1 or config_text.count("[Rule]") != 1:
-        raise ValueError("cannot isolate [General] section for skip-proxy audit")
-    block = config_text.split("[General]", 1)[1].split("[Rule]", 1)[0]
-    for raw in block.splitlines():
+    """Read skip-proxy only from the single General section.
+
+    Shadowrocket configurations may contain multiple [Rule] sections; section
+    boundaries, not a global count of [Rule], determine the General block.
+    """
+    general_blocks: list[list[str]] = []
+    current_section = None
+    for raw in config_text.splitlines():
         line = raw.strip()
-        if line.lower().startswith("skip-proxy") and "=" in line:
+        if line.startswith("[") and line.endswith("]"):
+            current_section = line[1:-1].strip().lower()
+            if current_section == "general":
+                general_blocks.append([])
+            continue
+        if current_section == "general":
+            general_blocks[-1].append(raw)
+    if len(general_blocks) != 1:
+        raise ValueError("cannot isolate a unique [General] section for skip-proxy audit")
+    for raw in general_blocks[0]:
+        line = raw.strip()
+        if line and not line.startswith("#") and line.lower().startswith("skip-proxy") and "=" in line:
             return [item.strip().lower() for item in line.split("=", 1)[1].split(",") if item.strip()]
     return []
 
