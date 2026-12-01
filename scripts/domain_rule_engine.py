@@ -47,19 +47,19 @@ def load_domain_rules(config_path: Path):
         kind = fields[0].upper()
         if kind in {"AND", "OR", "NOT"}:
             if "DOMAIN" in line.upper():
-                conditional_domain_lines.append((base_line + line_no, line))
+                conditional_domain_lines.append((line_no, line))
             continue
         if kind not in {"DOMAIN", "DOMAIN-SUFFIX"}:
             continue
         if len(fields) < 3:
-            ignored_domain_lines.append((base_line + line_no, line))
+            ignored_domain_lines.append((line_no, line))
             continue
         domain = fields[1].lower().lstrip(".")
         policy = fields[2].upper()
         if not DOMAIN_RE.fullmatch(domain) or policy not in POLICIES:
-            ignored_domain_lines.append((base_line + line_no, line))
+            ignored_domain_lines.append((line_no, line))
             continue
-        rules.append(DomainRule(kind, domain, policy, base_line + line_no, line))
+        rules.append(DomainRule(kind, domain, policy, line_no, line))
     rules.sort(key=lambda item: item.line)
     return rules, conditional_domain_lines, ignored_domain_lines
 
