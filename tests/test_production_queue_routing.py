@@ -20,6 +20,11 @@ class ProductionQueueRoutingTests(unittest.TestCase):
         self.assertIn("GitHubContentsJsonStore", queue_store)
         self.assertIn("sha", queue_store.lower())
 
+    def test_queue_store_changes_wake_watchdog_control_plane(self):
+        workflow = WATCHDOG.read_text(encoding="utf-8")
+        self.assertIn('      - "storage/v2/**"', workflow)
+        self.assertIn('      - "scripts/**"', workflow)
+
     def test_queue_supervision_checks_relevant_predecessors(self):
         workflow = WATCHDOG.read_text(encoding="utf-8")
         queue_job = workflow.split("  task-queue-supervision:", 1)[1]
