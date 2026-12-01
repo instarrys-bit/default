@@ -4,12 +4,12 @@
   "status": "retired_archival_snapshot",
   "source_registry_blob_sha": "f10eb04382073718b0a93df8d96bdc4a441b80a6",
   "summary": {
-    "registered_programs": 74,
-    "python_components": 70,
+    "registered_programs": 75,
+    "python_components": 71,
     "python_components_with_concrete_io_contract": 4,
     "python_components_with_declared_registry_dependencies": 20,
     "independently_dispatchable_python_components": 0,
-    "note": "Counts are reconciled to the current 74-entry registry (70 Python components and four workflows). The repository has exactly four workflow entry points; independent Python dispatch remains disabled under the monolithic fallback."
+    "note": "Counts are reconciled to the current 75-entry registry (71 Python components and four workflows). The repository has exactly four workflow entry points; independent Python dispatch remains disabled under the monolithic fallback."
   },
   "policy": {
     "watchdog_is_top_level_orchestrator": true,
@@ -2270,6 +2270,36 @@
       "dispatch_status": "disabled",
       "missing_contract_fields": [],
       "audit_note": "Pure read-only helper. It does not independently dispatch Discovery or Assessment, mutate the durable queue, write rulesets or access modules/uu.conf. It prevents ALREADY_SATISFIED from hiding a non-zero assessment backlog and refuses infinite replay when the same cursor batch has reached a terminal task state."
+    },
+    {
+      "id": "script_shadowrocket_ini",
+      "path": "scripts/shadowrocket_ini.py",
+      "declared_capabilities": [
+        "configuration_section_parsing"
+      ],
+      "registry_dependencies": [],
+      "current_registry_inputs": [
+        "UTF-8 Shadowrocket configuration text and target section name"
+      ],
+      "current_registry_outputs": [
+        "real section blocks and ordered source lines with original 1-based line numbers"
+      ],
+      "current_invocation": "python_module_import",
+      "contract_status": "incomplete",
+      "dispatch_status": "disabled",
+      "missing_contract_fields": [
+        "standalone_input_schema",
+        "standalone_output_schema",
+        "read_resources",
+        "write_resources",
+        "transitive_side_effects",
+        "dependency_edges",
+        "idempotency_key",
+        "resource_lease_keys",
+        "success_predicate",
+        "independent_verifier"
+      ],
+      "audit_note": "Pure deterministic parser helper. It performs no filesystem, network, GitHub API, queue mutation, workflow dispatch, repository write, source activation or protected-config access."
     }
   ],
   "workflow_capabilities": [
@@ -2372,8 +2402,8 @@
   ],
   "review_context": {
     "release_id": "shadowrocket-automation-four-workflow-monolithic-2026.11.22.1",
-    "execution_adapters_blob_sha": "eef8ec81ecf0a79f554293ac54484a134c4eb9bd",
-    "program_registry_blob_sha": "356b9d57093a034311ce5d3abe316d3a9b69d2c2",
+    "execution_adapters_blob_sha": "ae7cc180413e20840c383c555b0a5326ce4b7818",
+    "program_registry_blob_sha": "e7ad0cb8a5af1ca3ae2abfa88aaeb51889b3050e",
     "note": "Historical V1 contract details are retained for traceability only and are not an activation authority. Counts and registered program paths are reconciled to the current 74-entry registry (70 Python components and four workflows). Current runtime topology is monolithic fallback; independent Python dispatch remains disabled. Baseline registration is runner-local proposal-only and metadata changes require a separate reviewed pull request.",
     "release_manifest_blob_sha": "1c206ebb95a8ce15074139e5adca0450183d6101"
   }
