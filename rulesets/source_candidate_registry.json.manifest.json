@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54525,
-  "total_shard_bytes": 45022158,
-  "total_document_bytes": 45023512,
+  "total_shard_bytes": 46357725,
+  "total_document_bytes": 46359074,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-73e2b7fec4d0103c-52c95ce1d9",
+  "shard_directory": "source_candidate_registry.json.parts-1a9d93d4719f45fe-f0bca67a61",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-11-30T23:58:09.151010+00:00",
+    "updated_at": "2026-12-01T00:18:28.755849+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46539135982",
-      "workflow_head_sha": "0e4fbdbd40d80b6d92ba42c783ff2fa204bf1481",
-      "artifact_sha256": "4f4b6d8f22081b2d9cd8f5386070c1a080ad44cfb38e96962e58889102b23718",
+      "workflow_run_id": "46541617435",
+      "workflow_head_sha": "93c3ee5f5ef7faa7c066004620da1d48671bbbdf",
+      "artifact_sha256": "44528e0b857fba1fee323b7e38d63672b561ea022bb5142f3036ee422a02c39a",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-11-30T23:58:09.151010+00:00"
+      "recorded_at": "2026-12-01T00:18:28.755849+00:00"
     },
     "repository_count": 1811,
     "source_file_count": 52714,
-    "pending_assessment_count": 50343,
+    "pending_assessment_count": 50306,
     "discovery_fingerprint": "36c71875f4830ae8882ea13dbc9704ebfcad26f046479a7de2c614c725c10233",
     "latest_assessment": {
-      "workflow_run_id": "46539135982",
-      "updated_at": "2026-11-30T23:58:09.151010+00:00",
+      "workflow_run_id": "46541617435",
+      "updated_at": "2026-12-01T00:18:28.755849+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 96,
-      "next_cursor_url": "https://raw.githubusercontent.com/KuGouGo/Rules/main/sources/custom/ip/cloudflare.list",
-      "batch_id": "2026-11-30T23:51:07.859961+00:00",
+      "persisted_success_count": 97,
+      "next_cursor_url": "https://raw.githubusercontent.com/LeventLei/shadowrocket-rules/master/paypal.list",
+      "batch_id": "2026-12-01T00:10:30.424484+00:00",
       "candidate_url_count": 40895
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -42,17 +42,17 @@
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
-      "records": 49099,
-      "bytes": 39294810,
-      "sha256": "77608f0ca511730e00b6e9706b02ffae783683f9ddbc2c5a43a0270fa5c4a192",
-      "uncompressed_bytes": 110162919
+      "records": 48477,
+      "bytes": 39917819,
+      "sha256": "31f8b7584616b2d500b2d33d049431dd6be59893c7e0a59867d78584e448c360",
+      "uncompressed_bytes": 110871546
     },
     {
       "file": "part-000001.jsonl.gz",
-      "records": 5426,
-      "bytes": 5727348,
-      "sha256": "2e7af4e6ef87a5b5bfb8ec40e911df0b1518d38f4eb7a04ca3697a992e2582a7",
-      "uncompressed_bytes": 14778266
+      "records": 6048,
+      "bytes": 6439906,
+      "sha256": "f543c0f7aecf88ee260014c1fbf742e757f4398f8496213b6630d55b9c59e626",
+      "uncompressed_bytes": 16573645
     }
   ]
 }
