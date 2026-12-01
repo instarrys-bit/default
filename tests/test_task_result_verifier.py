@@ -238,6 +238,7 @@ class TaskResultVerifierTests(unittest.TestCase):
         task_id = self.store.document["tasks"][0]["task_id"]
         task = self.store.document["tasks"][0]
         task["created_at"] = "2026-11-03T03:50:44Z"
+        task["requester_program_id"] = "workflow_automation_watchdog"
         task["status"] = "QUEUED"
         task["attempts"] = 1
         task["lease"] = None
