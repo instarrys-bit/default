@@ -79,7 +79,7 @@ class GitHubContentsJsonStore:
             raise QueueStoreError(f"{source} returned empty Base64 content")
         try:
             # GitHub may line-wrap Base64 in Git Blobs API responses; ignore only ASCII whitespace.
-            compact = encoded.translate(str.maketrans("", "", " \\t\\r\\n"))
+            compact = encoded.translate(str.maketrans("", "", " \t\r\n"))
             raw = base64.b64decode(compact.encode("ascii"), validate=True)
             if not raw:
                 raise QueueStoreError(f"{source} decoded to an empty document")
