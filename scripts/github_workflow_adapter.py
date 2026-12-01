@@ -129,7 +129,7 @@ class GitHubWorkflowClient:
             raise ValueError("workflow run page must be a positive integer")
         params = {"branch": ref, "per_page": 100, "page": page}
         if created_since is not None:
-            if not isinstance(created_since, str) or not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", created_since):
+            if not isinstance(created_since, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", created_since):
                 raise ValueError("workflow run created_since must be an ISO date")
             params["created"] = f">={created_since}"
         query = urlencode(params)
