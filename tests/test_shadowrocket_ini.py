@@ -36,6 +36,12 @@ class ShadowrocketIniSectionTests(unittest.TestCase):
         self.assertEqual(blocks[0][0], 4)
         self.assertEqual(blocks[1][0], 10)
 
+    def test_repository_user_config_parses_without_mutation(self):
+        rules, conditional, ignored = load_domain_rules(ROOT / "modules/uu.conf")
+        self.assertGreater(len(rules), 0)
+        self.assertIsInstance(conditional, list)
+        self.assertIsInstance(ignored, list)
+
     def test_general_section_is_unique_despite_rule_mentions_in_comments(self):
         lines = section_lines(CONFIG, "General", unique=True)
         self.assertEqual(
