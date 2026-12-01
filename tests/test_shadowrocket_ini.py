@@ -85,7 +85,7 @@ class ShadowrocketIniSectionTests(unittest.TestCase):
         config = "[General]\nskip-proxy = localhost\n[Rule]\n[General]\nskip-proxy = example.com\n"
         with self.assertRaisesRegex(ValueError, "expected one real"):
             audit_parse_skip_proxy(config)
-        with self.assertRaisesRegex(ValueError, "expected one real"):
+        with self.assertRaisesRegex(SystemExit, "expected one real"):
             review_parse_skip_proxy(config)
 
 
