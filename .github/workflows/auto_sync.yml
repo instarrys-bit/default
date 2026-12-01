@@ -339,11 +339,29 @@ jobs:
           set -euo pipefail
           bash scripts/verify_publish_base.sh --check-only
 
+      - name: Restore verified Discovery snapshot for assessment continuation
+        id: restore_discovery
+        if: ${{ steps.source-mode.outputs.mode != 'independent' && inputs.production_decision == 'RECOVERY_REQUIRED' }}
+        env:
+          GH_TOKEN: ${{ secrets.AUTOMATION_WRITE_TOKEN || github.token }}
+          REPO: ${{ github.repository }}
+        run: python3 scripts/register_discovered_sources.py --restore-discovery-snapshot
+
       - name: Discover candidate source repositories (non-activating)
-        if: ${{ steps.source-mode.outputs.mode != 'independent' }}
+        if: ${{ steps.source-mode.outputs.mode != 'independent' && steps.restore_discovery.outputs.restored != 'true' }}
         env:
           GITHUB_TOKEN: ${{ secrets.AUTOMATION_WRITE_TOKEN || github.token }}
         run: python3 scripts/discover_sources.py
+
+      - name: Preserve exact Discovery snapshot for subsequent cursor batches
+        if: ${{ steps.source-mode.outputs.mode != 'independent' && steps.restore_discovery.outputs.restored != 'true' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: source-discovery-input
+          path: ${{ env.AUTOMATION_CURRENT_SOURCE_DISCOVERY_ROOT }}/sources/
+          if-no-files-found: ignore
+          retention-days: 90
+          compression-level: 6
 
       - name: Assess discovered rule-list syntax and policy claims
         if: ${{ steps.source-mode.outputs.mode != 'independent' }}
