@@ -17,6 +17,7 @@ from github_queue_store import (
     ConcurrentUpdate,
     GitHubAPIError,
     GitHubContentsQueueStore,
+    QueueStoreError,
 )
 
 
@@ -47,6 +48,11 @@ class RepositoryJsonQueueStoreTests(unittest.TestCase):
         self.remote = {"document": self.document, "sha": "blob-v1"}
         self.calls = []
         self.put_payloads = []
+        self.contents_encoding = "base64"
+        self.contents_content_override = None
+        self.blob_sha_override = None
+        self.blob_encoding_override = "base64"
+        self.blob_content_override = None
         self.store = GitHubContentsQueueStore(
             "owner/repo",
             token="test-token",
@@ -56,19 +62,42 @@ class RepositoryJsonQueueStoreTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
+    def _serialized_remote(self):
+        return json.dumps(
+            self.remote["document"], ensure_ascii=False, sort_keys=True, indent=2
+        ).encode("utf-8")
+
     def fake_urlopen(self, request, timeout=20):
         self.calls.append(request)
+        if request.method == "GET" and "/git/blobs/" in request.full_url:
+            if self.remote is None:
+                raise AssertionError("blob read attempted without a remote object")
+            raw = self._serialized_remote()
+            content = (
+                base64.b64encode(raw).decode("ascii")
+                if self.blob_content_override is None
+                else self.blob_content_override
+            )
+            return FakeResponse({
+                "sha": self.blob_sha_override or self.remote["sha"],
+                "encoding": self.blob_encoding_override,
+                "content": content,
+            })
         if request.method == "GET":
             if self.remote is None:
                 raise HTTPError(
                     request.full_url, 404, "Not Found", {},
                     BytesIO(b'{"message":"Not Found"}'),
                 )
-            raw = json.dumps(
-                self.remote["document"], ensure_ascii=False, sort_keys=True, indent=2
-            ).encode("utf-8")
+            raw = self._serialized_remote()
+            content = (
+                base64.b64encode(raw).decode("ascii")
+                if self.contents_content_override is None
+                else self.contents_content_override
+            )
             return FakeResponse({
-                "content": base64.b64encode(raw).decode("ascii"),
+                "content": content,
+                "encoding": self.contents_encoding,
                 "sha": self.remote["sha"],
             })
         if request.method == "PUT":
@@ -91,6 +120,81 @@ class RepositoryJsonQueueStoreTests(unittest.TestCase):
         self.assertIn("/repos/owner/repo/contents/automation/task_queue.json?ref=main", self.calls[0].full_url)
         self.assertEqual(self.calls[0].get_header("Authorization"), "Bearer test-token")
         self.assertFalse(any("/issues/" in request.full_url for request in self.calls))
+
+    def test_large_contents_response_falls_back_to_verified_git_blob(self):
+        self.contents_encoding = "none"
+        self.contents_content_override = ""
+        with patch("storage.v2.queue_store.urlopen", side_effect=self.fake_urlopen):
+            snapshot = self.store.read()
+
+        self.assertEqual(snapshot.document, self.document)
+        self.assertEqual(snapshot.git_blob_sha, "blob-v1")
+        self.assertIn("/git/blobs/blob-v1", self.calls[1].full_url)
+
+    def test_empty_contents_payload_falls_back_even_if_encoding_claims_base64(self):
+        self.contents_content_override = ""
+        with patch("storage.v2.queue_store.urlopen", side_effect=self.fake_urlopen):
+            snapshot = self.store.read()
+        self.assertEqual(snapshot.document, self.document)
+        self.assertEqual(len(self.calls), 2)
+
+    def test_git_blob_sha_mismatch_fails_closed(self):
+        self.contents_encoding = "none"
+        self.contents_content_override = ""
+        self.blob_sha_override = "different-blob"
+        with patch("storage.v2.queue_store.urlopen", side_effect=self.fake_urlopen):
+            with self.assertRaisesRegex(QueueStoreError, "SHA mismatch"):
+                self.store.read()
+        self.assertEqual(len(self.put_payloads), 0)
+
+    def test_empty_blob_content_fails_closed(self):
+        self.contents_encoding = "none"
+        self.contents_content_override = ""
+        self.blob_content_override = ""
+        with patch("storage.v2.queue_store.urlopen", side_effect=self.fake_urlopen):
+            with self.assertRaisesRegex(QueueStoreError, "empty Base64"):
+                self.store.read()
+
+    def test_malformed_blob_base64_fails_closed(self):
+        self.contents_encoding = "none"
+        self.contents_content_override = ""
+        self.blob_content_override = "not base64!"
+        with patch("storage.v2.queue_store.urlopen", side_effect=self.fake_urlopen):
+            with self.assertRaisesRegex(QueueStoreError, "valid Base64"):
+                self.store.read()
+
+    def test_malformed_blob_json_fails_closed(self):
+        self.contents_encoding = "none"
+        self.contents_content_override = ""
+        self.blob_content_override = base64.b64encode(b"{not-json").decode("ascii")
+        with patch("storage.v2.queue_store.urlopen", side_effect=self.fake_urlopen):
+            with self.assertRaisesRegex(QueueStoreError, "valid Base64"):
+                self.store.read()
+
+    def test_unsupported_blob_encoding_fails_closed(self):
+        self.contents_encoding = "none"
+        self.contents_content_override = ""
+        self.blob_encoding_override = "utf-8"
+        with patch("storage.v2.queue_store.urlopen", side_effect=self.fake_urlopen):
+            with self.assertRaisesRegex(QueueStoreError, "unsupported encoding"):
+                self.store.read()
+
+    def test_read_failure_never_overwrites_remote_queue(self):
+        self.contents_encoding = "none"
+        self.contents_content_override = ""
+        self.blob_sha_override = "wrong-sha"
+
+        def add_task(queue):
+            queue["revision"] += 1
+            queue["tasks"].append({"task_id": "must-not-write"})
+            return queue, "added"
+
+        with patch("storage.v2.queue_store.urlopen", side_effect=self.fake_urlopen):
+            with self.assertRaises(QueueStoreError):
+                self.store.mutate(add_task)
+
+        self.assertEqual(len(self.put_payloads), 0)
+        self.assertEqual(self.remote["document"], self.document)
 
     def test_missing_remote_uses_local_seed_without_writing(self):
         self.remote = None
@@ -231,7 +335,6 @@ class RepositoryJsonQueueStoreTests(unittest.TestCase):
             GitHubContentsQueueStore("owner/repo", "modules/uu.conf", token="test-token")
         with self.assertRaisesRegex(ValueError, "not allowlisted"):
             GitHubContentsQueueStore("owner/repo", "rulesets/direct.list", token="test-token")
-
 
     def test_compatibility_exports_use_checked_in_storage_module_without_runtime_fetch(self):
         from storage.v2 import queue_store as implementation

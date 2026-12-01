@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Storage Management JSON state store with Contents API SHA-CAS; empty revision-0 queues are valid fresh epochs, not Issue-comment snapshots."""
+"""Storage Management JSON state store with Contents API SHA-CAS and Git Blob read fallback."""
 from __future__ import annotations
-import base64, copy, hashlib, json, os
+import base64, binascii, copy, hashlib, json, os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -44,6 +44,10 @@ class GitHubContentsJsonStore:
     def contents_endpoint(self):
         return f"{self.api_url}/repos/{self.repository}/contents/{self.path}"
 
+    @property
+    def blobs_endpoint(self):
+        return f"{self.api_url}/repos/{self.repository}/git/blobs"
+
     def _request(self, method, url, payload=None):
         if not self.token:
             raise GitHubAPIError("GitHub token required")
@@ -62,7 +66,45 @@ class GitHubContentsJsonStore:
             raise GitHubAPIError(f"{method} HTTP {e.code} {e.read(400).decode('utf-8','replace')[:300]}") from None
         except (URLError, TimeoutError, OSError) as e:
             raise GitHubAPIError(str(e)) from None
-        return json.loads(raw.decode()) if raw else None
+        if not raw:
+            raise GitHubAPIError(f"{method} returned an empty HTTP response")
+        try:
+            return json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            raise GitHubAPIError(f"{method} returned malformed JSON") from None
+
+    @staticmethod
+    def _decode_base64_document(encoded, *, source):
+        if not isinstance(encoded, str) or not encoded:
+            raise QueueStoreError(f"{source} returned empty Base64 content")
+        try:
+            raw = base64.b64decode(encoded.encode("ascii"), validate=True)
+            if not raw:
+                raise QueueStoreError(f"{source} decoded to an empty document")
+            decoded = raw.decode("utf-8")
+            document = json.loads(decoded)
+        except (UnicodeEncodeError, UnicodeDecodeError, binascii.Error, ValueError, json.JSONDecodeError):
+            raise QueueStoreError(f"{source} content is not valid Base64-encoded UTF-8 JSON") from None
+        if not isinstance(document, dict):
+            raise QueueStoreError(f"{source} JSON root must be an object")
+        try:
+            _logical_sha(document)
+        except (TypeError, ValueError) as e:
+            raise QueueStoreError(f"{source} JSON schema invalid: {e}") from None
+        return document
+
+    def _read_blob(self, expected_sha):
+        if not isinstance(expected_sha, str) or not expected_sha:
+            raise QueueStoreError("Contents API omitted the Git blob SHA; refusing an unverifiable read")
+        blob = self._request("GET", f"{self.blobs_endpoint}/{expected_sha}")
+        if not isinstance(blob, dict):
+            raise QueueStoreError("Git Blobs API returned no blob object")
+        actual_sha = blob.get("sha")
+        if actual_sha != expected_sha:
+            raise QueueStoreError(f"Git blob SHA mismatch: expected {expected_sha}, received {actual_sha!r}")
+        if blob.get("encoding") != "base64":
+            raise QueueStoreError(f"Git Blobs API returned unsupported encoding: {blob.get('encoding')!r}")
+        return self._decode_base64_document(blob.get("content"), source="Git Blobs API")
 
     def _read_remote(self):
         try:
@@ -71,8 +113,17 @@ class GitHubContentsJsonStore:
             if "HTTP 404" in str(e):
                 return None
             raise
-        doc = json.loads(base64.b64decode(p["content"].encode("ascii")).decode())
-        return QueueSnapshot(document=doc, content_sha=_logical_sha(doc), git_blob_sha=p["sha"])
+        if not isinstance(p, dict):
+            raise QueueStoreError("Contents API returned no file metadata")
+        blob_sha = p.get("sha")
+        encoded = p.get("content")
+        if p.get("encoding") == "base64" and isinstance(encoded, str) and encoded:
+            doc = self._decode_base64_document(encoded, source="Contents API")
+        else:
+            # GitHub Contents API omits content for files above its 1 MiB threshold.
+            # Read the exact immutable Git object, and verify its SHA before parsing.
+            doc = self._read_blob(blob_sha)
+        return QueueSnapshot(document=doc, content_sha=_logical_sha(doc), git_blob_sha=blob_sha)
 
     def _write_remote(self, document, *, git_blob_sha, message):
         body = json.dumps(document, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
