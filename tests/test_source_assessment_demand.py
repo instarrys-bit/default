@@ -44,6 +44,82 @@ class AssessmentBacklogDemandTests(unittest.TestCase):
         self.assertEqual(result["action"], "stalled")
         self.assertEqual(result["task_id"], "task-1")
 
+    def test_stale_input_supersession_gets_one_bounded_recovery(self):
+        demand = assessment_backlog_demand(manifest(), queue())
+        prior = {"task_id": "task-old", "idempotency_key": demand["idempotency_key"],
+                 "status": "CANCELLED",
+                 "last_error": {"type": "stale_production_input_superseded"}}
+        result = assessment_backlog_demand(manifest(), queue(prior))
+        self.assertEqual(result["action"], "enqueue")
+        self.assertTrue(result["idempotency_key"].endswith(":recovery:1"))
+        self.assertEqual(result["recovery_of_task_id"], "task-old")
+
+    def test_timeout_failure_gets_bounded_recovery(self):
+        demand = assessment_backlog_demand(manifest(), queue())
+        prior = {"task_id": "task-old", "idempotency_key": demand["idempotency_key"],
+                 "status": "DEAD_LETTER",
+                 "last_error": {"type": "workflow_run_failed",
+                                "evidence": {"conclusion": "timed_out"}}}
+        result = assessment_backlog_demand(manifest(), queue(prior))
+        self.assertEqual(result["action"], "enqueue")
+        self.assertTrue(result["idempotency_key"].endswith(":recovery:1"))
+
+    def test_deterministic_workflow_failure_is_not_retried(self):
+        demand = assessment_backlog_demand(manifest(), queue())
+        prior = {"task_id": "task-old", "idempotency_key": demand["idempotency_key"],
+                 "status": "DEAD_LETTER",
+                 "last_error": {"type": "workflow_run_failed",
+                                "evidence": {"conclusion": "failure"}}}
+        result = assessment_backlog_demand(manifest(), queue(prior))
+        self.assertEqual(result["action"], "stalled")
+        self.assertEqual(result["task_id"], "task-old")
+
+    def test_unknown_dispatch_outcome_is_never_replayed(self):
+        demand = assessment_backlog_demand(manifest(), queue())
+        prior = {"task_id": "task-old", "idempotency_key": demand["idempotency_key"],
+                 "status": "DEAD_LETTER",
+                 "last_error": {"type": "abandoned_scheduler_run_dispatch_outcome_unknown"}}
+        result = assessment_backlog_demand(manifest(), queue(prior))
+        self.assertEqual(result["action"], "stalled")
+
+    def test_recovery_one_can_get_only_recovery_two(self):
+        demand = assessment_backlog_demand(manifest(), queue())
+        first = {"task_id": "task-old", "idempotency_key": demand["idempotency_key"],
+                 "status": "CANCELLED",
+                 "last_error": {"type": "stale_production_input_superseded"}}
+        recovery = assessment_backlog_demand(manifest(), queue(first))
+        second = {"task_id": "task-recovery-1", "idempotency_key": recovery["idempotency_key"],
+                  "status": "CANCELLED",
+                  "last_error": {"type": "stale_production_input_superseded"}}
+        result = assessment_backlog_demand(manifest(), queue(first, second))
+        self.assertEqual(result["action"], "enqueue")
+        self.assertTrue(result["idempotency_key"].endswith(":recovery:2"))
+
+    def test_recovery_two_exhaustion_fails_closed(self):
+        demand = assessment_backlog_demand(manifest(), queue())
+        first = {"task_id": "task-old", "idempotency_key": demand["idempotency_key"],
+                 "status": "CANCELLED",
+                 "last_error": {"type": "stale_production_input_superseded"}}
+        recovery = assessment_backlog_demand(manifest(), queue(first))
+        second = {"task_id": "task-recovery-1", "idempotency_key": recovery["idempotency_key"],
+                  "status": "CANCELLED",
+                  "last_error": {"type": "stale_production_input_superseded"}}
+        recovery_two = assessment_backlog_demand(manifest(), queue(first, second))
+        third = {"task_id": "task-recovery-2", "idempotency_key": recovery_two["idempotency_key"],
+                 "status": "CANCELLED",
+                 "last_error": {"type": "stale_production_input_superseded"}}
+        result = assessment_backlog_demand(manifest(), queue(first, second, third))
+        self.assertEqual(result["action"], "stalled")
+        self.assertIn("recovery limit", result["reason"])
+
+    def test_success_without_cursor_advance_fails_closed(self):
+        demand = assessment_backlog_demand(manifest(), queue())
+        prior = {"task_id": "task-old", "idempotency_key": demand["idempotency_key"],
+                 "status": "SUCCEEDED"}
+        result = assessment_backlog_demand(manifest(), queue(prior))
+        self.assertEqual(result["action"], "stalled")
+        self.assertIn("cursor did not advance", result["reason"])
+
     def test_cursor_advance_creates_new_batch_identity(self):
         first = assessment_backlog_demand(manifest(), queue())
         second = assessment_backlog_demand(manifest(cursor=CURSOR + "?page=2"), queue())
