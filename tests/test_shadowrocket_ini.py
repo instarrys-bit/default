@@ -61,6 +61,13 @@ class ShadowrocketIniSectionTests(unittest.TestCase):
         self.assertEqual(conditional, [])
         self.assertEqual(ignored, [])
 
+    def test_all_config_auditors_parse_the_real_general_section_consistently(self):
+        config = (ROOT / "modules/uu.conf").read_text(encoding="utf-8")
+        self.assertEqual(
+            review_parse_skip_proxy(config),
+            audit_parse_skip_proxy(config),
+        )
+
     def test_deterministic_review_skip_proxy_uses_shared_parser(self):
         self.assertEqual(
             review_parse_skip_proxy(CONFIG),
