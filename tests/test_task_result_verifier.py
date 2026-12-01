@@ -10,8 +10,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from remote_task_queue_runtime import claim_remote, complete_remote, enqueue_remote, validate_candidate
+from remote_task_queue_runtime import claim_remote, complete_remote, enqueue_remote, recover_remote, validate_candidate
 from task_result_verifier import validate_json_schema, verify_pending_remote
+from github_workflow_adapter import GitHubWorkflowClient
 
 
 class MemoryStore:
@@ -86,6 +87,18 @@ class TaskResultVerifierTests(unittest.TestCase):
             success=True, result=result, store=self.store,
             registry=self.registry, now=self.now,
         )
+
+    def test_list_all_runs_supports_exact_ref_pagination_and_created_since(self):
+        client = GitHubWorkflowClient("owner/repo", token="test-token")
+        with patch.object(client, "request", return_value={"workflow_runs": []}) as request:
+            client.list_all_runs("main", page=2, created_since="2026-11-03")
+        request.assert_called_once()
+        method, path = request.call_args.args
+        self.assertEqual(method, "GET")
+        self.assertIn("actions/runs?", path)
+        self.assertIn("branch=main", path)
+        self.assertIn("page=2", path)
+        self.assertIn("created=%3E%3D2026-11-03", path)
 
     def test_valid_result_is_accepted_only_by_independent_verifier(self):
         task = self.make_verifying_task({"ok": True})
@@ -213,6 +226,99 @@ class TaskResultVerifierTests(unittest.TestCase):
         self.assertEqual(saved["verification"]["status"], "failed")
         self.assertEqual(saved["last_error"]["type"], "abandoned_scheduler_run_dispatch_outcome_unknown")
         client.get_run.assert_called_once_with(12345)
+
+    def test_recovered_dispatch_intent_is_reconciled_using_exact_owner_watchdog_run(self):
+        enqueue_remote({
+            "idempotency_key": "watchdog-recovered-dispatch:test",
+            "requester_program_id": "script_requester",
+            "target_program_id": "workflow_auto_sync",
+            "capability": "production_sync",
+            "input": {"baseline_source_sha": "a" * 40},
+        }, self.store, self.registry, self.now)
+        task_id = self.store.document["tasks"][0]["task_id"]
+        task = self.store.document["tasks"][0]
+        task["created_at"] = "2026-11-03T03:50:44Z"
+        task["status"] = "QUEUED"
+        task["attempts"] = 1
+        task["state_history"] = ["QUEUED", "CLAIMED", "QUEUED"]
+        task["lease"] = None
+        task["last_error"] = {
+            "type": "lease_expired",
+            "message": "Worker lease expired before completion.",
+        }
+        task["dispatch_intent"] = {
+            "workflow_id": 99, "workflow_path": ".github/workflows/auto_sync.yml",
+            "ref": "main", "requested_head_sha": "b" * 40, "task_id": task_id,
+            "dispatch_attempt": 1, "correlation_id": f"{task_id}-a1",
+            "correlation_title": f"Automation task {task_id}-a1",
+            "inputs": {"automation_task_id": f"{task_id}-a1"},
+            "prepared_at": "2026-11-03T03:50:51Z",
+        }
+        adapters = {"schema_version": 1, "adapters": [{
+            "target_program_id": "workflow_auto_sync",
+            "adapter_type": "github_actions_workflow", "enabled": True,
+            "interface_status": "workflow_dispatch_reviewed",
+            "workflow": {"path": ".github/workflows/auto_sync.yml", "dispatchable": True},
+        }]}
+        owner_run = {
+            "id": 12345, "path": ".github/workflows/automation-watchdog.yml",
+            "head_branch": "main", "head_sha": "a" * 40,
+            "created_at": "2026-11-03T03:50:22Z",
+            "updated_at": "2026-11-03T03:50:56Z",
+        }
+        client = Mock()
+        client.list_all_runs.return_value = {"workflow_runs": [owner_run]}
+        client.get_run.return_value = {
+            **owner_run, "status": "completed", "conclusion": "failure",
+        }
+        with patch("task_result_verifier.inspect_correlated_run", return_value={
+            "state": "pending", "reason": "correlated workflow run is not visible yet",
+        }):
+            report = verify_pending_remote(
+                self.store, self.registry, adapters,
+                datetime(2026, 11, 3, 4, 0, tzinfo=timezone.utc),
+                workflow_client=client,
+            )
+        saved = self.store.document["tasks"][0]
+        self.assertEqual(report["rejected"], [task_id])
+        self.assertEqual(saved["status"], "DEAD_LETTER")
+        self.assertEqual(saved["last_error"]["type"], "abandoned_scheduler_run_dispatch_outcome_unknown")
+        self.assertEqual(saved["last_error"]["evidence"]["owner_run_id"], 12345)
+        client.list_all_runs.assert_called_once_with("main", page=1, created_since="2026-11-03")
+        client.get_run.assert_called_once_with(12345)
+
+    def test_expired_claim_with_dispatch_intent_is_left_for_workflow_verifier(self):
+        enqueue_remote({
+            "idempotency_key": "watchdog-expired-dispatch:test",
+            "requester_program_id": "script_requester",
+            "target_program_id": "workflow_auto_sync",
+            "capability": "production_sync",
+            "input": {},
+        }, self.store, self.registry, self.now)
+        task_id = self.store.document["tasks"][0]["task_id"]
+        claimed = claim_remote(
+            "12345", self.store, self.registry,
+            eligible_task_ids={task_id}, now=self.now,
+        )
+        claimed["dispatch_intent"] = {
+            "workflow_id": 99,
+            "workflow_path": ".github/workflows/auto_sync.yml",
+            "ref": "main",
+            "requested_head_sha": "b" * 40,
+            "task_id": task_id,
+            "dispatch_attempt": 1,
+            "correlation_id": f"{task_id}-a1",
+            "correlation_title": f"Automation task {task_id}-a1",
+            "prepared_at": "2026-11-03T03:50:51Z",
+        }
+        claimed["lease"]["expires_at"] = "2026-11-03T03:00:00Z"
+
+        recovered = recover_remote(self.store, self.registry, self.now)
+        saved = self.store.document["tasks"][0]
+        self.assertEqual(recovered, [])
+        self.assertEqual(saved["status"], "CLAIMED")
+        self.assertEqual(saved["lease"]["owner"], "12345")
+        self.assertIsInstance(saved["dispatch_intent"], dict)
 
     def test_completed_watchdog_claim_without_dispatch_intent_is_requeued(self):
         enqueue_remote({

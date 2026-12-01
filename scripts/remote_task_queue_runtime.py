@@ -336,16 +336,29 @@ def recover_remote(store: GitHubContentsQueueStore, registry: dict, now: datetim
         for task in queue["tasks"]:
             if task.get("status") != "CLAIMED":
                 continue
+            # A persisted workflow dispatch intent must be reconciled against the
+            # exact child run before releasing its owning Watchdog lease. The
+            # verifier has the workflow API context needed to distinguish a
+            # submitted child from an abandoned/unknown dispatch.
+            if isinstance(task.get("dispatch_intent"), dict):
+                continue
             lease = task.get("lease") or {}
             if datetime.fromisoformat(lease["expires_at"].replace("Z", "+00:00")) > now:
                 continue
+            owner = lease.get("owner")
+            expires_at = lease.get("expires_at")
             task["lease"] = None
             try:
                 release_resource_leases_in_queue(queue, task, now)
             except ValueError:
                 # A newer fencing epoch already owns the resource; never release it.
                 pass
-            task["last_error"] = {"type": "lease_expired", "message": "Worker lease expired before completion."}
+            task["last_error"] = {
+                "type": "lease_expired",
+                "message": "Worker lease expired before completion.",
+                "owner_run_id": int(owner) if isinstance(owner, str) and owner.isdigit() else None,
+                "lease_expires_at": expires_at,
+            }
             if task["attempts"] < task["max_attempts"]:
                 task["status"] = "QUEUED"
                 task["state_history"].append("QUEUED")

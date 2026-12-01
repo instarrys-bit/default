@@ -122,6 +122,19 @@ class GitHubWorkflowClient:
         query = urlencode(params)
         return self.request("GET", f"actions/workflows/{workflow_id}/runs?{query}")
 
+    def list_all_runs(self, ref: str, page: int = 1,
+                      created_since: str | None = None) -> dict:
+        """List all workflow runs on one ref for exact owner-run recovery."""
+        if isinstance(page, bool) or not isinstance(page, int) or page < 1:
+            raise ValueError("workflow run page must be a positive integer")
+        params = {"branch": ref, "per_page": 100, "page": page}
+        if created_since is not None:
+            if not isinstance(created_since, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", created_since):
+                raise ValueError("workflow run created_since must be an ISO date")
+            params["created"] = f">={created_since}"
+        query = urlencode(params)
+        return self.request("GET", f"actions/runs?{query}")
+
     def get_run(self, run_id: int) -> dict:
         return self.request("GET", f"actions/runs/{run_id}")
 

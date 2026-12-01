@@ -167,6 +167,57 @@ def validate_json_schema(value: object, schema: dict) -> list[str]:
     return errors
 
 
+def find_owning_watchdog_run(workflow_client, task: dict) -> dict | None:
+    """Find the unique Watchdog run that was active when a recovered task was dispatched."""
+    payload = task.get("input") if isinstance(task.get("input"), dict) else {}
+    intent = task.get("dispatch_intent") if isinstance(task.get("dispatch_intent"), dict) else {}
+    source_sha = payload.get("baseline_source_sha")
+    created_at = task.get("created_at")
+    prepared_at = intent.get("prepared_at")
+    if (not isinstance(source_sha, str) or len(source_sha) != 40
+            or any(ch not in "0123456789abcdef" for ch in source_sha)
+            or not isinstance(created_at, str) or not isinstance(prepared_at, str)):
+        return None
+    try:
+        task_created = datetime.fromisoformat(created_at.replace("Z", "+00:00"))
+        dispatch_prepared = datetime.fromisoformat(prepared_at.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+    matches = []
+    page = 1
+    created_since = task_created.date().isoformat()
+    while page <= 10:
+        response = workflow_client.list_all_runs("main", page=page, created_since=created_since)
+        runs = response.get("workflow_runs") if isinstance(response, dict) else None
+        if not isinstance(runs, list):
+            raise WorkflowAPIError("all-workflow runs response is missing workflow_runs")
+        for run in runs:
+            if not isinstance(run, dict):
+                continue
+            if (run.get("path") != ".github/workflows/automation-watchdog.yml"
+                    or run.get("head_branch") != "main"
+                    or run.get("head_sha") != source_sha
+                    or not isinstance(run.get("id"), int)
+                    or isinstance(run.get("id"), bool)):
+                continue
+            try:
+                run_created = datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
+                run_updated = datetime.fromisoformat(run["updated_at"].replace("Z", "+00:00"))
+            except (KeyError, TypeError, ValueError):
+                continue
+            if run_created <= task_created and run_updated >= dispatch_prepared:
+                matches.append(run)
+        if len(matches) > 1:
+            raise WorkflowAPIError("multiple Watchdog runs match the recovered task owner identity")
+        if len(runs) < 100:
+            break
+        page += 1
+    if page > 10:
+        raise WorkflowAPIError("Watchdog owner-run search exceeded the 10-page safety bound")
+    return matches[0] if matches else None
+
+
 def verify_pending_remote(store, registry: dict, adapters: dict,
                           now: datetime | None = None, workflow_client=None) -> dict:
     now = now or now_utc()
@@ -326,14 +377,30 @@ def verify_pending_remote(store, registry: dict, adapters: dict,
                     # terminal for at least two minutes, fence off the ambiguous
                     # dispatch instead of holding production resources for hours.
                     if (
-                        task.get("status") == "CLAIMED"
+                        task.get("status") in {"CLAIMED", "QUEUED"}
                         and observation.get("state") == "pending"
                         and observation.get("run_id") is None
                     ):
                         lease = task.get("lease") if isinstance(task.get("lease"), dict) else {}
-                        owner = lease.get("owner")
+                        last_error = task.get("last_error") if isinstance(task.get("last_error"), dict) else {}
+                        owner = lease.get("owner") or last_error.get("owner_run_id")
+                        owner_run = None
                         if isinstance(owner, str) and owner.isdigit():
                             owner_run = workflow_client.get_run(int(owner))
+                        elif isinstance(owner, int) and not isinstance(owner, bool) and owner > 0:
+                            owner_run = workflow_client.get_run(owner)
+                        elif (
+                            task.get("status") == "QUEUED"
+                            and last_error.get("type") == "lease_expired"
+                            and task.get("target_program_id") == "workflow_auto_sync"
+                            and isinstance(task.get("dispatch_intent"), dict)
+                            and task["dispatch_intent"].get("workflow_path") == ".github/workflows/auto_sync.yml"
+                        ):
+                            owner_summary = find_owning_watchdog_run(workflow_client, task)
+                            if isinstance(owner_summary, dict):
+                                owner = owner_summary.get("id")
+                                owner_run = workflow_client.get_run(int(owner))
+                        if isinstance(owner_run, dict):
                             owner_updated = owner_run.get("updated_at")
                             owner_path = owner_run.get("path")
                             owner_terminal = (
@@ -547,6 +614,12 @@ def verify_pending_remote(store, registry: dict, adapters: dict,
                             task["resource_lease"]["status"] = "LOST"
                             task["resource_lease"]["lost_at"] = stamp(now)
                     task["lease"] = None
+                    if task.get("status") == "QUEUED":
+                        # QUEUED cannot transition directly to DEAD_LETTER.
+                        # A persisted dispatch intent authorizes the explicit
+                        # verification transition before fencing the ambiguity.
+                        task["status"] = "VERIFYING"
+                        task["state_history"].append("VERIFYING")
                     task["status"] = "DEAD_LETTER"
                     task["state_history"].append("DEAD_LETTER")
                     rejected.append(task["task_id"])
