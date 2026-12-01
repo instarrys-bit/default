@@ -176,7 +176,7 @@ class RepositoryJsonQueueStoreTests(unittest.TestCase):
         self.contents_content_override = ""
         raw = self._serialized_remote()
         encoded = base64.b64encode(raw).decode("ascii")
-        self.blob_content_override = "\\n".join(
+        self.blob_content_override = "\n".join(
             encoded[index:index + 64] for index in range(0, len(encoded), 64)
         )
         with patch("storage.v2.queue_store.urlopen", side_effect=self.fake_urlopen):
