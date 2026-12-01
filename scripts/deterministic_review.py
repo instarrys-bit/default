@@ -11,6 +11,7 @@ from functools import lru_cache
 from pathlib import Path
 from datetime import datetime,timezone
 from domain_rule_engine import RuleIndex,load_domain_rules,inspect_suffix_scope
+from shadowrocket_ini import section_lines, section_text
 from source_registry import load_registry, validate_registry
 from review_cursor import snapshot_digest,resume_index,checkpoint
 from json_document_store import read_document,write_document,iter_document_records,append_document_records,clear_document_delta,document_delta_watermark
@@ -192,15 +193,20 @@ def atomic_json(path,payload):
     temporary.replace(path)
 @lru_cache(maxsize=8)
 def section(text,name,next_name):
-    if text.count(name)!=1 or text.count(next_name)!=1: fail("cannot isolate "+name)
-    return text.split(name,1)[1].split(next_name,1)[0]
+    try:
+        return section_text(text, name.strip().strip("[]"), required=True)
+    except ValueError as exc:
+        fail(str(exc))
 @lru_cache(maxsize=8)
 def parse_skip_proxy(text):
-    if text.count("[General]")!=1 or text.count("[Rule]")!=1: fail("cannot isolate [General] section")
-    block=text.split("[General]",1)[1].split("[Rule]",1)[0]
-    for raw in block.splitlines():
-        if raw.strip().lower().startswith("skip-proxy"):
-            return [x.strip().lower() for x in raw.split("=",1)[1].split(",") if x.strip()]
+    try:
+        lines = section_lines(text, "General", required=True, unique=True)
+    except ValueError as exc:
+        fail(str(exc))
+    for _, raw in lines:
+        line = raw.strip()
+        if line and not line.startswith(("#", ";")) and line.lower().startswith("skip-proxy") and "=" in line:
+            return [x.strip().lower() for x in line.split("=",1)[1].split(",") if x.strip()]
     return []
 def overlaps(domain, rule_domain):
     rule_domain=rule_domain.lower().strip(".")
