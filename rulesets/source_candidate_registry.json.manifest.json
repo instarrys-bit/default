@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54525,
-  "total_shard_bytes": 46533590,
-  "total_document_bytes": 46534937,
+  "total_shard_bytes": 47259607,
+  "total_document_bytes": 47260959,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-da598077392f5ba0-b830f9a8d8",
+  "shard_directory": "source_candidate_registry.json.parts-cb4dd95ac030f3d8-fd9beb0d40",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-01T00:35:44.069578+00:00",
+    "updated_at": "2026-12-01T00:57:09.655190+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46544494204",
-      "workflow_head_sha": "6daf165044255cb2a097ea2d595618058b298e5d",
-      "artifact_sha256": "3e564971e94da6b6388facc933b71fb9a2d834b7cb75428d5d1f12228683066c",
+      "workflow_run_id": "46546877822",
+      "workflow_head_sha": "9879fbb0a26df090107a06e025d54da3670f31f6",
+      "artifact_sha256": "70a570782d7f553f12b8730da40ec5f3069017b8f32f28f0e48136d47fb02df6",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-01T00:35:44.069578+00:00"
+      "recorded_at": "2026-12-01T00:57:09.655190+00:00"
     },
     "repository_count": 1811,
     "source_file_count": 52714,
-    "pending_assessment_count": 50268,
+    "pending_assessment_count": 50233,
     "discovery_fingerprint": "36c71875f4830ae8882ea13dbc9704ebfcad26f046479a7de2c614c725c10233",
     "latest_assessment": {
-      "workflow_run_id": "46544494204",
-      "updated_at": "2026-12-01T00:35:44.069578+00:00",
+      "workflow_run_id": "46546877822",
+      "updated_at": "2026-12-01T00:57:09.655190+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 98,
-      "next_cursor_url": "https://raw.githubusercontent.com/geekhuashan/Proxy-Rules/main/clashroyale.list",
-      "batch_id": "2026-12-01T00:28:48.809773+00:00",
+      "persisted_success_count": 95,
+      "next_cursor_url": "https://raw.githubusercontent.com/spacding/Proxy-Rules/main/QuantumultX/QX_iPad.conf",
+      "batch_id": "2026-12-01T00:49:05.429839+00:00",
       "candidate_url_count": 40895
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -42,17 +42,17 @@
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
-      "records": 48472,
-      "bytes": 39915717,
-      "sha256": "0d15ccfce8d158200291b169ef91d2b6245a7d87712061e32180dd24ce9c79bc",
-      "uncompressed_bytes": 110897415
+      "records": 45983,
+      "bytes": 39799176,
+      "sha256": "755109fad41322dbd6df37c17061ab62334e648e75100ade432ec41b71aed535",
+      "uncompressed_bytes": 108773261
     },
     {
       "file": "part-000001.jsonl.gz",
-      "records": 6053,
-      "bytes": 6617873,
-      "sha256": "6d1beaf6208cf258345f616b9f10a8f33bd653f4f39f02155f0b2108806ef331",
-      "uncompressed_bytes": 16909759
+      "records": 8542,
+      "bytes": 7460431,
+      "sha256": "fc2b64e75b18ce740a303e1ea62536a23ae9128713aef8863da70ebffeb9e872",
+      "uncompressed_bytes": 20396990
     }
   ]
 }
