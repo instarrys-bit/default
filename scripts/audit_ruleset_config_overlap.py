@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-from shadowrocket_ini import section_lines
 """Read-only scope-coverage audit between candidate domains and user-owned config."""
 from __future__ import annotations
+
+from shadowrocket_ini import section_lines
 
 
 import json
