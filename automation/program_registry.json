@@ -1081,6 +1081,32 @@
       }
     },
     {
+      "id": "script_shadowrocket_ini",
+      "path": "scripts/shadowrocket_ini.py",
+      "kind": "python_component",
+      "responsibility": "shared comment-aware parser for repeated Shadowrocket INI sections with original line-number preservation",
+      "capabilities": [
+        "configuration_section_parsing"
+      ],
+      "invocation": "python_module_import",
+      "inputs": [
+        "UTF-8 Shadowrocket configuration text and a section name"
+      ],
+      "outputs": [
+        "real section blocks and ordered source lines with original line numbers"
+      ],
+      "depends_on": [],
+      "dispatches": [],
+      "permission_boundary": "Pure deterministic parser helper. It performs no filesystem, network, GitHub API, queue mutation, workflow dispatch, repository write, source activation, or protected-config access.",
+      "health_check": "Covered by tests/test_shadowrocket_ini.py and the complete repository preflight suite.",
+      "orchestration": {
+        "enabled": false,
+        "allowed_callers": [],
+        "max_attempts": 0,
+        "timeout_seconds": 300
+      }
+    },
+    {
       "id": "script_source_handoff_policy",
       "path": "scripts/source_handoff_policy.py",
       "kind": "python_component",
