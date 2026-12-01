@@ -50,6 +50,7 @@ class RepositoryJsonQueueStoreTests(unittest.TestCase):
         self.put_payloads = []
         self.contents_encoding = "base64"
         self.contents_content_override = None
+        self.contents_sha_override = None
         self.blob_sha_override = None
         self.blob_encoding_override = "base64"
         self.blob_content_override = None
@@ -98,7 +99,7 @@ class RepositoryJsonQueueStoreTests(unittest.TestCase):
             return FakeResponse({
                 "content": content,
                 "encoding": self.contents_encoding,
-                "sha": self.remote["sha"],
+                "sha": self.remote["sha"] if self.contents_sha_override is None else self.contents_sha_override,
             })
         if request.method == "PUT":
             payload = json.loads(request.data.decode("utf-8"))
@@ -120,6 +121,29 @@ class RepositoryJsonQueueStoreTests(unittest.TestCase):
         self.assertIn("/repos/owner/repo/contents/automation/task_queue.json?ref=main", self.calls[0].full_url)
         self.assertEqual(self.calls[0].get_header("Authorization"), "Bearer test-token")
         self.assertFalse(any("/issues/" in request.full_url for request in self.calls))
+
+    def test_contents_api_missing_blob_sha_fails_closed_even_with_inline_content(self):
+        self.contents_sha_override = ""
+        with patch("storage.v2.queue_store.urlopen", side_effect=self.fake_urlopen):
+            with self.assertRaisesRegex(QueueStoreError, "omitted the Git blob SHA"):
+                self.store.read()
+        self.assertEqual(len(self.put_payloads), 0)
+
+    def test_over_one_mib_queue_document_uses_git_blob_fallback(self):
+        large_document = {
+            "schema_version": 1,
+            "revision": 5,
+            "tasks": [{"task_id": "large", "payload": "x" * (1024 * 1024 + 4096)}],
+            "resource_leases": {},
+        }
+        self.remote = {"document": large_document, "sha": "large-blob"}
+        self.contents_encoding = "none"
+        self.contents_content_override = ""
+        with patch("storage.v2.queue_store.urlopen", side_effect=self.fake_urlopen):
+            snapshot = self.store.read()
+        self.assertEqual(snapshot.document, large_document)
+        self.assertGreater(len(self._serialized_remote()), 1024 * 1024)
+        self.assertIn("/git/blobs/large-blob", self.calls[1].full_url)
 
     def test_large_contents_response_falls_back_to_verified_git_blob(self):
         self.contents_encoding = "none"
