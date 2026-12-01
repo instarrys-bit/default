@@ -36,7 +36,7 @@ class ProductionIntentTests(unittest.TestCase):
 
     def test_shadowrocket_ini_helper_is_a_production_input(self):
         manifest = load_manifest(ROOT / "automation" / "production_inputs.json")
-        self.assertIn("scripts/shadowrocket_ini.py", manifest.production_input_paths)
+        self.assertIn("scripts/shadowrocket_ini.py", manifest["production_input_paths"])
 
     def test_request_observation_ledger_reads_checked_in_seed(self):
         seed = {
