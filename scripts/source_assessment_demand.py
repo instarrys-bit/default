@@ -103,14 +103,14 @@ def assessment_backlog_demand(manifest: dict, queue: dict) -> dict:
                     "idempotency_key": latest_key, "cursor_sha256": cursor_sha256,
                     "discovery_fingerprint": discovery_fingerprint,
                     "pending_assessment_count": pending}
-        recovery_number = 1 if latest_key == base_key else 2
-        if recovery_number > 2:
+        if latest_key == base_key + ":recovery:2":
             return {"action": "stalled",
                     "reason": "bounded assessment recovery limit reached; refusing another automatic replay",
                     "task_id": latest_task.get("task_id"), "task_status": latest_task.get("status"),
                     "idempotency_key": latest_key, "cursor_sha256": cursor_sha256,
                     "discovery_fingerprint": discovery_fingerprint,
                     "pending_assessment_count": pending}
+        recovery_number = 1 if latest_key == base_key else 2
         recovery_key = base_key + f":recovery:{recovery_number}"
         if matching_by_key.get(recovery_key) is not None:
             prior = matching_by_key[recovery_key]
