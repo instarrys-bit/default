@@ -8,6 +8,7 @@ from audit_ruleset_config_overlap import (
     all_rule_lines,
     audit,
     match_candidate,
+    parse_skip_proxy,
     scope_covers_candidate,
     skip_proxy_match,
 )
@@ -24,6 +25,23 @@ DOMAIN,late.example.com,REJECT
             (2, "RULE-SET,https://example.invalid/proxy.list,PROXY"),
             (3, "DOMAIN,late.example.com,REJECT"),
         ])
+
+    def test_skip_proxy_parser_accepts_multiple_rule_sections(self):
+        config = """[General]
+skip-proxy = localhost, *.example.cn
+[Rule]
+DOMAIN,first.example.com,DIRECT
+[Host]
+127.0.0.1 localhost
+[Rule]
+DOMAIN,second.example.com,PROXY
+"""
+        self.assertEqual(parse_skip_proxy(config), ["localhost", "*.example.cn"])
+
+    def test_skip_proxy_parser_rejects_duplicate_general_sections(self):
+        config = "[General]\nskip-proxy = localhost\n[Rule]\n[General]\nskip-proxy = example.com\n"
+        with self.assertRaisesRegex(ValueError, "unique \\[General\\]"):
+            parse_skip_proxy(config)
 
     def test_exact_candidate_is_covered_by_exact_or_parent_suffix(self):
         self.assertTrue(scope_covers_candidate("exact_candidate", "api.example.com", "DOMAIN", "api.example.com"))
