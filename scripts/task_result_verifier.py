@@ -614,6 +614,12 @@ def verify_pending_remote(store, registry: dict, adapters: dict,
                             task["resource_lease"]["status"] = "LOST"
                             task["resource_lease"]["lost_at"] = stamp(now)
                     task["lease"] = None
+                    if task.get("status") == "QUEUED":
+                        # QUEUED cannot transition directly to DEAD_LETTER.
+                        # A persisted dispatch intent authorizes the explicit
+                        # verification transition before fencing the ambiguity.
+                        task["status"] = "VERIFYING"
+                        task["state_history"].append("VERIFYING")
                     task["status"] = "DEAD_LETTER"
                     task["state_history"].append("DEAD_LETTER")
                     rejected.append(task["task_id"])
