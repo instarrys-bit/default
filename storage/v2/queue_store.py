@@ -116,6 +116,8 @@ class GitHubContentsJsonStore:
         if not isinstance(p, dict):
             raise QueueStoreError("Contents API returned no file metadata")
         blob_sha = p.get("sha")
+        if not isinstance(blob_sha, str) or not blob_sha:
+            raise QueueStoreError("Contents API omitted the Git blob SHA; refusing an unverifiable read")
         encoded = p.get("content")
         if p.get("encoding") == "base64" and isinstance(encoded, str) and encoded:
             doc = self._decode_base64_document(encoded, source="Contents API")
