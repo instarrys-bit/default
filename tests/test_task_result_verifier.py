@@ -241,7 +241,6 @@ class TaskResultVerifierTests(unittest.TestCase):
         task["status"] = "QUEUED"
         task["attempts"] = 1
         task["lease"] = None
-        task["resource_lease"] = {"status": "RELEASED"}
         task["last_error"] = {
             "type": "lease_expired",
             "message": "Worker lease expired before completion.",
