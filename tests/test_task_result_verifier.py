@@ -240,6 +240,7 @@ class TaskResultVerifierTests(unittest.TestCase):
         task["created_at"] = "2026-11-03T03:50:44Z"
         task["status"] = "QUEUED"
         task["attempts"] = 1
+        task["state_history"] = ["QUEUED", "CLAIMED", "QUEUED"]
         task["lease"] = None
         task["last_error"] = {
             "type": "lease_expired",
