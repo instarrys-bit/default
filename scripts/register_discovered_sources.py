@@ -528,7 +528,7 @@ def restore_prior_discovery_snapshot(
         if github_output is not None:
             github_output.parent.mkdir(parents=True, exist_ok=True)
             with github_output.open("a", encoding="utf-8") as stream:
-                stream.write(f"restored={'true' if value else 'false'}\\n")
+                stream.write(f"restored={'true' if value else 'false'}\n")
 
     def write_env(values: dict[str, str]) -> None:
         if github_env is None:
@@ -536,9 +536,9 @@ def restore_prior_discovery_snapshot(
         github_env.parent.mkdir(parents=True, exist_ok=True)
         with github_env.open("a", encoding="utf-8") as stream:
             for key, value in values.items():
-                if "\\n" in value or "\\r" in value:
+                if "\n" in value or "\r" in value:
                     raise ValueError("Discovery snapshot provenance contains a newline")
-                stream.write(f"{key}={value}\\n")
+                stream.write(f"{key}={value}\n")
 
     download_root = runner_temp / "source-discovery-download"
     restored_root = runner_temp / "source-discovery-restored"
