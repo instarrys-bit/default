@@ -35,7 +35,6 @@ DOMAIN,graph.instagram.com.edgekey.net,REJECT
 DOMAIN,ogads-pa.clients6.google.com,REJECT
 DOMAIN,firebaselogging-pa.googleapis.com,REJECT
 DOMAIN-SUFFIX,app-measurement.com,REJECT
-DOMAIN-SUFFIX,app-analytics-services.com,REJECT
 [URL Rewrite]
 # === 3. YouTube 音视频流贴片广告、中插广告、伴随横幅与统计探针拦截 ===
 # 阻断 googlevideo 贴片广告流初始化 (避免直接 reject-200 videoplayback 导致 videoplayfailed400)
