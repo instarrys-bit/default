@@ -6,6 +6,9 @@ import hashlib
 import json
 import os
 import re
+import shutil
+import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
@@ -468,18 +471,170 @@ def load_discovery() -> tuple[dict, dict]:
     else:
         path = ROOT / "sources/discovered_sources.json"
     discovery = read_document(path, "candidates", {"candidates": []})
+    canonical = json.dumps(discovery, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    artifact_sha = hashlib.sha256(canonical).hexdigest()
+    override_run_id = os.environ.get("AUTOMATION_SOURCE_DISCOVERY_RUN_ID", "").strip()
+    override_head_sha = os.environ.get("AUTOMATION_SOURCE_DISCOVERY_HEAD_SHA", "").strip()
+    override_workflow = os.environ.get("AUTOMATION_SOURCE_DISCOVERY_WORKFLOW_NAME", "").strip()
+    override_sha = os.environ.get("AUTOMATION_SOURCE_DISCOVERY_SHA256", "").strip()
+    if any((override_run_id, override_head_sha, override_workflow, override_sha)):
+        if (not override_run_id.isdigit()
+                or not re.fullmatch(r"[0-9a-f]{40}", override_head_sha)
+                or override_workflow != "Shadowrocket Deterministic Domain Audit (User Config Baseline)"
+                or not re.fullmatch(r"[0-9a-f]{64}", override_sha)
+                or artifact_sha != override_sha):
+            raise ValueError("reused Discovery snapshot provenance or logical artifact SHA-256 is invalid")
+        return discovery, {
+            "workflow_name": override_workflow,
+            "workflow_run_id": override_run_id,
+            "workflow_head_sha": override_head_sha,
+            "artifact_sha256": artifact_sha,
+            "mode": "reused_snapshot",
+        }
     run_id = os.environ.get("GITHUB_RUN_ID", "")
     head_sha = os.environ.get("GITHUB_SHA", "")
     if not run_id.isdigit() or not re.fullmatch(r"[0-9a-f]{40}", head_sha):
         raise ValueError("monolithic discovery fallback requires the current workflow run identity")
-    canonical = json.dumps(discovery, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     return discovery, {
         "workflow_name": os.environ.get("GITHUB_WORKFLOW", "monolithic-fallback"),
         "workflow_run_id": run_id,
         "workflow_head_sha": head_sha,
-        "artifact_sha256": hashlib.sha256(canonical).hexdigest(),
+        "artifact_sha256": artifact_sha,
         "mode": "monolithic_fallback",
     }
+
+
+def restore_prior_discovery_snapshot(
+    manifest_file: Path = ROOT / "rulesets/source_candidate_registry.json.manifest.json",
+    *,
+    repo: str | None = None,
+    runner_temp: Path | None = None,
+    github_env: Path | None = None,
+    github_output: Path | None = None,
+    run_command=None,
+) -> bool:
+    """Restore only the exact, successful Discovery snapshot named by the registry manifest.
+
+    Missing/expired artifacts are a normal cache miss: the caller must run fresh
+    Discovery. Any downloaded content is staged under RUNNER_TEMP and verified
+    against the manifest's canonical logical-document SHA-256 before use.
+    """
+    runner_temp = Path(runner_temp or os.environ.get("RUNNER_TEMP", "/tmp")).resolve()
+    github_env = Path(github_env or os.environ.get("GITHUB_ENV", "")) if (github_env or os.environ.get("GITHUB_ENV")) else None
+    github_output = Path(github_output or os.environ.get("GITHUB_OUTPUT", "")) if (github_output or os.environ.get("GITHUB_OUTPUT")) else None
+    repo = repo or os.environ.get("REPO", "").strip()
+
+    def write_output(value: bool) -> None:
+        if github_output is not None:
+            github_output.parent.mkdir(parents=True, exist_ok=True)
+            with github_output.open("a", encoding="utf-8") as stream:
+                stream.write(f"restored={'true' if value else 'false'}\\n")
+
+    def write_env(values: dict[str, str]) -> None:
+        if github_env is None:
+            raise ValueError("GITHUB_ENV is unavailable for Discovery snapshot handoff")
+        github_env.parent.mkdir(parents=True, exist_ok=True)
+        with github_env.open("a", encoding="utf-8") as stream:
+            for key, value in values.items():
+                if "\\n" in value or "\\r" in value:
+                    raise ValueError("Discovery snapshot provenance contains a newline")
+                stream.write(f"{key}={value}\\n")
+
+    download_root = runner_temp / "source-discovery-download"
+    restored_root = runner_temp / "source-discovery-restored"
+    try:
+        if not repo or "/" not in repo or not runner_temp.is_dir():
+            raise ValueError("repository or RUNNER_TEMP is unavailable")
+        manifest = json.loads(Path(manifest_file).read_text(encoding="utf-8"))
+        metadata = manifest.get("metadata") if isinstance(manifest, dict) else None
+        latest = metadata.get("latest_discovery") if isinstance(metadata, dict) else None
+        if not isinstance(latest, dict):
+            raise ValueError("registry manifest has no latest Discovery provenance")
+        run_id = str(latest.get("workflow_run_id", ""))
+        workflow_name = str(latest.get("workflow_name", ""))
+        head_sha = str(latest.get("workflow_head_sha", ""))
+        artifact_sha = str(latest.get("artifact_sha256", ""))
+        discovery_fingerprint = str(metadata.get("discovery_fingerprint", ""))
+        if (not run_id.isdigit()
+                or workflow_name != "Shadowrocket Deterministic Domain Audit (User Config Baseline)"
+                or not re.fullmatch(r"[0-9a-f]{40}", head_sha)
+                or not re.fullmatch(r"[0-9a-f]{64}", artifact_sha)
+                or not re.fullmatch(r"[0-9a-f]{64}", discovery_fingerprint)
+                or latest.get("mode") not in {"monolithic_fallback", "reused_snapshot"}):
+            raise ValueError("latest Discovery provenance is outside the approved workflow contract")
+
+        runner = run_command or subprocess.run
+        run_info_result = runner(
+            ["gh", "api", f"repos/{repo}/actions/runs/{run_id}"],
+            check=True, capture_output=True, text=True,
+        )
+        run_info = json.loads(run_info_result.stdout)
+        if (run_info.get("path") != ".github/workflows/auto_sync.yml"
+                or run_info.get("name") != workflow_name
+                or run_info.get("head_sha") != head_sha
+                or run_info.get("status") != "completed"
+                or run_info.get("conclusion") != "success"):
+            raise ValueError("the exact Discovery producer run is not a successful matching Auto Sync run")
+
+        shutil.rmtree(download_root, ignore_errors=True)
+        shutil.rmtree(restored_root, ignore_errors=True)
+        download_root.mkdir(parents=True, exist_ok=True)
+        runner(
+            ["gh", "run", "download", run_id, "--repo", repo,
+             "--name", "source-discovery-input", "--dir", str(download_root)],
+            check=True, capture_output=True, text=True,
+        )
+        candidates = [p for p in download_root.rglob("discovered_sources.json")
+                      if p.is_file() and not p.is_symlink()]
+        if len(candidates) != 1:
+            raise ValueError("Discovery artifact must contain exactly one discovered_sources.json")
+        source_file = candidates[0]
+        source_parent = source_file.parent
+        destination = restored_root / "sources"
+        destination.mkdir(parents=True, exist_ok=True)
+        copied = 0
+        for item in source_parent.iterdir():
+            if not item.name.startswith("discovered_sources.json"):
+                continue
+            if item.is_symlink() or not (item.is_file() or item.is_dir()):
+                raise ValueError("Discovery artifact contains an unsupported storage entry")
+            target = destination / item.name
+            if item.is_dir():
+                shutil.copytree(item, target)
+            else:
+                shutil.copy2(item, target)
+            copied += 1
+        if copied == 0:
+            raise ValueError("Discovery artifact did not contain a complete document and storage manifest")
+
+        restored_file = destination / "discovered_sources.json"
+        discovery = read_document(restored_file, "candidates", {"candidates": []})
+        candidates_data = discovery.get("candidates")
+        if not isinstance(candidates_data, list) or not candidates_data:
+            raise ValueError("restored Discovery snapshot has no candidate records")
+        canonical = json.dumps(discovery, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+        actual_sha = hashlib.sha256(canonical).hexdigest()
+        if actual_sha != artifact_sha:
+            raise ValueError("restored Discovery snapshot logical SHA-256 does not match the registry manifest")
+
+        write_env({
+            "AUTOMATION_CURRENT_SOURCE_DISCOVERY_ROOT": str(restored_root),
+            "AUTOMATION_PREDECESSOR_ARTIFACT_ROOT": str(restored_root),
+            "AUTOMATION_SOURCE_DISCOVERY_RUN_ID": run_id,
+            "AUTOMATION_SOURCE_DISCOVERY_HEAD_SHA": head_sha,
+            "AUTOMATION_SOURCE_DISCOVERY_WORKFLOW_NAME": workflow_name,
+            "AUTOMATION_SOURCE_DISCOVERY_SHA256": artifact_sha,
+        })
+        write_output(True)
+        print(f"Restored exact Discovery snapshot from successful Auto Sync run {run_id}; SHA-256 verified.")
+        return True
+    except Exception as exc:
+        shutil.rmtree(restored_root, ignore_errors=True)
+        write_output(False)
+        print(f"Verified Discovery snapshot unavailable; fresh Discovery will run: {exc}")
+        return False
+    finally:
+        shutil.rmtree(download_root, ignore_errors=True)
 
 
 def main() -> int:
@@ -537,4 +692,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "--restore-discovery-snapshot":
+        restore_prior_discovery_snapshot()
+        raise SystemExit(0)
     raise SystemExit(main())
