@@ -392,7 +392,9 @@ def verify_pending_remote(store, registry: dict, adapters: dict,
                         elif (
                             task.get("status") == "QUEUED"
                             and last_error.get("type") == "lease_expired"
-                            and task.get("requester_program_id") == "workflow_automation_watchdog"
+                            and task.get("target_program_id") == "workflow_auto_sync"
+                            and isinstance(task.get("dispatch_intent"), dict)
+                            and task["dispatch_intent"].get("workflow_path") == ".github/workflows/auto_sync.yml"
                         ):
                             owner_summary = find_owning_watchdog_run(workflow_client, task)
                             if isinstance(owner_summary, dict):
