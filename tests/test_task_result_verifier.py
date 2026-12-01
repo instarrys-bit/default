@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from remote_task_queue_runtime import claim_remote, complete_remote, enqueue_remote, recover_remote, validate_candidate
 from task_result_verifier import validate_json_schema, verify_pending_remote
+from github_workflow_adapter import GitHubWorkflowClient
 
 
 class MemoryStore:
@@ -86,6 +87,18 @@ class TaskResultVerifierTests(unittest.TestCase):
             success=True, result=result, store=self.store,
             registry=self.registry, now=self.now,
         )
+
+    def test_list_all_runs_supports_exact_ref_pagination_and_created_since(self):
+        client = GitHubWorkflowClient("owner/repo", token="test-token")
+        with patch.object(client, "request", return_value={"workflow_runs": []}) as request:
+            client.list_all_runs("main", page=2, created_since="2026-11-03")
+        request.assert_called_once()
+        method, path = request.call_args.args
+        self.assertEqual(method, "GET")
+        self.assertIn("actions/runs?", path)
+        self.assertIn("branch=main", path)
+        self.assertIn("page=2", path)
+        self.assertIn("created=%3E%3D2026-11-03", path)
 
     def test_valid_result_is_accepted_only_by_independent_verifier(self):
         task = self.make_verifying_task({"ok": True})
