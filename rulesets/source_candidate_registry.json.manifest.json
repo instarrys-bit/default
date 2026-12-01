@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54532,
-  "total_shard_bytes": 60057428,
-  "total_document_bytes": 60058812,
+  "total_shard_bytes": 60271767,
+  "total_document_bytes": 60273138,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-7be96e8c584deec9-3bb83f04d5",
+  "shard_directory": "source_candidate_registry.json.parts-2e4bbb5350809d1f-295f0e04bb",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-01T18:22:34.306182+00:00",
+    "updated_at": "2026-12-01T18:45:50.782525+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46710429849",
-      "workflow_head_sha": "193b7be04cec5da7b2fdc88b407f5f48ebab14d0",
-      "artifact_sha256": "7ea4ad82391a696480df51047caff56a5c508a04598a6fd12e4c054921bccd0e",
+      "workflow_run_id": "46714660504",
+      "workflow_head_sha": "4afe35d514fc1890c29592741129844bd98809d8",
+      "artifact_sha256": "7037f722dba65392ed1f3fd2387243faa35b63e5768a2cc9a78bd4f577d121e4",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-01T18:22:34.306182+00:00"
+      "recorded_at": "2026-12-01T18:45:50.782525+00:00"
     },
     "repository_count": 1814,
     "source_file_count": 52718,
-    "pending_assessment_count": 49613,
+    "pending_assessment_count": 49578,
     "discovery_fingerprint": "0b5177935a3740dde896d382a6cadb266312bae278e442641c848867999f705b",
     "latest_assessment": {
-      "workflow_run_id": "46710429849",
-      "updated_at": "2026-12-01T18:22:34.306182+00:00",
+      "workflow_run_id": "46714660504",
+      "updated_at": "2026-12-01T18:45:50.782525+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 94,
-      "next_cursor_url": "https://raw.githubusercontent.com/liurenbao/zzxia-op-super-invincible-lollipop/develop/op/git-branch-op/project.list",
-      "batch_id": "2026-12-01T18:14:15.491569+00:00",
+      "persisted_success_count": 95,
+      "next_cursor_url": "https://raw.githubusercontent.com/SystemJargon/blocklists/main/lists/categories/adverts/ads-1-hosts.txt",
+      "batch_id": "2026-12-01T18:35:42.220849+00:00",
       "candidate_url_count": 40898
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -42,17 +42,17 @@
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
-      "records": 41830,
-      "bytes": 39983455,
-      "sha256": "7bb43d2a478e2cc2f814d9895d1c80226091f48245d8d83025e654f6a9ded639",
-      "uncompressed_bytes": 106064838
+      "records": 41829,
+      "bytes": 39956102,
+      "sha256": "fd2aef1dbc44d82be2960d376532a1afa6670ec591a6877c7f8b03985a5cddb2",
+      "uncompressed_bytes": 106029614
     },
     {
       "file": "part-000001.jsonl.gz",
-      "records": 12702,
-      "bytes": 20073973,
-      "sha256": "da5e4a865388d06536e0a84f7d12e4d7428626a54ba9cbcd81adbf8aeff949c4",
-      "uncompressed_bytes": 47240853
+      "records": 12703,
+      "bytes": 20315665,
+      "sha256": "38ee8e956e9e584039d3323656a43cdb3ffb45d3ce1d2346b385a369ae0dee51",
+      "uncompressed_bytes": 47695746
     }
   ]
 }
