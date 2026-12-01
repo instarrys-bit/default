@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54525,
-  "total_shard_bytes": 53088239,
-  "total_document_bytes": 53089605,
+  "total_shard_bytes": 53186740,
+  "total_document_bytes": 53188102,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-0f50f351f03f3542-bc6299dedb",
+  "shard_directory": "source_candidate_registry.json.parts-757320621c7d39ea-01fc536c0b",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-01T02:50:25.567163+00:00",
+    "updated_at": "2026-12-01T03:07:54.457474+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46562251715",
-      "workflow_head_sha": "c942a06a8aa3e695370f94229b43a2d3a8d36372",
-      "artifact_sha256": "ca20a158810c78f9746275c9e614ac73a755b411d75428daf11e91d2bbdc8f6d",
+      "workflow_run_id": "46564436673",
+      "workflow_head_sha": "958ce025fc7721690be4fcc7d067bbe48a41cfbd",
+      "artifact_sha256": "be8509574aba796e1eeca6f7227f2ade99e2bbd1ddc42c0102b223298d486560",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-01T02:50:25.567163+00:00"
+      "recorded_at": "2026-12-01T03:07:54.457474+00:00"
     },
     "repository_count": 1811,
     "source_file_count": 52714,
-    "pending_assessment_count": 50023,
+    "pending_assessment_count": 49989,
     "discovery_fingerprint": "36c71875f4830ae8882ea13dbc9704ebfcad26f046479a7de2c614c725c10233",
     "latest_assessment": {
-      "workflow_run_id": "46562251715",
-      "updated_at": "2026-12-01T02:50:25.567163+00:00",
+      "workflow_run_id": "46564436673",
+      "updated_at": "2026-12-01T03:07:54.457474+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 97,
-      "next_cursor_url": "https://raw.githubusercontent.com/omerdduran/turk-adfilter/main/yedekler/hosts_20260712_213046.txt",
-      "batch_id": "2026-12-01T02:43:30.549434+00:00",
+      "persisted_success_count": 94,
+      "next_cursor_url": "https://raw.githubusercontent.com/bentasker/adblocklists/master/config/manualblocks/google.txt",
+      "batch_id": "2026-12-01T03:00:53.350214+00:00",
       "candidate_url_count": 40895
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -43,16 +43,16 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 44296,
-      "bytes": 39869496,
-      "sha256": "26c72bab1ed39b34626a87a788715640e8b2d12a1598ad2fdc6efc180448e3c3",
-      "uncompressed_bytes": 107639791
+      "bytes": 39931430,
+      "sha256": "4116725ea1cb1eec2ffdaf464c9f2fee25b0f5a6a189d65c9331c02e49429bb7",
+      "uncompressed_bytes": 107775634
     },
     {
       "file": "part-000001.jsonl.gz",
       "records": 10229,
-      "bytes": 13218743,
-      "sha256": "d22b218b573c655c807fed5abc07d3a576a5b2fb059694fc50b3add84de94757",
-      "uncompressed_bytes": 32455861
+      "bytes": 13255310,
+      "sha256": "e339af6b72cf2dcfd2793d10f8dd8fe533ff29f54afbd7b5620aa17e8020da0b",
+      "uncompressed_bytes": 32530737
     }
   ]
 }
