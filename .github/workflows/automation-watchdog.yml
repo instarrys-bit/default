@@ -352,6 +352,10 @@ jobs:
               --repository "$REPO" --branch main snapshot \
               --output "$RUNNER_TEMP/task_queue_after_scheduler.json"
 
+            # A just-dispatched child run can be briefly absent from GitHub's
+            # workflow-run listing. Recheck before leaving its task VERIFYING
+            # with its resource fence held until the next scheduled Watchdog.
+            visibility_pending="$(jq -r '[.initial_verification.blocked[]? | select(.reason == "correlated workflow run is not visible yet")] | length' <<< "$result")"
             retry_delay="$(python3 - "$RUNNER_TEMP/task_queue_after_scheduler.json" <<'PY'
           import json
           import math
@@ -376,10 +380,13 @@ jobs:
           PY
           )"
 
+            if [ "$visibility_pending" -gt 0 ] && { [ "$retry_delay" -le 0 ] || [ "$retry_delay" -gt 10 ]; }; then
+              retry_delay=10
+            fi
             if [ "$retry_delay" -le 0 ] || [ "$retry_delay" -gt 120 ]; then
               break
             fi
-            echo "A durable task retry becomes eligible in ${retry_delay}s; waiting inside the bounded Watchdog wake."
+            echo "A durable task retry or correlated-run visibility recheck becomes eligible in ${retry_delay}s; waiting inside the bounded Watchdog wake."
             sleep "$retry_delay"
           done
           echo "released_task_ids=$released_task_ids" >> "$GITHUB_OUTPUT"
