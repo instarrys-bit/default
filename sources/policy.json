@@ -100,22 +100,19 @@
   },
   "managed_config_guard": {
     "path": "modules/uu.conf",
-    "approved_git_blob_sha": "e6e360d727bf5dc911bc2f3539a75d7196190443",
+    "approved_git_blob_sha": "b3f4741e3d00c283328575023660b7abfa9a2622",
     "description": "Authoritative owner-managed Shadowrocket config. Storage Management may automatically register baseline SHA metadata only after verifying the complete owner-authored uu.conf commit history. Automation must never rewrite modules/uu.conf bytes.",
     "last_user_approved_baseline_update": {
-      "previous_blob_sha": "6e0e328a6850ef42f78800cbf5f10b980c524ee2",
-      "new_blob_sha": "e6e360d727bf5dc911bc2f3539a75d7196190443",
+      "previous_blob_sha": "e6e360d727bf5dc911bc2f3539a75d7196190443",
+      "new_blob_sha": "b3f4741e3d00c283328575023660b7abfa9a2622",
       "reason": "User-authorized automatic metadata registration after GitHub verified every intervening uu.conf-changing commit is repository-owner-authored. Config bytes remain immutable to automation.",
       "approval_mode": "owner_authored_config_history_with_user_authorization",
       "config_change_commits": [
-        "52d5aaa6a9dcf26471efe7e2868e7114cb660822",
-        "705dd215b7debf171ec657a355b1ba8d40ca6a8b",
-        "a3f9fda9d941dc9e4bd38c6bc987bba422f724f8",
-        "e1847fa36b69f20b6d44518ce3f233dcf03510d7"
+        "91b8e41c3dd3bf5b7ca04bfbf77a6b843d7b5829"
       ],
       "actor": "instarrys-bit",
-      "commit_sha": "52d5aaa6a9dcf26471efe7e2868e7114cb660822",
-      "registered_at": "2026-12-02T17:14:03.185850+00:00"
+      "commit_sha": "91b8e41c3dd3bf5b7ca04bfbf77a6b843d7b5829",
+      "registered_at": "2026-12-02T17:39:46.709893+00:00"
     },
     "content_immutable_to_automation": true,
     "content_protection": {
