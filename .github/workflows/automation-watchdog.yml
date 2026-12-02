@@ -320,7 +320,7 @@ jobs:
             --repository "$REPO" --branch main --token-stdin \
             --current-main-sha "$GITHUB_SHA" resolve-superseded-dead-letters)"
           echo "$result"
-          echo "superseded_stale_production_task_ids=$(jq -c '.superseded_stale_production_task_ids // []' <<< "$result")" >> "$GITHUB_OUTPUT"
+          echo "superseded_stale_production_task_ids=$(jq -c '[.tasks[]? | select(.target_program_id == "workflow_auto_sync") | .task_id]' <<< "$result")" >> "$GITHUB_OUTPUT"
       - name: Re-wake Watchdog after stale production task release
         if: ${{ needs['health-check'].outputs.queue_task_json == '' && steps.superseded.outputs.superseded_stale_production_task_ids != '' && steps.superseded.outputs.superseded_stale_production_task_ids != '[]' }}
         env:
