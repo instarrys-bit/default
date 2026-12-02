@@ -61,6 +61,9 @@ class FakeWorkflowClient:
     def list_runs(self, workflow_id, ref, page=1, created_since=None):
         return {"workflow_runs": self.runs if page == 1 else []}
 
+    def list_all_runs(self, ref, page=1, created_since=None):
+        return {"workflow_runs": self.runs if page == 1 else []}
+
     def get_run(self, run_id):
         return self.run_details[run_id]
 
