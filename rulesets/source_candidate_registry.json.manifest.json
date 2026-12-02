@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54537,
-  "total_shard_bytes": 69248602,
-  "total_document_bytes": 69249979,
+  "total_shard_bytes": 70181359,
+  "total_document_bytes": 70182727,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-7ea5daf2e43a74d4-261f9e9ab7",
+  "shard_directory": "source_candidate_registry.json.parts-02f535e3efe7c3e1-aef698c7e6",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-02T05:39:59.167005+00:00",
+    "updated_at": "2026-12-02T06:01:06.438364+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46816837036",
-      "workflow_head_sha": "3dea894ed955371d464545b0da04a760b1c6f1e9",
-      "artifact_sha256": "88ca0e211746bf71863b3d2be8c361e068c8ecf2b01cabbd9266544c1dbcdc9e",
+      "workflow_run_id": "46819124314",
+      "workflow_head_sha": "77ccc28fb2251db666e3f86f2ea2f2ad27314eb0",
+      "artifact_sha256": "ea0904534c129c3c11a2206055a7e6979860d9846478efb969212413a10120a9",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-02T05:39:59.167005+00:00"
+      "recorded_at": "2026-12-02T06:01:06.438364+00:00"
     },
     "repository_count": 1817,
     "source_file_count": 52720,
-    "pending_assessment_count": 49231,
+    "pending_assessment_count": 49197,
     "discovery_fingerprint": "0891910ae900b5049eca905e1e93291fc55de5b04354d95b61b90b9cc94ff88d",
     "latest_assessment": {
-      "workflow_run_id": "46816837036",
-      "updated_at": "2026-12-02T05:39:59.167005+00:00",
+      "workflow_run_id": "46819124314",
+      "updated_at": "2026-12-02T06:01:06.438364+00:00",
       "assessed_this_run_count": 100,
       "persisted_success_count": 94,
-      "next_cursor_url": "https://raw.githubusercontent.com/Phishing-Database/phishing/master/falsepositives/permanent/domains.reg.list",
-      "batch_id": "2026-12-02T05:32:11.054153+00:00",
+      "next_cursor_url": "https://raw.githubusercontent.com/moshall/myself_rules/main/rules/Clash/ChinaMax/ChinaMax_Domain.txt",
+      "batch_id": "2026-12-02T05:52:23.870714+00:00",
       "candidate_url_count": 40900
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -42,17 +42,17 @@
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
-      "records": 33231,
-      "bytes": 39987262,
-      "sha256": "9a499dc5a1b63c469b740c6a77ad08f5ca330d2b63e463094d86683aeec25fe9",
-      "uncompressed_bytes": 99679677
+      "records": 30266,
+      "bytes": 39462622,
+      "sha256": "7422470f0816cd22346f4cfc72fb89e889bedcba14f4b409c3fe15cc5ec6ac6e",
+      "uncompressed_bytes": 96538822
     },
     {
       "file": "part-000001.jsonl.gz",
-      "records": 21306,
-      "bytes": 29261340,
-      "sha256": "a86f32ef841a30f27253c9be82155098a114ecbd126c3e995c832b67e385d64a",
-      "uncompressed_bytes": 71028835
+      "records": 24271,
+      "bytes": 30718737,
+      "sha256": "dd807ab25d34401c6fa8061f3af46226982e51caf9dc4da3aff662614a3942eb",
+      "uncompressed_bytes": 75922374
     }
   ]
 }
