@@ -309,7 +309,10 @@ def run_name_matches_intent(run: dict, intent: dict) -> bool:
     The watchdog also runs on push and schedule events. Its run ID is the
     stable run-name; task_id remains persisted in the dispatch intent/queue.
     """
-    if run.get("display_title") in expected_correlation_titles(intent):
+    expected_titles = set(expected_correlation_titles(intent))
+    # Workflow-run list responses can expose the custom run-name in `name`
+    # while omitting `display_title`; detail responses commonly expose both.
+    if any(run.get(field) in expected_titles for field in ("display_title", "name")):
         return True
     if intent.get("workflow_path") != ".github/workflows/automation-watchdog.yml":
         return False
