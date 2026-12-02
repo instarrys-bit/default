@@ -3,56 +3,56 @@
   "format": "jsonl-gzip-shards-v1",
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
-  "record_count": 54539,
-  "total_shard_bytes": 71903861,
-  "total_document_bytes": 71905209,
+  "record_count": 54544,
+  "total_shard_bytes": 72070332,
+  "total_document_bytes": 72071671,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-9625b5381b635c07-a9ea4e1c1f",
+  "shard_directory": "source_candidate_registry.json.parts-c30dbf45d2083f69-2ebb163b66",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-02T07:52:12.954568+00:00",
+    "updated_at": "2026-12-02T08:28:28.008301+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46832969799",
-      "workflow_head_sha": "8679f8be9a1eec5995e8654c8699b7f0bd2fb170",
-      "artifact_sha256": "fcefab7404676819a410d312985c6e8d856d1eda44f57442219ea01b9f299029",
+      "workflow_run_id": "46839366356",
+      "workflow_head_sha": "198ab918302a1ba4e0f6f6a564d87c2649cacdc5",
+      "artifact_sha256": "c20fc497dd93df256a3f1b458a406d8466d3e1617286420e4a196753aa36afd6",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-02T07:52:12.954568+00:00"
+      "recorded_at": "2026-12-02T08:28:28.008301+00:00"
     },
-    "repository_count": 1819,
-    "source_file_count": 52720,
-    "pending_assessment_count": 49089,
-    "discovery_fingerprint": "0891910ae900b5049eca905e1e93291fc55de5b04354d95b61b90b9cc94ff88d",
+    "repository_count": 1821,
+    "source_file_count": 52723,
+    "pending_assessment_count": 49054,
+    "discovery_fingerprint": "4e8866c9c697a1f931543437cc71744822711f8678deacb78089fa1e29b555c8",
     "latest_assessment": {
-      "workflow_run_id": "46832969799",
-      "updated_at": "2026-12-02T07:52:12.954568+00:00",
+      "workflow_run_id": "46839366356",
+      "updated_at": "2026-12-02T08:28:28.008301+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 96,
-      "next_cursor_url": "https://raw.githubusercontent.com/proxyBug/zoom-rules/main/data/ZoomCRC.ipv4.txt",
-      "batch_id": "2026-12-02T07:41:09.830480+00:00",
+      "persisted_success_count": 98,
+      "next_cursor_url": "https://raw.githubusercontent.com/ninoconnect2025-rgb/Rules/main/X.list",
+      "batch_id": "2026-12-02T08:21:33.001544+00:00",
       "candidate_url_count": 40900
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
     "schema_version": 2,
     "storage_format": "typed-jsonl-shards-v1",
-    "record_count": 54539
+    "record_count": 54544
   },
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
       "records": 30263,
-      "bytes": 39234256,
-      "sha256": "b0adf3aff2017d7957d45ab729d4613442e07e91f43484ffa1a724bb95853a7f",
-      "uncompressed_bytes": 96152116
+      "bytes": 39362342,
+      "sha256": "c0a78a72e779858ccfedc7e17e252b31eacd8a4cb8ceea3cdde5b325e5da3770",
+      "uncompressed_bytes": 96398778
     },
     {
       "file": "part-000001.jsonl.gz",
-      "records": 24276,
-      "bytes": 32669605,
-      "sha256": "a1daeb01c67485719dc48f50ad5da576335fd97b1016493acc7d67203ab42b1c",
-      "uncompressed_bytes": 79601519
+      "records": 24281,
+      "bytes": 32707990,
+      "sha256": "5a357c8ee7a715bd8849801225c6169e9020674c888ea0dd9945dea045c43fe8",
+      "uncompressed_bytes": 79703574
     }
   ]
 }
