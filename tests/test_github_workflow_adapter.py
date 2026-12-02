@@ -20,6 +20,9 @@ class FakeGitHub:
         self.run_pages = {}
         self.list_pages_requested = []
         self.list_created_since = []
+        self.all_runs = []
+        self.all_run_pages = {}
+        self.all_list_pages_requested = []
         self.run_detail = {}
         self.commits = {}
         self.workflow = {"id": 1234, "path": ".github/workflows/test-dispatch.yml", "state": "active"}
@@ -44,6 +47,12 @@ class FakeGitHub:
         if self.run_pages:
             return {"workflow_runs": self.run_pages.get(page, [])}
         return {"workflow_runs": self.runs if page == 1 else []}
+
+    def list_all_runs(self, ref, page=1, created_since=None):
+        self.all_list_pages_requested.append(page)
+        if self.all_run_pages:
+            return {"workflow_runs": self.all_run_pages.get(page, [])}
+        return {"workflow_runs": self.all_runs if page == 1 else []}
 
     def get_run(self, run_id):
         return self.run_detail[run_id]
@@ -233,6 +242,22 @@ class WorkflowAdapterTests(unittest.TestCase):
         self.assertEqual(find_correlated_run(self.client, intent), matching)
         self.assertEqual(self.client.list_pages_requested, [1, 2])
         self.assertEqual(self.client.list_created_since, [intent["prepared_at"][:10]] * 2)
+
+    def test_find_correlated_run_falls_back_when_workflow_scoped_listing_lags(self):
+        intent = self.prepare()
+        matching = {
+            "id": 901, "workflow_id": 1234, "event": "workflow_dispatch",
+            "head_branch": "main", "head_sha": "a" * 40,
+            "display_title": intent["correlation_title"], "status": "completed",
+        }
+        self.client.runs = []
+        self.client.all_runs = [
+            dict(matching, id=900, workflow_id=9999),
+            matching,
+        ]
+        self.assertEqual(find_correlated_run(self.client, intent), matching)
+        self.assertEqual(self.client.list_pages_requested, [1])
+        self.assertEqual(self.client.all_list_pages_requested, [1])
 
     def test_inspection_does_not_assume_dispatch_acceptance_means_success(self):
         intent = self.prepare()
