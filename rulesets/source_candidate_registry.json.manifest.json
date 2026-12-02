@@ -4,35 +4,35 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54553,
-  "total_shard_bytes": 77613044,
-  "total_document_bytes": 77614409,
+  "total_shard_bytes": 77865711,
+  "total_document_bytes": 77867064,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-cf82251498bc4a16-5c223e0277",
+  "shard_directory": "source_candidate_registry.json.parts-2a67eb96f1d8b31b-1867bb696c",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-02T12:25:31.096817+00:00",
+    "updated_at": "2026-12-02T12:49:02.272535+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46878087375",
-      "workflow_head_sha": "50ba0418fbc22aee3332142115ba8ddfd6da179c",
-      "artifact_sha256": "2c55ce862d0833209b7dab1c7acb4f8858e1eb633693c438bee327859ff1ea1a",
+      "workflow_run_id": "46881645609",
+      "workflow_head_sha": "39509874aa92b67936824f6be364232e3e3b11dd",
+      "artifact_sha256": "7664014c2e4984545bbcc9d78a42eb5cc529dea0dc6cffb220a3acd28fdc1bc4",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-02T12:25:31.096817+00:00"
+      "recorded_at": "2026-12-02T12:49:02.272535+00:00"
     },
     "repository_count": 1821,
     "source_file_count": 52732,
-    "pending_assessment_count": 48805,
+    "pending_assessment_count": 48769,
     "discovery_fingerprint": "0a045c762a7290cbc719bbdf6e7d2545c4191f96bed9a1426eccba0f64b67055",
     "latest_assessment": {
-      "workflow_run_id": "46878087375",
-      "updated_at": "2026-12-02T12:25:31.096817+00:00",
+      "workflow_run_id": "46881645609",
+      "updated_at": "2026-12-02T12:49:02.272535+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 99,
-      "next_cursor_url": "https://raw.githubusercontent.com/jeremiahlordxie-winterveil/PersonalProxyRules/main/Rule/HBO.txt",
-      "batch_id": "2026-12-02T12:17:51.321059+00:00",
-      "candidate_url_count": 39506
+      "persisted_success_count": 96,
+      "next_cursor_url": "https://raw.githubusercontent.com/tickcount/iplists/main/rules/GitHub/ip-extended.txt",
+      "batch_id": "2026-12-02T12:38:59.435775+00:00",
+      "candidate_url_count": 39508
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
     "schema_version": 2,
@@ -43,16 +43,16 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 28455,
-      "bytes": 39423913,
-      "sha256": "610705cf45b62ed2527ac911720f73f149888c6efa8a28505d31c02eb819e006",
-      "uncompressed_bytes": 95230091
+      "bytes": 39606377,
+      "sha256": "f967463f2e89e2df8a4df45c847e7b4f9f195151cd4188a9efc774a717855897",
+      "uncompressed_bytes": 95576384
     },
     {
       "file": "part-000001.jsonl.gz",
       "records": 26098,
-      "bytes": 38189131,
-      "sha256": "0ab9f0e879415ff5ef9e981ad63aa25a27528676b12e12accc188e44ba50be8b",
-      "uncompressed_bytes": 91420041
+      "bytes": 38259334,
+      "sha256": "7a3e46a013408d226d035a860f8a06b76e4dff1f603b705a670c8a46032b7268",
+      "uncompressed_bytes": 91591774
     }
   ]
 }
