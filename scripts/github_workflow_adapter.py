@@ -351,6 +351,33 @@ def find_correlated_run(client: GitHubWorkflowClient, intent: dict) -> dict | No
             break
         page += 1
     if not matches:
+        # GitHub's workflow-scoped run listing can briefly lag immediately after
+        # dispatch/completion. Fall back to the repository-wide run listing and
+        # retain the same exact workflow/ref/event/title correlation checks.
+        page = 1
+        while page <= 10:
+            payload = client.list_all_runs(
+                intent["ref"], page=page, created_since=created_since
+            )
+            runs = payload.get("workflow_runs")
+            if not isinstance(runs, list):
+                raise WorkflowAPIError("all-workflow runs response is missing workflow_runs")
+            matches.extend(
+                run for run in runs
+                if isinstance(run, dict)
+                and run.get("workflow_id") == intent["workflow_id"]
+                and run.get("event") == "workflow_dispatch"
+                and run.get("head_branch") == intent["ref"]
+                and run_name_matches_intent(run, intent)
+            )
+            if len(matches) > 1:
+                raise AmbiguousWorkflowRun("multiple workflow runs match one task correlation ID")
+            if len(runs) < 100:
+                break
+            page += 1
+        if page > 10:
+            raise WorkflowAPIError("correlated workflow fallback search exceeded the 10-page safety bound")
+    if not matches:
         return None
     run = matches[0]
     expected = {
