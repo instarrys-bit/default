@@ -242,7 +242,7 @@
       "worker_id": "46738831856"
     }
   },
-  "revision": 1468,
+  "revision": 1469,
   "schema_version": 1,
   "tasks": [
     {
@@ -29192,10 +29192,9 @@
         "source_assessment_pending_count": 49403
       },
       "last_error": {
-        "lease_expires_at": "2026-12-02T02:33:08Z",
-        "message": "Worker lease expired before completion.",
-        "owner_run_id": 46738831856,
-        "type": "lease_expired"
+        "current_production_fingerprint": "89fbeb85e1ae6e2e8de118e3dbb195437ec42bb5cb01228619b49e783bbec6c0",
+        "message": "Queued production task was cancelled before claim because its input fingerprint no longer matches current main.",
+        "type": "stale_production_input_superseded"
       },
       "lease": null,
       "max_attempts": 2,
@@ -29295,9 +29294,10 @@
       "state_history": [
         "QUEUED",
         "CLAIMED",
-        "QUEUED"
+        "QUEUED",
+        "CANCELLED"
       ],
-      "status": "QUEUED",
+      "status": "CANCELLED",
       "target_program_id": "workflow_auto_sync",
       "task_id": "task_6957f2fc83824f1b810d5866",
       "trace_id": "967fa5cbd4584cb58166d887ce763fa5"
