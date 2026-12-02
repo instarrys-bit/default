@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54553,
-  "total_shard_bytes": 77865711,
-  "total_document_bytes": 77867064,
+  "total_shard_bytes": 79599293,
+  "total_document_bytes": 79600650,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-2a67eb96f1d8b31b-1867bb696c",
+  "shard_directory": "source_candidate_registry.json.parts-61fa6edc0d18df28-15f8dbf6cb",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-02T12:49:02.272535+00:00",
+    "updated_at": "2026-12-02T13:10:19.316868+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46881645609",
-      "workflow_head_sha": "39509874aa92b67936824f6be364232e3e3b11dd",
-      "artifact_sha256": "7664014c2e4984545bbcc9d78a42eb5cc529dea0dc6cffb220a3acd28fdc1bc4",
+      "workflow_run_id": "46885540331",
+      "workflow_head_sha": "b8634b3744dd2f0f7e8b4e3e48a2dbae6773d577",
+      "artifact_sha256": "57e76ef98bc1e414796c806000eeefb7426d22dbebf1f23f61b12fcc216a2510",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-02T12:49:02.272535+00:00"
+      "recorded_at": "2026-12-02T13:10:19.316868+00:00"
     },
     "repository_count": 1821,
     "source_file_count": 52732,
-    "pending_assessment_count": 48769,
+    "pending_assessment_count": 48734,
     "discovery_fingerprint": "0a045c762a7290cbc719bbdf6e7d2545c4191f96bed9a1426eccba0f64b67055",
     "latest_assessment": {
-      "workflow_run_id": "46881645609",
-      "updated_at": "2026-12-02T12:49:02.272535+00:00",
+      "workflow_run_id": "46885540331",
+      "updated_at": "2026-12-02T13:10:19.316868+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 96,
-      "next_cursor_url": "https://raw.githubusercontent.com/tickcount/iplists/main/rules/GitHub/ip-extended.txt",
-      "batch_id": "2026-12-02T12:38:59.435775+00:00",
+      "persisted_success_count": 95,
+      "next_cursor_url": "https://raw.githubusercontent.com/antong7377-png/roscomvpn-shadowrocket/main/torrent.list",
+      "batch_id": "2026-12-02T13:02:15.100244+00:00",
       "candidate_url_count": 39508
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -42,17 +42,17 @@
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
-      "records": 28455,
-      "bytes": 39606377,
-      "sha256": "f967463f2e89e2df8a4df45c847e7b4f9f195151cd4188a9efc774a717855897",
-      "uncompressed_bytes": 95576384
+      "records": 28415,
+      "bytes": 39957224,
+      "sha256": "eb79784db4254b3d4fbceeb76a5d5258f8eafe34945503c5b09f3cd2b8b9e2c3",
+      "uncompressed_bytes": 96185866
     },
     {
       "file": "part-000001.jsonl.gz",
-      "records": 26098,
-      "bytes": 38259334,
-      "sha256": "7a3e46a013408d226d035a860f8a06b76e4dff1f603b705a670c8a46032b7268",
-      "uncompressed_bytes": 91591774
+      "records": 26138,
+      "bytes": 39642069,
+      "sha256": "999780c6aa604e3b0c1d147a926955a55fe9a678c75bb57115b9441abce8f5aa",
+      "uncompressed_bytes": 94240945
     }
   ]
 }
