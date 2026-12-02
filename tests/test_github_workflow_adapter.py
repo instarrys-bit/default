@@ -187,6 +187,16 @@ class WorkflowAdapterTests(unittest.TestCase):
         with self.assertRaises(AmbiguousWorkflowRun):
             find_correlated_run(self.client, intent)
 
+    def test_find_correlated_run_accepts_name_when_list_omits_display_title(self):
+        intent = self.prepare()
+        matching = {
+            "id": 902, "workflow_id": 1234, "event": "workflow_dispatch",
+            "head_branch": "main", "head_sha": "a" * 40,
+            "name": intent["correlation_title"], "status": "completed",
+        }
+        self.client.runs = [matching]
+        self.assertEqual(find_correlated_run(self.client, intent), matching)
+
     def test_watchdog_run_id_title_correlates_by_dispatch_identity(self):
         self.adapter["workflow"]["path"] = ".github/workflows/automation-watchdog.yml"
         self.client.workflow["path"] = ".github/workflows/automation-watchdog.yml"
