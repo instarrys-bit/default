@@ -3,63 +3,63 @@
   "format": "jsonl-gzip-shards-v1",
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
-  "record_count": 54948,
-  "total_shard_bytes": 99335897,
-  "total_document_bytes": 99337280,
+  "record_count": 54949,
+  "total_shard_bytes": 99537721,
+  "total_document_bytes": 99539111,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-e2b7996f0682eda5-04cef91d03",
+  "shard_directory": "source_candidate_registry.json.parts-32cadc82accb3ca3-d65c4ce8b8",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-03T21:01:07.343322+00:00",
+    "updated_at": "2026-12-03T21:20:57.435932+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47199498145",
-      "workflow_head_sha": "c6f2afdd49249cbf6f508434d954bd63fe2c9113",
-      "artifact_sha256": "85d3e4994623f692075b9d338dfd5ad134b1bc412b8e0ff84916f0aefce108c1",
+      "workflow_run_id": "47202765373",
+      "workflow_head_sha": "66a807cbd42709ac7402ebb783ffc832ee47d62c",
+      "artifact_sha256": "b1e19b421c1a286e85fa9b8a483abe87559a28955372972e1b52404e5184d141",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-03T21:01:07.343322+00:00"
+      "recorded_at": "2026-12-03T21:20:57.435932+00:00"
     },
-    "repository_count": 1831,
+    "repository_count": 1832,
     "source_file_count": 53117,
-    "pending_assessment_count": 47675,
+    "pending_assessment_count": 47638,
     "discovery_fingerprint": "fdb27678fd450157fd56ed664e0a11cc44e98babdde45ca1c9416a76970278d2",
     "latest_assessment": {
-      "workflow_run_id": "47199498145",
-      "updated_at": "2026-12-03T21:01:07.343322+00:00",
+      "workflow_run_id": "47202765373",
+      "updated_at": "2026-12-03T21:20:57.435932+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 97,
-      "next_cursor_url": "https://raw.githubusercontent.com/BlackRabbitZ/BlackRabbitZ-DNS-Blocklists/main/lists/apps/gaming/main/ultimate.txt",
-      "batch_id": "2026-12-03T20:54:08.327773+00:00",
+      "persisted_success_count": 96,
+      "next_cursor_url": "https://raw.githubusercontent.com/gwythyer/singbox-shadowrocket-rulesets/main/shadowrocket/lists/direct-hentai-videos.list",
+      "batch_id": "2026-12-03T21:12:56.370968+00:00",
       "candidate_url_count": 37153
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
     "schema_version": 2,
     "storage_format": "typed-jsonl-shards-v1",
-    "record_count": 54948
+    "record_count": 54949
   },
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
       "records": 25033,
-      "bytes": 39692815,
-      "sha256": "06eba7bd845b87660e1504ca83022e7e8fa4d086fd4d821787641f0a6f8091aa",
-      "uncompressed_bytes": 93502393
+      "bytes": 39753364,
+      "sha256": "8e8908bfa2113a99da2a3cfdf9f8160331c0ec08584484e76201bb6d599e53f1",
+      "uncompressed_bytes": 93628593
     },
     {
       "file": "part-000001.jsonl.gz",
       "records": 19762,
-      "bytes": 39612755,
-      "sha256": "eac6e9af6c894e0d66ad771d676c5099a83e342c8bc8353ac590fd36d516871a",
-      "uncompressed_bytes": 89405264
+      "bytes": 39709935,
+      "sha256": "658ff2a95914defa4a51a4998ae50f2cc9cdd014b28762b4f63a9173d6314349",
+      "uncompressed_bytes": 89584260
     },
     {
       "file": "part-000002.jsonl.gz",
-      "records": 10153,
-      "bytes": 20030327,
-      "sha256": "d4345dbcd52314e2ff0dfd3edc8660fb4f6bd4297344b8b13724155cc4bd825c",
-      "uncompressed_bytes": 45422082
+      "records": 10154,
+      "bytes": 20074422,
+      "sha256": "1208e4cab506184f820bc3e4fd5ef14148db5f04f17850472d9f52c2e164db36",
+      "uncompressed_bytes": 45511856
     }
   ]
 }
