@@ -288,7 +288,7 @@
       "ai_edit_requires_specific_explicit_user_authorization": true,
       "production_automation_may_edit_content": false,
       "baseline_metadata_registration_may_edit_content": false,
-      "rule": "The owner may edit modules/uu.conf manually. AI may edit its contents only for a specific change explicitly authorized by the user. Unattended automation may read/hash/diff and emit a runner-local proposal only. Approved Blob SHA and Release baseline metadata changes require a separate reviewed pull request; neither production automation nor Storage Management may write them."
+      "rule": "The owner may edit modules/uu.conf manually. AI may edit its contents only for a specific change explicitly authorized by the user. Storage Management / File Management may automatically update only the approved Blob SHA, baseline SHA and derived Release SHA metadata after GitHub verifies every intervening uu.conf-changing commit since the registered anchor is authored by the repository owner. Manual metadata-only baseline pull requests still require human review. Production automation and baseline metadata registration may never write or alter any byte of modules/uu.conf; the four-path metadata allowlist and clean-main, before/after config hash, exact staging and non-force push guards remain mandatory."
     }
   },
   "known_gaps": [
@@ -298,7 +298,6 @@
     "The deterministic review-engine source revision is not yet pinned to a verified commit.",
     "The post-Assessment production dispatcher is newly wired and still requires a live Watchdog → auto_sync → ruleset publication run to establish end-to-end unattended production evidence.",
     "The historical independent Source Discovery → Assessment handoff is not the current production topology. Production runs discovery and assessment in the bounded auto_sync workflow; independent Python adapter dispatch remains deny-by-default.",
-    "Observed uu.conf SHA changes produce runner-local proposals only. Approved baseline and derived Release metadata can change only through a separately reviewed pull request; no automatic File Management writer exists.",
     "The segmented V2 event-log backend is implemented in code, but production state is not yet initialized or migrated; activation requires a verified read-only legacy snapshot, replay parity and a controlled Storage Management canary."
   ],
   "next_migration_gate": {
