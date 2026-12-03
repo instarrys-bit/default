@@ -331,15 +331,15 @@
       "candidate_publishers": 59,
       "eligible_publishers": 30,
       "independent_eligible_groups": 8,
-      "candidate_files": 95,
+      "candidate_files": 96,
       "cross_policy_conflict_count": 2,
       "activation_ready": true
     },
     "REJECT": {
-      "candidate_publishers": 67,
-      "eligible_publishers": 27,
+      "candidate_publishers": 68,
+      "eligible_publishers": 28,
       "independent_eligible_groups": 26,
-      "candidate_files": 198,
+      "candidate_files": 202,
       "cross_policy_conflict_count": 2,
       "activation_ready": true
     }
@@ -728,15 +728,13 @@
   "pending_queue": "rulesets/pending_queue.json",
   "rule_lifecycle": {
     "DIRECT": {
-      "previous_count": 144,
+      "previous_count": 145,
       "current_count": 145,
-      "added_count": 1,
+      "added_count": 0,
       "removed_count": 0,
-      "previous_sha256": "574db90db2a8ba204ccd98906695c58f336eb172c9f9f8009f1ccc5ca0e6bcd7",
+      "previous_sha256": "311db2081c27391e8560d7059651ad5021406e0747d320ea43ad8c1304b4a6d4",
       "current_sha256": "311db2081c27391e8560d7059651ad5021406e0747d320ea43ad8c1304b4a6d4",
-      "added_sample": [
-        "DOMAIN-SUFFIX,dhrest.com"
-      ],
+      "added_sample": [],
       "removed_sample": [],
       "baseline_initialized": false
     },
@@ -765,13 +763,13 @@
   },
   "reviewed_total": 166783,
   "approved_total": 20049,
-  "promoted_queue_total": 1,
+  "promoted_queue_total": 0,
   "publication_accounting": {
     "published_rule_total": 20054,
     "approved_review_total": 20049,
     "approved_review_published_total": 20049,
     "approved_review_not_published_total": 0,
-    "promoted_queue_total": 1,
+    "promoted_queue_total": 0,
     "promoted_queue_published_without_current_approval_total": 0,
     "promoted_queue_not_published_total": 0,
     "retained_published_without_current_approval_total": 5,
