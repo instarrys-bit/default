@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54948,
-  "total_shard_bytes": 97557557,
-  "total_document_bytes": 97558996,
+  "total_shard_bytes": 98189411,
+  "total_document_bytes": 98190768,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-e6d4ba4362bd6afa-807a8cb1a2",
+  "shard_directory": "source_candidate_registry.json.parts-378eccd769b9b3fa-b44b1ab741",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-03T19:31:46.648044+00:00",
+    "updated_at": "2026-12-03T19:58:01.065755+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47182752390",
-      "workflow_head_sha": "a7a1e73e9519d17d4353f9e01dd2443e1dba7ea1",
-      "artifact_sha256": "971fb6f53772883635ae749cce0349c8e8e55ba505ab5a36290427c814eaa80e",
+      "workflow_run_id": "47187956188",
+      "workflow_head_sha": "9decd8a4eec23d901e83381cc9c41a277e15e0ad",
+      "artifact_sha256": "6bed0b86b65361dab81172eaed330e378388800cf7369c01b19ed56ba33e350a",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-03T19:31:46.648044+00:00"
+      "recorded_at": "2026-12-03T19:58:01.065755+00:00"
     },
     "repository_count": 1831,
     "source_file_count": 53117,
-    "pending_assessment_count": 47826,
+    "pending_assessment_count": 47789,
     "discovery_fingerprint": "fdb27678fd450157fd56ed664e0a11cc44e98babdde45ca1c9416a76970278d2",
     "latest_assessment": {
-      "workflow_run_id": "47182752390",
-      "updated_at": "2026-12-03T19:31:46.648044+00:00",
+      "workflow_run_id": "47187956188",
+      "updated_at": "2026-12-03T19:58:01.065755+00:00",
       "assessed_this_run_count": 100,
       "persisted_success_count": 96,
-      "next_cursor_url": "https://raw.githubusercontent.com/Mangesh-Bhattacharya/Threat-Intelligence-Automated-Research-and-Analysis-AI-Tool/main/Datasets-bkp/threadfeeds/ipblocklist_aggressive.txt",
-      "batch_id": "2026-12-03T19:22:20.074803+00:00",
+      "next_cursor_url": "https://raw.githubusercontent.com/Xiaobei09/Rule-Provider/main/ruleset/geoip/Loon/CF.list",
+      "batch_id": "2026-12-03T19:50:36.792667+00:00",
       "candidate_url_count": 37153
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -43,23 +43,23 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 25037,
-      "bytes": 39767719,
-      "sha256": "f57d45606b82d565df6af968e4fc6e371aa5d7d5f2a294f295801f3222a95661",
-      "uncompressed_bytes": 93583869
+      "bytes": 39849637,
+      "sha256": "8305f023fcae349f982c08e91bfdd9902027e8fd02cc5a7309a96f13a9aa0535",
+      "uncompressed_bytes": 93738393
     },
     {
       "file": "part-000001.jsonl.gz",
-      "records": 20143,
-      "bytes": 39941340,
-      "sha256": "d3e3602af66a3ebbec975b3d45df3600fca6fa879145094a4c177dabd73ef151",
-      "uncompressed_bytes": 90337117
+      "records": 19863,
+      "bytes": 39997958,
+      "sha256": "f0d7c10828c27b4a8454043c13b25de5f34c6a23de39f714df8cdb39b2f7d7be",
+      "uncompressed_bytes": 90203616
     },
     {
       "file": "part-000002.jsonl.gz",
-      "records": 9768,
-      "bytes": 17848498,
-      "sha256": "374a17d494cc70ab5acd78481caebccff68931958c308a273f836055ea401b8a",
-      "uncompressed_bytes": 41015586
+      "records": 10048,
+      "bytes": 18341816,
+      "sha256": "d1500965895e9deb1fb059a14ee3e2cd8d40f990139cca818a90d8865e8c0013",
+      "uncompressed_bytes": 42178518
     }
   ]
 }
