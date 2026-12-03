@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54948,
-  "total_shard_bytes": 98941445,
-  "total_document_bytes": 98942797,
+  "total_shard_bytes": 99335897,
+  "total_document_bytes": 99337280,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-6f6a0a7072e45091-70e6b3186b",
+  "shard_directory": "source_candidate_registry.json.parts-e2b7996f0682eda5-04cef91d03",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-03T20:42:19.746467+00:00",
+    "updated_at": "2026-12-03T21:01:07.343322+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47195059832",
-      "workflow_head_sha": "dcb16d0cde53421294a41248cb6e19852a95dea5",
-      "artifact_sha256": "5ed497bec65f73393ba83f7333075d82d29f6bd2b0c9c21822095dd6c1c9c49e",
+      "workflow_run_id": "47199498145",
+      "workflow_head_sha": "c6f2afdd49249cbf6f508434d954bd63fe2c9113",
+      "artifact_sha256": "85d3e4994623f692075b9d338dfd5ad134b1bc412b8e0ff84916f0aefce108c1",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-03T20:42:19.746467+00:00"
+      "recorded_at": "2026-12-03T21:01:07.343322+00:00"
     },
     "repository_count": 1831,
     "source_file_count": 53117,
-    "pending_assessment_count": 47713,
+    "pending_assessment_count": 47675,
     "discovery_fingerprint": "fdb27678fd450157fd56ed664e0a11cc44e98babdde45ca1c9416a76970278d2",
     "latest_assessment": {
-      "workflow_run_id": "47195059832",
-      "updated_at": "2026-12-03T20:42:19.746467+00:00",
+      "workflow_run_id": "47199498145",
+      "updated_at": "2026-12-03T21:01:07.343322+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 96,
-      "next_cursor_url": "https://raw.githubusercontent.com/chentanwan/Config_Self/main/rule/Surge/Gemini.list",
-      "batch_id": "2026-12-03T20:31:58.945110+00:00",
+      "persisted_success_count": 97,
+      "next_cursor_url": "https://raw.githubusercontent.com/BlackRabbitZ/BlackRabbitZ-DNS-Blocklists/main/lists/apps/gaming/main/ultimate.txt",
+      "batch_id": "2026-12-03T20:54:08.327773+00:00",
       "candidate_url_count": 37153
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -42,24 +42,24 @@
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
-      "records": 25035,
-      "bytes": 39859087,
-      "sha256": "1b72ebf87196cb6fdd9397a2ae48fe01dcb2c799c81d08f799d3a3f9d004fe3b",
-      "uncompressed_bytes": 93788621
+      "records": 25033,
+      "bytes": 39692815,
+      "sha256": "06eba7bd845b87660e1504ca83022e7e8fa4d086fd4d821787641f0a6f8091aa",
+      "uncompressed_bytes": 93502393
     },
     {
       "file": "part-000001.jsonl.gz",
-      "records": 19760,
-      "bytes": 39059038,
-      "sha256": "bb59eef62a16d663a5c1b0a33d8325b4a2d7404b7bc535f2f8b0bafb67feccb9",
-      "uncompressed_bytes": 88379849
+      "records": 19762,
+      "bytes": 39612755,
+      "sha256": "eac6e9af6c894e0d66ad771d676c5099a83e342c8bc8353ac590fd36d516871a",
+      "uncompressed_bytes": 89405264
     },
     {
       "file": "part-000002.jsonl.gz",
       "records": 10153,
-      "bytes": 20023320,
-      "sha256": "7af53ff1d8b0ea70ea75b00ad2af6367e72652ba71bd306c22dd3a56b214d750",
-      "uncompressed_bytes": 45400268
+      "bytes": 20030327,
+      "sha256": "d4345dbcd52314e2ff0dfd3edc8660fb4f6bd4297344b8b13724155cc4bd825c",
+      "uncompressed_bytes": 45422082
     }
   ]
 }
