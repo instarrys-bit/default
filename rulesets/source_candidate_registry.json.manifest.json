@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54931,
-  "total_shard_bytes": 92179642,
-  "total_document_bytes": 92180980,
+  "total_shard_bytes": 92336732,
+  "total_document_bytes": 92338090,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-0b5d28982a3a03de-8bcc35e92a",
+  "shard_directory": "source_candidate_registry.json.parts-47c4a37d13f4ecba-7ac03dd3e6",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-03T15:12:17.168900+00:00",
+    "updated_at": "2026-12-03T15:35:34.338099+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47131711866",
-      "workflow_head_sha": "cfe88bd3e7f091ae43258dc4ae2cfb10d1a42f59",
-      "artifact_sha256": "157532977370d0954b8364687b219d5223b1f42f3ced3d26d7f0537c2a7bd002",
+      "workflow_run_id": "47136552623",
+      "workflow_head_sha": "477648ee482a04a545d21c4b39eca751350e0f2a",
+      "artifact_sha256": "94ca736e1835234365fe6310cc8bab6bfbd03837c90e7ec5bcd96a262fec0cf6",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-03T15:12:17.168900+00:00"
+      "recorded_at": "2026-12-03T15:35:34.338099+00:00"
     },
     "repository_count": 1830,
     "source_file_count": 53101,
-    "pending_assessment_count": 48250,
+    "pending_assessment_count": 48215,
     "discovery_fingerprint": "85854dacabc14a56a9903246102210660581fd3480c9032c5ed8df841552cc79",
     "latest_assessment": {
-      "workflow_run_id": "47131711866",
-      "updated_at": "2026-12-03T15:12:17.168900+00:00",
+      "workflow_run_id": "47136552623",
+      "updated_at": "2026-12-03T15:35:34.338099+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 98,
-      "next_cursor_url": "https://raw.githubusercontent.com/jfox52/ruleset/main/rules-ip/bn.list",
-      "batch_id": "2026-12-03T15:02:32.245180+00:00",
+      "persisted_success_count": 94,
+      "next_cursor_url": "https://raw.githubusercontent.com/moshall/myself_rules/main/rules/Clash/TikTok/TikTok.list",
+      "batch_id": "2026-12-03T15:27:22.518016+00:00",
       "candidate_url_count": 37143
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -42,24 +42,24 @@
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
-      "records": 26969,
-      "bytes": 39980581,
-      "sha256": "310bfbad15a2be75273982d896700af3c2f7ca11d3257d2213e15b3a1cc8a389",
-      "uncompressed_bytes": 95168374
+      "records": 25337,
+      "bytes": 39999979,
+      "sha256": "49ef74304b83fa1887a0d1f189537b19a1f72e3bef83d87c616247bf584aac98",
+      "uncompressed_bytes": 94134990
     },
     {
       "file": "part-000001.jsonl.gz",
-      "records": 21508,
-      "bytes": 39826620,
-      "sha256": "6ba806222248ddc847fe2d42d8d0e6575ebb42820fca41d1556bda693ff2ca2d",
-      "uncompressed_bytes": 91488715
+      "records": 23140,
+      "bytes": 39950343,
+      "sha256": "2970fd1e9d702da6ae648d6cf850e237ea00bb9c0ab5e0ab27f15cb8e85b5c18",
+      "uncompressed_bytes": 92820445
     },
     {
       "file": "part-000002.jsonl.gz",
       "records": 6454,
-      "bytes": 12372441,
-      "sha256": "eac2b84ca19eb10926e4120d7102077a61b5a50d4f2fc1b55e361e32215fcc5f",
-      "uncompressed_bytes": 28017652
+      "bytes": 12386410,
+      "sha256": "938dff602d900957b837401063260aafe48a66155ca4b1c749427a5152c996aa",
+      "uncompressed_bytes": 28052618
     }
   ]
 }
