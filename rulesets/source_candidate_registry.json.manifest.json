@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54931,
-  "total_shard_bytes": 93523186,
-  "total_document_bytes": 93524538,
+  "total_shard_bytes": 94298750,
+  "total_document_bytes": 94300124,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-0682aa4e38c5bb10-98de1bef9c",
+  "shard_directory": "source_candidate_registry.json.parts-9a282bbe203adbb3-b97142080d",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-03T16:15:31.973719+00:00",
+    "updated_at": "2026-12-03T16:35:15.648042+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47145210874",
-      "workflow_head_sha": "eca1e023b16ea49eb86a4aa564b605d7120f26b2",
-      "artifact_sha256": "c73b7c3814ae2f19bf658ae69919f31ae73e95135a0f6115ae2f7a44c180f75f",
+      "workflow_run_id": "47149237038",
+      "workflow_head_sha": "bfc98b3dad9de7d53b2bfc8cbe31848f8052e565",
+      "artifact_sha256": "46fcacecbd2a00843bd8124de86fb65308a41d9a700647e7a9ad6ef3d60462e2",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-03T16:15:31.973719+00:00"
+      "recorded_at": "2026-12-03T16:35:15.648042+00:00"
     },
     "repository_count": 1830,
     "source_file_count": 53101,
-    "pending_assessment_count": 48143,
+    "pending_assessment_count": 48110,
     "discovery_fingerprint": "85854dacabc14a56a9903246102210660581fd3480c9032c5ed8df841552cc79",
     "latest_assessment": {
-      "workflow_run_id": "47145210874",
-      "updated_at": "2026-12-03T16:15:31.973719+00:00",
+      "workflow_run_id": "47149237038",
+      "updated_at": "2026-12-03T16:35:15.648042+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 94,
-      "next_cursor_url": "https://raw.githubusercontent.com/Fantasia1999/shadowrocket-rules/main/facebook.list",
-      "batch_id": "2026-12-03T16:07:38.192308+00:00",
+      "persisted_success_count": 92,
+      "next_cursor_url": "https://raw.githubusercontent.com/ZaunEkko/ekko-rules/main/generated/reversed-profile/Ruleset/hbo-max.list",
+      "batch_id": "2026-12-03T16:28:01.912697+00:00",
       "candidate_url_count": 37143
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -42,24 +42,24 @@
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
-      "records": 25132,
-      "bytes": 39999771,
-      "sha256": "b2d38e7acf837dca458ae66fa123428d05380334d943aecbdf3f7aa150bbc647",
-      "uncompressed_bytes": 93989575
+      "records": 25117,
+      "bytes": 39995483,
+      "sha256": "537f4a9d0a1388c27c0538c82bcd29773d285bae977d6b7723bf5a7b89d65e9c",
+      "uncompressed_bytes": 93971807
     },
     {
       "file": "part-000001.jsonl.gz",
-      "records": 21292,
-      "bytes": 39999986,
-      "sha256": "b51114bf2adb99fa192da11f6dbb90c63bf837455597c5dc715fcb59f2b208b7",
-      "uncompressed_bytes": 91406267
+      "records": 20866,
+      "bytes": 39645017,
+      "sha256": "2467950f13c7f25c95964fec28b6a938107b848d2367cfcbc4adfd04aaecc28f",
+      "uncompressed_bytes": 90467629
     },
     {
       "file": "part-000002.jsonl.gz",
-      "records": 8507,
-      "bytes": 13523429,
-      "sha256": "bf6a120b2bee27ab673d577880c0548b1e4a187e658f33e3f646948dfab47cf3",
-      "uncompressed_bytes": 31842337
+      "records": 8948,
+      "bytes": 14658250,
+      "sha256": "020d323a8a12ed97b3dff3528443060b47e4ce73cc6d4322c357735e3cd7b551",
+      "uncompressed_bytes": 34265729
     }
   ]
 }
