@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54903,
-  "total_shard_bytes": 85887324,
-  "total_document_bytes": 85888698,
+  "total_shard_bytes": 87054410,
+  "total_document_bytes": 87055756,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-3910fb2af9649256-f3ae869317",
+  "shard_directory": "source_candidate_registry.json.parts-3abc07ad34b46367-2616804121",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-03T05:48:37.227764+00:00",
+    "updated_at": "2026-12-03T06:09:54.727101+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47043118788",
-      "workflow_head_sha": "23c8d56a153d49a467b804019d59c84766afbf52",
-      "artifact_sha256": "03b58a50e45bf0c75a06632d69300c2498600f935413015bd1d0177ed512742d",
+      "workflow_run_id": "47045803218",
+      "workflow_head_sha": "e9a86c646a9dcd835d7d286617c18347db802514",
+      "artifact_sha256": "30dc066191eb5b842c5399fcdd39c0f872478c5a1089d401e36ba0304d394d39",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-03T05:48:37.227764+00:00"
+      "recorded_at": "2026-12-03T06:09:54.727101+00:00"
     },
     "repository_count": 1825,
     "source_file_count": 53078,
-    "pending_assessment_count": 48600,
+    "pending_assessment_count": 48564,
     "discovery_fingerprint": "90d0c052fc2ff077219435dd040c2c42432b72d1e67906f62c03fbd688db5e3c",
     "latest_assessment": {
-      "workflow_run_id": "47043118788",
-      "updated_at": "2026-12-03T05:48:37.227764+00:00",
+      "workflow_run_id": "47045803218",
+      "updated_at": "2026-12-03T06:09:54.727101+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 98,
-      "next_cursor_url": "https://raw.githubusercontent.com/GarlandQian/rule-foundry-release/release/Apple_APNs/loon/Apple_APNs.list",
-      "batch_id": "2026-12-03T05:40:34.627782+00:00",
+      "persisted_success_count": 96,
+      "next_cursor_url": "https://raw.githubusercontent.com/YohakuSama/loonkit/main/rules/inputs/AI.list",
+      "batch_id": "2026-12-03T06:02:00.346461+00:00",
       "candidate_url_count": 39827
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -43,23 +43,23 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 28107,
-      "bytes": 39948407,
-      "sha256": "81772f9f583629946baf5989f70c5cc351070cb2f931e0a4bc63942ba39deeb6",
-      "uncompressed_bytes": 96090764
+      "bytes": 39966919,
+      "sha256": "4d241d3b79d949afec0b1d78ce34eeb2bb231d49b0959b9c6969ebf740bf8e68",
+      "uncompressed_bytes": 96139807
     },
     {
       "file": "part-000001.jsonl.gz",
-      "records": 21020,
-      "bytes": 39388851,
-      "sha256": "e36c343bb8a6e2d417c8d9292701632053dd3fb9a0c755833ef61bc9977a6f1d",
-      "uncompressed_bytes": 90033790
+      "records": 21001,
+      "bytes": 39944214,
+      "sha256": "0707deae9b4154978a83d45c40a74ec58d94df64d0abd5dcdc64918abf96e7bd",
+      "uncompressed_bytes": 91058791
     },
     {
       "file": "part-000002.jsonl.gz",
-      "records": 5776,
-      "bytes": 6550066,
-      "sha256": "9d6db0ccac24d29b22fcc07f9c23f900aa80bc8dfd42c892855123e4a6dd9946",
-      "uncompressed_bytes": 16626899
+      "records": 5795,
+      "bytes": 7143277,
+      "sha256": "07e90250b21e46c082e7119ff1b9dbdb4f06de62785e0b846b518081b4b1c64c",
+      "uncompressed_bytes": 17749203
     }
   ]
 }
