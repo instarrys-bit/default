@@ -106,7 +106,7 @@
       "lineage_status": "unverified",
       "upstream_repositories": [],
       "status": "STALE_QUARANTINED",
-      "error": "auto-johnshall-shadowrocket-adblock-rules-forever-4d665bed source drift exceeds automatic safety limit: 7268 added + 5693 removed = 12961; limit 5312",
+      "error": "auto-johnshall-shadowrocket-adblock-rules-forever-4d665bed source drift exceeds automatic safety limit: 7630 added + 5693 removed = 13323; limit 5312",
       "pending_confirmations": 1,
       "new_entries": 0,
       "removed_entries": 0,
@@ -115,7 +115,7 @@
     },
     {
       "id": "auto-johnshall-shadowrocket-adblock-rules-forever-68903a21",
-      "sha256": "4eddf223a4f432ef83da9333eb40a5ee732d29ee536488de73479e35400ab6db",
+      "sha256": "2b5fdb381e8bd2b92a044b0ba88332f09cde4cb101297a433b0a38d669fc281d",
       "entries": 30194,
       "classification": "PROXY",
       "role": "primary_candidate_source",
@@ -131,8 +131,8 @@
     },
     {
       "id": "auto-jovanykoch-rules-9660520d",
-      "sha256": "e4c03ac6ad4e772bdeb8dcf14fc882356c7af8ce0f02bf7458cfaa00bdda97ff",
-      "entries": 6870,
+      "sha256": "1f2c43fe22a0337fbaafcd98cd6abaa93b4b50b938babb7e8c97c17c0ce9d62c",
+      "entries": 6938,
       "classification": "DIRECT",
       "role": "primary_candidate_source",
       "lineage_status": "unverified",
@@ -140,7 +140,7 @@
       "status": "CURRENT",
       "error": null,
       "pending_confirmations": 0,
-      "new_entries": 102,
+      "new_entries": 170,
       "removed_entries": 4,
       "baseline_initialized": false,
       "bootstrap_enqueued": false
@@ -255,7 +255,7 @@
         "zakird/crux-top-lists"
       ],
       "status": "STALE_QUARANTINED",
-      "error": "hagezi-domains-pro source drift exceeds automatic safety limit: 43761 added + 42377 removed = 86138; limit 22263",
+      "error": "hagezi-domains-pro source drift exceeds automatic safety limit: 43702 added + 42413 removed = 86115; limit 22263",
       "pending_confirmations": 1,
       "new_entries": 0,
       "removed_entries": 0,
@@ -313,17 +313,17 @@
     "auto-johnshall-shadowrocket-adblock-rules-forever-4d665bed",
     "hagezi-domains-pro"
   ],
-  "policy_conflict_total": 454,
+  "policy_conflict_total": 456,
   "lineage_verified_sources": 0,
   "lineage_unverified_sources": 11,
   "lineage_partial_sources": 2,
   "lineage_not_fully_verified_sources": 13,
   "source_candidate_summary": {
     "DIRECT": {
-      "candidate_publishers": 26,
-      "eligible_publishers": 12,
+      "candidate_publishers": 27,
+      "eligible_publishers": 13,
       "independent_eligible_groups": 8,
-      "candidate_files": 45,
+      "candidate_files": 46,
       "cross_policy_conflict_count": 2,
       "activation_ready": true
     },
@@ -339,17 +339,17 @@
       "candidate_publishers": 67,
       "eligible_publishers": 27,
       "independent_eligible_groups": 26,
-      "candidate_files": 194,
+      "candidate_files": 198,
       "cross_policy_conflict_count": 2,
       "activation_ready": true
     }
   },
   "rule_count": {
-    "DIRECT": 144,
+    "DIRECT": 145,
     "PROXY": 3283,
     "REJECT": 16626
   },
-  "published_rule_total": 20053,
+  "published_rule_total": 20054,
   "max_published_rules": 30000,
   "queued_rule_total": 0,
   "baseline_conflict_hold_count": 37,
@@ -729,12 +729,14 @@
   "rule_lifecycle": {
     "DIRECT": {
       "previous_count": 144,
-      "current_count": 144,
-      "added_count": 0,
+      "current_count": 145,
+      "added_count": 1,
       "removed_count": 0,
       "previous_sha256": "574db90db2a8ba204ccd98906695c58f336eb172c9f9f8009f1ccc5ca0e6bcd7",
-      "current_sha256": "574db90db2a8ba204ccd98906695c58f336eb172c9f9f8009f1ccc5ca0e6bcd7",
-      "added_sample": [],
+      "current_sha256": "311db2081c27391e8560d7059651ad5021406e0747d320ea43ad8c1304b4a6d4",
+      "added_sample": [
+        "DOMAIN-SUFFIX,dhrest.com"
+      ],
       "removed_sample": [],
       "baseline_initialized": false
     },
@@ -761,15 +763,15 @@
       "baseline_initialized": false
     }
   },
-  "reviewed_total": 166717,
-  "approved_total": 20048,
-  "promoted_queue_total": 0,
+  "reviewed_total": 166783,
+  "approved_total": 20049,
+  "promoted_queue_total": 1,
   "publication_accounting": {
-    "published_rule_total": 20053,
-    "approved_review_total": 20048,
-    "approved_review_published_total": 20048,
+    "published_rule_total": 20054,
+    "approved_review_total": 20049,
+    "approved_review_published_total": 20049,
     "approved_review_not_published_total": 0,
-    "promoted_queue_total": 0,
+    "promoted_queue_total": 1,
     "promoted_queue_published_without_current_approval_total": 0,
     "promoted_queue_not_published_total": 0,
     "retained_published_without_current_approval_total": 5,
@@ -785,27 +787,27 @@
     "published_count_delta_vs_approved_review_total": 5,
     "accounting_reconciled": true
   },
-  "held_total": 146669,
+  "held_total": 146734,
   "reject_manual_approval_required": true,
   "manual_review_scope": "new_reject_rules_after_deterministic_secondary_review",
-  "reject_automated_hold_count": 101797,
+  "reject_automated_hold_count": 101798,
   "reject_secondary_review": {
-    "candidate_count": 118420,
+    "candidate_count": 118421,
     "first_stage_held_by_status": {
       "CONFLICT": 32753,
-      "POLICY_CONFLICT": 388,
-      "REVIEW": 64086,
+      "POLICY_CONFLICT": 390,
+      "REVIEW": 64085,
       "RISK_HOLD": 9
     },
     "automatically_eligible_count": 0,
-    "held_for_automated_recheck_count": 101797,
+    "held_for_automated_recheck_count": 101798,
     "held_for_manual_approval_count": 0,
     "manual_approved_count": 0,
     "queue_role": "deterministic_secondary_review_then_manual_approval",
     "held_reason_counts": {
       "first_stage_conflict": 32753,
-      "first_stage_policy_conflict": 388,
-      "first_stage_review": 64086,
+      "first_stage_policy_conflict": 390,
+      "first_stage_review": 64085,
       "first_stage_risk_hold": 9,
       "insufficient_current_sources": 4525
     },
@@ -820,27 +822,27 @@
     "queue_storage_format": "jsonl-gzip-shards-v1",
     "queue_storage_manifest": "rulesets/reject_review_queue.json.manifest.json",
     "queue_shard_count": 1,
-    "queue_record_count": 101797,
+    "queue_record_count": 101798,
     "queue_max_file_bytes": 40000000
   },
   "status_count": {
     "ALREADY_COVERED": 9626,
-    "APPROVED": 24612,
-    "CONFLICT": 33391,
-    "POLICY_CONFLICT": 454,
-    "REVIEW": 98618,
+    "APPROVED": 24613,
+    "CONFLICT": 33393,
+    "POLICY_CONFLICT": 456,
+    "REVIEW": 98679,
     "RISK_HOLD": 16
   },
   "deterministic_review_progress": {
-    "candidate_total": 166717,
-    "approved_total": 20048,
-    "held_total": 146669,
+    "candidate_total": 166783,
+    "approved_total": 20049,
+    "held_total": 146734,
     "status_count": {
       "ALREADY_COVERED": 9626,
-      "APPROVED": 24612,
-      "CONFLICT": 33391,
-      "POLICY_CONFLICT": 454,
-      "REVIEW": 98618,
+      "APPROVED": 24613,
+      "CONFLICT": 33393,
+      "POLICY_CONFLICT": 456,
+      "REVIEW": 98679,
       "RISK_HOLD": 16
     }
   },

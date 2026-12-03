@@ -3,63 +3,63 @@
   "format": "jsonl-gzip-shards-v1",
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
-  "record_count": 54554,
-  "total_shard_bytes": 82801557,
-  "total_document_bytes": 82802910,
+  "record_count": 54896,
+  "total_shard_bytes": 83186443,
+  "total_document_bytes": 83187797,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-61c02fda9ac8d33d-657cb7acc4",
+  "shard_directory": "source_candidate_registry.json.parts-79f5515c38881769-30cd5617f5",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-02T15:47:52.667719+00:00",
+    "updated_at": "2026-12-03T04:03:33.648869+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "46915407750",
-      "workflow_head_sha": "0f89da1ee77a8fe72ef913aebfee40c3aac6db7c",
-      "artifact_sha256": "478ed7c185a6851104669b726cbadb1ca2828113a8298f4a6f5f749cb9e7b4a2",
+      "workflow_run_id": "47030499886",
+      "workflow_head_sha": "86925cbe8a018841e12294ec5749d8df6f85f84a",
+      "artifact_sha256": "a169a0cd3e4429ede0ae934274751c7ac2da283a93de911bf78e50c07a6aa956",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-02T15:47:52.667719+00:00"
+      "recorded_at": "2026-12-03T04:03:33.648869+00:00"
     },
-    "repository_count": 1822,
-    "source_file_count": 52732,
-    "pending_assessment_count": 48476,
-    "discovery_fingerprint": "0a045c762a7290cbc719bbdf6e7d2545c4191f96bed9a1426eccba0f64b67055",
+    "repository_count": 1824,
+    "source_file_count": 53072,
+    "pending_assessment_count": 48779,
+    "discovery_fingerprint": "f5e0e174a078d62d2781d252223b43e4f63dcf83be1aabf7dee0fd85ad43ae26",
     "latest_assessment": {
-      "workflow_run_id": "46915407750",
-      "updated_at": "2026-12-02T15:47:52.667719+00:00",
+      "workflow_run_id": "47030499886",
+      "updated_at": "2026-12-03T04:03:33.648869+00:00",
       "assessed_this_run_count": 100,
       "persisted_success_count": 97,
-      "next_cursor_url": "https://raw.githubusercontent.com/huodongbin/geosite-domains/main/domains/928plus.txt",
-      "batch_id": "2026-12-02T15:38:29.587888+00:00",
-      "candidate_url_count": 39502
+      "next_cursor_url": "https://raw.githubusercontent.com/ez4y2f/SurgeRulesAutoBuild/main/surge-rules/7tv.list",
+      "batch_id": "2026-12-03T03:56:29.990642+00:00",
+      "candidate_url_count": 39821
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
     "schema_version": 2,
     "storage_format": "typed-jsonl-shards-v1",
-    "record_count": 54554
+    "record_count": 54896
   },
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
       "records": 28127,
-      "bytes": 39657383,
-      "sha256": "dc7a7f74447eefa973e8ee34aff0f6fae620b354b22ef24eaa12535911c78daf",
-      "uncompressed_bytes": 95447429
+      "bytes": 39679014,
+      "sha256": "5692d67e83c8953cd1416efe6ba51615f4d7665a673e571be730b4fad9c97198",
+      "uncompressed_bytes": 95501693
     },
     {
       "file": "part-000001.jsonl.gz",
-      "records": 21555,
-      "bytes": 39946775,
-      "sha256": "a8bb2363a3d8ea21370923d7a59d6ca6e62a95ed62a9ddbefe0f421e8367de83",
-      "uncompressed_bytes": 91463117
+      "records": 21368,
+      "bytes": 39998655,
+      "sha256": "c616f4beab7be74b9fd69b95f78e617b36aad0ec5a69ceebf3b54da83f1c7609",
+      "uncompressed_bytes": 91418373
     },
     {
       "file": "part-000002.jsonl.gz",
-      "records": 4872,
-      "bytes": 3197399,
-      "sha256": "3f4d5ee6db21caff3f905fc4c71713a61f41bef9b853ac70590881766bbfdb84",
-      "uncompressed_bytes": 9660066
+      "records": 5401,
+      "bytes": 3508774,
+      "sha256": "8e4e04a3fa6e16c54fee701901b632521ab1615b5e9cd2f2481ce621d2772aba",
+      "uncompressed_bytes": 10638395
     }
   ]
 }
