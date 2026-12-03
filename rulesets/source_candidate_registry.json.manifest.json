@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54948,
-  "total_shard_bytes": 96851262,
-  "total_document_bytes": 96852656,
+  "total_shard_bytes": 97443720,
+  "total_document_bytes": 97445075,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-caa67fbf64f7dcb0-888d289e29",
+  "shard_directory": "source_candidate_registry.json.parts-34c7f4b59308f174-c5211a7863",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-03T18:50:54.312170+00:00",
+    "updated_at": "2026-12-03T19:09:50.811855+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47175568115",
-      "workflow_head_sha": "8b93ce67032f2996716e489df7e31baadcc44238",
-      "artifact_sha256": "02d93212f7e0292d302f7ebebb27cb0ec5a496ab1a1026c19bd45bb1b6dff78c",
+      "workflow_run_id": "47179178293",
+      "workflow_head_sha": "81872db51e8cc1d286dcbc2026a73b3fe610c5c4",
+      "artifact_sha256": "8e7a68ddb402370351fd574bb69d21878611864fc7f04ce688300d7d83714ad9",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-03T18:50:54.312170+00:00"
+      "recorded_at": "2026-12-03T19:09:50.811855+00:00"
     },
     "repository_count": 1831,
     "source_file_count": 53117,
-    "pending_assessment_count": 47900,
+    "pending_assessment_count": 47863,
     "discovery_fingerprint": "fdb27678fd450157fd56ed664e0a11cc44e98babdde45ca1c9416a76970278d2",
     "latest_assessment": {
-      "workflow_run_id": "47175568115",
-      "updated_at": "2026-12-03T18:50:54.312170+00:00",
+      "workflow_run_id": "47179178293",
+      "updated_at": "2026-12-03T19:09:50.811855+00:00",
       "assessed_this_run_count": 100,
       "persisted_success_count": 96,
-      "next_cursor_url": "https://raw.githubusercontent.com/CorleoneSalute/SHADOW-BLOCKER-BLOCKLIST/main/dist/aggressive/adblock/ID-Verification-KYC.txt",
-      "batch_id": "2026-12-03T18:43:50.670580+00:00",
+      "next_cursor_url": "https://raw.githubusercontent.com/codingmesh/rulemesh/main/Source/domainset/github.conf",
+      "batch_id": "2026-12-03T19:02:57.254388+00:00",
       "candidate_url_count": 37153
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -43,23 +43,23 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 25037,
-      "bytes": 39727753,
-      "sha256": "b1755d1dac27f34f790be18ac03fa506ca97280a650e0bdc29ac03358b5402d9",
-      "uncompressed_bytes": 93486319
+      "bytes": 39738762,
+      "sha256": "51464931fa2f7a123d019520f3fc4124b0efe5768ce6030e69fd8a87479d6c79",
+      "uncompressed_bytes": 93523465
     },
     {
       "file": "part-000001.jsonl.gz",
-      "records": 20227,
-      "bytes": 39777240,
-      "sha256": "15e352ac7cafc61d9475e2e7b0117678678283b734db70c4fd3463e6d8d1df65",
-      "uncompressed_bytes": 90168543
+      "records": 20191,
+      "bytes": 39994993,
+      "sha256": "3b0b21cfdb4dc5c2aa9e8947e5fade7214a42a612fe99f417f79d7f3acff1f54",
+      "uncompressed_bytes": 90494745
     },
     {
       "file": "part-000002.jsonl.gz",
-      "records": 9684,
-      "bytes": 17346269,
-      "sha256": "fbf984970f4ff4050597ee1d74bdd85a1176d92cc45e7c4c17898797bc859704",
-      "uncompressed_bytes": 39918523
+      "records": 9720,
+      "bytes": 17709965,
+      "sha256": "db3c19084641651ea453738dd30b521dec4f7448af9f9a94e7f6449274814ad5",
+      "uncompressed_bytes": 40658574
     }
   ]
 }
