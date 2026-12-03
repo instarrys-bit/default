@@ -242,7 +242,7 @@
       "worker_id": "47107248995"
     }
   },
-  "revision": 1927,
+  "revision": 1928,
   "schema_version": 1,
   "tasks": [
     {
@@ -38464,6 +38464,39 @@
         "verified_at": "2026-12-03T12:57:39Z",
         "verifier_program_id": "script_task_result_verifier"
       }
+    },
+    {
+      "attempts": 0,
+      "capability": "deterministic_audit",
+      "created_at": "2026-12-03T12:58:22Z",
+      "execution_backend": "github_contents",
+      "idempotency_key": "source-assessment:cursor:8f877f94a18b5ee4efd67c6ddbd0cc4aaaab5204c1e34b1d5cc5f0e9488c15ae:82ef89c0afeaae79f75faf1a6aaf6d403c85515782ea5b26001925bbedc67ff0",
+      "input": {
+        "baseline_source_actor": "github-actions[bot]",
+        "baseline_source_before": "",
+        "baseline_source_event": "workflow_dispatch",
+        "baseline_source_sha": "9212fa688127c899432e710a858f836310df3fc3",
+        "production_decision": "RECOVERY_REQUIRED",
+        "production_fingerprint": "a8241dc6b74f9bda778f896508898c61593530d5c815bc32c11ddaa0cc08a20c",
+        "production_reason": "verified source assessment backlog remains after production inputs were already satisfied",
+        "source_assessment_cursor_sha256": "8f877f94a18b5ee4efd67c6ddbd0cc4aaaab5204c1e34b1d5cc5f0e9488c15ae",
+        "source_assessment_discovery_fingerprint": "82ef89c0afeaae79f75faf1a6aaf6d403c85515782ea5b26001925bbedc67ff0",
+        "source_assessment_pending_count": 48426
+      },
+      "last_error": null,
+      "lease": null,
+      "max_attempts": 2,
+      "not_before": "2026-12-03T12:58:22Z",
+      "priority": 100,
+      "requester_program_id": "workflow_automation_watchdog",
+      "result": null,
+      "state_history": [
+        "QUEUED"
+      ],
+      "status": "QUEUED",
+      "target_program_id": "workflow_auto_sync",
+      "task_id": "task_d6d5c79bae134f1ba24cb591",
+      "trace_id": "d7429926cea74855aeea6526fea03493"
     }
   ]
 }
