@@ -4,35 +4,35 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54920,
-  "total_shard_bytes": 88344377,
-  "total_document_bytes": 88345746,
+  "total_shard_bytes": 88535129,
+  "total_document_bytes": 88536480,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-05193c46a1b321e8-57d45a2efb",
+  "shard_directory": "source_candidate_registry.json.parts-27bb2015012a8f95-d44e66597b",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-03T11:51:58.067638+00:00",
+    "updated_at": "2026-12-03T12:33:26.925105+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47096691037",
-      "workflow_head_sha": "baa04a7688061e1d5d8213268c0c88d2b34b31e0",
-      "artifact_sha256": "36f1fca2c73a93baef8da9d4074518ca9ec693cf816da946bd233f2b830f3b59",
+      "workflow_run_id": "47103451328",
+      "workflow_head_sha": "642277c730765d228f42259123e12013bd38575c",
+      "artifact_sha256": "a882526ad35b1238b18d7599a914cb833289de1ade27a6053784ccab3cb7be24",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-03T11:51:58.067638+00:00"
+      "recorded_at": "2026-12-03T12:33:26.925105+00:00"
     },
     "repository_count": 1827,
     "source_file_count": 53093,
-    "pending_assessment_count": 48501,
+    "pending_assessment_count": 48463,
     "discovery_fingerprint": "82ef89c0afeaae79f75faf1a6aaf6d403c85515782ea5b26001925bbedc67ff0",
     "latest_assessment": {
-      "workflow_run_id": "47096691037",
-      "updated_at": "2026-12-03T11:51:58.067638+00:00",
+      "workflow_run_id": "47103451328",
+      "updated_at": "2026-12-03T12:33:26.925105+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 98,
-      "next_cursor_url": "https://raw.githubusercontent.com/Phishing-Database/phishing/master/additions/temporary/ips.cidr.list",
-      "batch_id": "2026-12-03T11:41:35.968483+00:00",
-      "candidate_url_count": 39804
+      "persisted_success_count": 97,
+      "next_cursor_url": "https://raw.githubusercontent.com/Fantasia1999/shadowrocket-rules/main/dropbox.list",
+      "batch_id": "2026-12-03T12:25:15.700674+00:00",
+      "candidate_url_count": 37142
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
     "schema_version": 2,
@@ -43,23 +43,23 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 28035,
-      "bytes": 39669291,
-      "sha256": "d7ae232b057b13313768802d002c88a43f8030982fff83a8d5875690c308e258",
-      "uncompressed_bytes": 95540631
+      "bytes": 39821508,
+      "sha256": "f7a1f8a11fea7c3072c6ebd218321e3865cebc99cfcf322b26f27028f76e13a5",
+      "uncompressed_bytes": 95828357
     },
     {
       "file": "part-000001.jsonl.gz",
       "records": 20962,
-      "bytes": 39721813,
-      "sha256": "3f025942a5c22f45bab558166a38b1f08b3001dc08943d95ac768ab0edca7220",
-      "uncompressed_bytes": 90676163
+      "bytes": 39756921,
+      "sha256": "6b7adae7310f06e63dd6a3ff6bb3669f5d9bc2b1e0c74cb899c9d346d2edf06e",
+      "uncompressed_bytes": 90753745
     },
     {
       "file": "part-000002.jsonl.gz",
       "records": 5923,
-      "bytes": 8953273,
-      "sha256": "1e48ffc15523ef6cc2d28b6f2bd8550ec2d02ae387afd212eae0eee884a2aac0",
-      "uncompressed_bytes": 21207963
+      "bytes": 8956700,
+      "sha256": "466853b7f4edecc5cd7ce726830f86023fd9bd7b1ca96056309a6a368fc47f8b",
+      "uncompressed_bytes": 21217512
     }
   ]
 }
