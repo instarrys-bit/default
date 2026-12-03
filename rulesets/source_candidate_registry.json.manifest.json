@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54931,
-  "total_shard_bytes": 94298750,
-  "total_document_bytes": 94300124,
+  "total_shard_bytes": 94807279,
+  "total_document_bytes": 94808642,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-9a282bbe203adbb3-b97142080d",
+  "shard_directory": "source_candidate_registry.json.parts-903123ff813a59f4-6153cfb28a",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-03T16:35:15.648042+00:00",
+    "updated_at": "2026-12-03T16:56:47.988702+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47149237038",
-      "workflow_head_sha": "bfc98b3dad9de7d53b2bfc8cbe31848f8052e565",
-      "artifact_sha256": "46fcacecbd2a00843bd8124de86fb65308a41d9a700647e7a9ad6ef3d60462e2",
+      "workflow_run_id": "47153124490",
+      "workflow_head_sha": "e7cfd5d7632bc4ef471179c3c1ca02065de9f63a",
+      "artifact_sha256": "9c23ced74d31d7dfde156aad3b3d43ed9d89de26df87118f343bfe36df1f59c3",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-03T16:35:15.648042+00:00"
+      "recorded_at": "2026-12-03T16:56:47.988702+00:00"
     },
     "repository_count": 1830,
     "source_file_count": 53101,
-    "pending_assessment_count": 48110,
+    "pending_assessment_count": 48071,
     "discovery_fingerprint": "85854dacabc14a56a9903246102210660581fd3480c9032c5ed8df841552cc79",
     "latest_assessment": {
-      "workflow_run_id": "47149237038",
-      "updated_at": "2026-12-03T16:35:15.648042+00:00",
+      "workflow_run_id": "47153124490",
+      "updated_at": "2026-12-03T16:56:47.988702+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 92,
-      "next_cursor_url": "https://raw.githubusercontent.com/ZaunEkko/ekko-rules/main/generated/reversed-profile/Ruleset/hbo-max.list",
-      "batch_id": "2026-12-03T16:28:01.912697+00:00",
+      "persisted_success_count": 98,
+      "next_cursor_url": "https://raw.githubusercontent.com/hezhijie0327/Geosite2Domain/main/category/category-dev-cn.txt",
+      "batch_id": "2026-12-03T16:49:05.372675+00:00",
       "candidate_url_count": 37143
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -42,24 +42,24 @@
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
-      "records": 25117,
-      "bytes": 39995483,
-      "sha256": "537f4a9d0a1388c27c0538c82bcd29773d285bae977d6b7723bf5a7b89d65e9c",
-      "uncompressed_bytes": 93971807
+      "records": 25070,
+      "bytes": 39984129,
+      "sha256": "15f1296154a761d37b88d6907fa98890a774b3a6e06b2a57ac198442a7fe285c",
+      "uncompressed_bytes": 93913637
     },
     {
       "file": "part-000001.jsonl.gz",
-      "records": 20866,
-      "bytes": 39645017,
-      "sha256": "2467950f13c7f25c95964fec28b6a938107b848d2367cfcbc4adfd04aaecc28f",
-      "uncompressed_bytes": 90467629
+      "records": 20407,
+      "bytes": 39456614,
+      "sha256": "02fbd3364b7de06c9b62069fbb1a49d680491882e18a23af5b5db7304e435bca",
+      "uncompressed_bytes": 89751384
     },
     {
       "file": "part-000002.jsonl.gz",
-      "records": 8948,
-      "bytes": 14658250,
-      "sha256": "020d323a8a12ed97b3dff3528443060b47e4ce73cc6d4322c357735e3cd7b551",
-      "uncompressed_bytes": 34265729
+      "records": 9454,
+      "bytes": 15366536,
+      "sha256": "92a297ead12c4c374cb3d42622e7ecacd36f654a94c3e7333678c51c38e3d452",
+      "uncompressed_bytes": 35997378
     }
   ]
 }
