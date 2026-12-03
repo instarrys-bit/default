@@ -242,7 +242,7 @@
       "worker_id": "47182568313"
     }
   },
-  "revision": 2031,
+  "revision": 2032,
   "schema_version": 1,
   "tasks": [
     {
@@ -41081,6 +41081,17 @@
       "attempts": 1,
       "capability": "deterministic_audit",
       "created_at": "2026-12-03T19:14:05Z",
+      "dispatch_intent": {
+        "correlation_id": "task_031a6fee564e4075bcbb6019-a1",
+        "correlation_title": "Automation task task_031a6fee564e4075bcbb6019-a1",
+        "dispatch_attempt": 1,
+        "prepared_at": "2026-12-03T19:14:16Z",
+        "ref": "main",
+        "requested_head_sha": "65c51cfdd260ae93f37bb3574a02fa2523d6a4ff",
+        "task_id": "task_031a6fee564e4075bcbb6019",
+        "workflow_id": 402712272,
+        "workflow_path": ".github/workflows/auto_sync.yml"
+      },
       "execution_backend": "github_contents",
       "idempotency_key": "source-assessment:cursor:5037cf141b0f639f7d663d22c05bb7566869ccc5dd0bd1f0843a751f0ad6e548:fdb27678fd450157fd56ed664e0a11cc44e98babdde45ca1c9416a76970278d2",
       "input": {
