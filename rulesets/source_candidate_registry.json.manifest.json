@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54948,
-  "total_shard_bytes": 98189411,
-  "total_document_bytes": 98190768,
+  "total_shard_bytes": 98594556,
+  "total_document_bytes": 98595913,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-378eccd769b9b3fa-b44b1ab741",
+  "shard_directory": "source_candidate_registry.json.parts-30209717c8e63c12-e1c78adbeb",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-03T19:58:01.065755+00:00",
+    "updated_at": "2026-12-03T20:17:20.172526+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47187956188",
-      "workflow_head_sha": "9decd8a4eec23d901e83381cc9c41a277e15e0ad",
-      "artifact_sha256": "6bed0b86b65361dab81172eaed330e378388800cf7369c01b19ed56ba33e350a",
+      "workflow_run_id": "47191523711",
+      "workflow_head_sha": "278f1eced79bdaf0554cb0f3584a993b69a73e9e",
+      "artifact_sha256": "3069aaf057cee03e2dd7776c1aa1b8b3dbce740fc803d64f70236e84f976111c",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-03T19:58:01.065755+00:00"
+      "recorded_at": "2026-12-03T20:17:20.172526+00:00"
     },
     "repository_count": 1831,
     "source_file_count": 53117,
-    "pending_assessment_count": 47789,
+    "pending_assessment_count": 47750,
     "discovery_fingerprint": "fdb27678fd450157fd56ed664e0a11cc44e98babdde45ca1c9416a76970278d2",
     "latest_assessment": {
-      "workflow_run_id": "47187956188",
-      "updated_at": "2026-12-03T19:58:01.065755+00:00",
+      "workflow_run_id": "47191523711",
+      "updated_at": "2026-12-03T20:17:20.172526+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 96,
-      "next_cursor_url": "https://raw.githubusercontent.com/Xiaobei09/Rule-Provider/main/ruleset/geoip/Loon/CF.list",
-      "batch_id": "2026-12-03T19:50:36.792667+00:00",
+      "persisted_success_count": 98,
+      "next_cursor_url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/main/assets/filter_52.txt",
+      "batch_id": "2026-12-03T20:10:04.703931+00:00",
       "candidate_url_count": 37153
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -42,24 +42,24 @@
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
-      "records": 25037,
-      "bytes": 39849637,
-      "sha256": "8305f023fcae349f982c08e91bfdd9902027e8fd02cc5a7309a96f13a9aa0535",
-      "uncompressed_bytes": 93738393
+      "records": 25035,
+      "bytes": 39851493,
+      "sha256": "67ee7681e648e0cc1d6455ca19e55d3f95c5fb330b44904fabadd777d02285e3",
+      "uncompressed_bytes": 93761456
     },
     {
       "file": "part-000001.jsonl.gz",
-      "records": 19863,
-      "bytes": 39997958,
-      "sha256": "f0d7c10828c27b4a8454043c13b25de5f34c6a23de39f714df8cdb39b2f7d7be",
-      "uncompressed_bytes": 90203616
+      "records": 19760,
+      "bytes": 39041877,
+      "sha256": "c93744a988085d835d6dba67c326d56780baa0da673ba1b610e653632e180af2",
+      "uncompressed_bytes": 88340959
     },
     {
       "file": "part-000002.jsonl.gz",
-      "records": 10048,
-      "bytes": 18341816,
-      "sha256": "d1500965895e9deb1fb059a14ee3e2cd8d40f990139cca818a90d8865e8c0013",
-      "uncompressed_bytes": 42178518
+      "records": 10153,
+      "bytes": 19701186,
+      "sha256": "08e68129488d5976530c94aefd625acc7d85a1eda01565afe6257f3ebe0a7916",
+      "uncompressed_bytes": 44797888
     }
   ]
 }
