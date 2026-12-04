@@ -74,7 +74,7 @@ def verify_artifacts(manifest, queue, rule_files, policy, config_bytes):
         raise ValueError("protected uu.conf Git blob SHA differs from the approved baseline")
     if manifest.get("review_engine")!="deterministic-domain-audit/4.1":
         raise ValueError("manifest reviewer version does not match the deployed deterministic reviewer")
-    return {"status":"PASS","published_rule_total":total,"rule_count":counts,"rule_sha256":sha_report,"queued_rule_total":len(queue_items),"capacity_remaining":30000-total,"ss_conf_git_blob_sha":actual_sha}
+    return {"status":"PASS","published_rule_total":total,"rule_count":counts,"rule_sha256":sha_report,"queued_rule_total":len(queue_items),"capacity_remaining":30000-total,"uu_conf_git_blob_sha":actual_sha}
 
 def git_show(ref: str, path: str) -> bytes:
     result=subprocess.run(["git","show",ref+":"+path],check=True,capture_output=True)
