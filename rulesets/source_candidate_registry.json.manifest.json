@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 55014,
-  "total_shard_bytes": 106850308,
-  "total_document_bytes": 106851657,
+  "total_shard_bytes": 106877912,
+  "total_document_bytes": 106879261,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-a08dcbb14c95d558-4e35083596",
+  "shard_directory": "source_candidate_registry.json.parts-9453909dd50dca4b-afba6cd32e",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-04T08:13:32.505686+00:00",
+    "updated_at": "2026-12-04T08:34:40.676022+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47293525232",
-      "workflow_head_sha": "fa0ba11e3e6d016ea027b406b2f40a85264d7fa0",
-      "artifact_sha256": "4af0c879631deb1726540f568eb6c9ef839a0e8a5d749134eddecaf6bde83c71",
+      "workflow_run_id": "47296159297",
+      "workflow_head_sha": "798398476a87ed370058447414b6278f49da58a0",
+      "artifact_sha256": "e3ea58c164f06a96f79150fc0791cc175a47c19548452ac8997c807c1ce4b7db",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-04T08:13:32.505686+00:00"
+      "recorded_at": "2026-12-04T08:34:40.676022+00:00"
     },
     "repository_count": 1836,
     "source_file_count": 53178,
-    "pending_assessment_count": 46685,
+    "pending_assessment_count": 46648,
     "discovery_fingerprint": "8c50eedbd003f84bcb562862fc6c58820a6f741365e39ab344ef7ac048587719",
     "latest_assessment": {
-      "workflow_run_id": "47293525232",
-      "updated_at": "2026-12-04T08:13:32.505686+00:00",
+      "workflow_run_id": "47296159297",
+      "updated_at": "2026-12-04T08:34:40.676022+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 97,
-      "next_cursor_url": "https://raw.githubusercontent.com/ddranic/ios-proxy-rules/main/geoip/loon/er.list",
-      "batch_id": "2026-12-04T08:06:00.155892+00:00",
+      "persisted_success_count": 96,
+      "next_cursor_url": "https://raw.githubusercontent.com/ddranic/ios-proxy-rules/main/geoip/loon/es.list",
+      "batch_id": "2026-12-04T08:26:46.338499+00:00",
       "candidate_url_count": 37201
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -43,23 +43,23 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 22448,
-      "bytes": 39967856,
-      "sha256": "13624a53f500f34eeed0e371724513d3681fcb2ae991fed5ce369e2d618dc255",
-      "uncompressed_bytes": 92474427
+      "bytes": 39970644,
+      "sha256": "67f9bb92b44bbb1574e8d224b3cabca8875f9c8723eda43c1b812131ba35e03f",
+      "uncompressed_bytes": 92499977
     },
     {
       "file": "part-000001.jsonl.gz",
       "records": 20229,
-      "bytes": 39589202,
-      "sha256": "595d3b49889b4ac6206f1f4f482035a27159a68c7c4dd15803c0448f759a6e15",
-      "uncompressed_bytes": 89709405
+      "bytes": 39601745,
+      "sha256": "9d7f2bf2cdb63d471e71b133ce81fe498d1e729ac8c0f28908425bef79da07b0",
+      "uncompressed_bytes": 89758539
     },
     {
       "file": "part-000002.jsonl.gz",
       "records": 12337,
-      "bytes": 27293250,
-      "sha256": "f09afcfb97869a3141bdea22a0c8ce53f7c7768c1feaeb6e269eee86af3699eb",
-      "uncompressed_bytes": 61000801
+      "bytes": 27305523,
+      "sha256": "841b44936d9bf96ea03bf981d26cce2ee305b5cdce7504dec19996b79c5c8766",
+      "uncompressed_bytes": 61029418
     }
   ]
 }
