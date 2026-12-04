@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 55095,
-  "total_shard_bytes": 107993016,
-  "total_document_bytes": 107994384,
+  "total_shard_bytes": 108019441,
+  "total_document_bytes": 108020887,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-3bb3e2f42afb4857-65485b6a67",
+  "shard_directory": "source_candidate_registry.json.parts-54803e48146dcf79-b2d2341b8e",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-04T12:07:21.398118+00:00",
+    "updated_at": "2026-12-04T12:28:29.525605+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47328952498",
-      "workflow_head_sha": "ef4f892417e62415504ac8dcde800ab80bee153b",
-      "artifact_sha256": "6a0bbe952971828126b9e4cce188fab78f9ab86fb4fd7dc497cb53a7031f2b62",
+      "workflow_run_id": "47331895876",
+      "workflow_head_sha": "8ff207a800bfc8c3182e704c235820d1b2d04067",
+      "artifact_sha256": "0424e1e9c364b7a2d2be28b22b671649529c775723bf97e1294c99b6745006a1",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-04T12:07:21.398118+00:00"
+      "recorded_at": "2026-12-04T12:28:29.525605+00:00"
     },
     "repository_count": 1838,
     "source_file_count": 53257,
-    "pending_assessment_count": 46631,
+    "pending_assessment_count": 46623,
     "discovery_fingerprint": "bb6f77c1ec908e1ed29407e0c76a9c64113aacfa2e0bf0fa1ba6aef3e16ec893",
     "latest_assessment": {
-      "workflow_run_id": "47328952498",
-      "updated_at": "2026-12-04T12:07:21.398118+00:00",
+      "workflow_run_id": "47331895876",
+      "updated_at": "2026-12-04T12:28:29.525605+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 67,
-      "next_cursor_url": "https://raw.githubusercontent.com/iamwaqargulzar/Pihole-Curated-Blocklist/main/dist/blocklist-03.txt",
-      "batch_id": "2026-12-04T11:59:22.260764+00:00",
+      "persisted_success_count": 68,
+      "next_cursor_url": "https://raw.githubusercontent.com/Mangesh-Bhattacharya/Threat-Intelligence-Automated-Research-and-Analysis-AI-Tool/main/Datasets-bkp/disposable-email-domain-list/domains_sha1.txt",
+      "batch_id": "2026-12-04T12:20:35.783478+00:00",
       "candidate_url_count": 37202
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -43,23 +43,23 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 22448,
-      "bytes": 39994380,
-      "sha256": "8e8691e155cf949e1fb749ea615711c29de864566f1721f6abc422ed842abd75",
+      "bytes": 39994219,
+      "sha256": "8657d77999b2ebe189b5bae4f8515b6e14a05b10a6e527f8cbc1cceeb414e172",
       "uncompressed_bytes": 92561114
     },
     {
       "file": "part-000001.jsonl.gz",
       "records": 20229,
-      "bytes": 39652710,
-      "sha256": "307d58bfe36cabc42c198c486a03fa26696299116906bf82fa8db49442a94154",
-      "uncompressed_bytes": 89858354
+      "bytes": 39670325,
+      "sha256": "babea14ef285bf5b1b5f80b14002f822ba9c5a98c90702a1509e9f0af6db47f9",
+      "uncompressed_bytes": 89891138
     },
     {
       "file": "part-000002.jsonl.gz",
       "records": 12418,
-      "bytes": 28345926,
-      "sha256": "868c853e669afa169d31a6c79ad21f87a9fcf07af439cc589a85d39af64c096e",
-      "uncompressed_bytes": 63070294
+      "bytes": 28354897,
+      "sha256": "dee3aebd4646241f7717325bf018395abc51afeefef375ef0afcf71afbb2889d",
+      "uncompressed_bytes": 63092915
     }
   ]
 }
