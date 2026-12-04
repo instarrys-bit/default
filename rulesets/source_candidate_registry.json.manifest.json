@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54962,
-  "total_shard_bytes": 101867459,
-  "total_document_bytes": 101868812,
+  "total_shard_bytes": 101893678,
+  "total_document_bytes": 101895035,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-a7c7ec376e4dfb07-b555f8c060",
+  "shard_directory": "source_candidate_registry.json.parts-75ede01e04955d42-666e9d5897",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-04T03:00:00.998829+00:00",
+    "updated_at": "2026-12-04T03:44:01.624564+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47253198885",
-      "workflow_head_sha": "f58ede761db09531bc981b246b1b6ed0d8a988db",
-      "artifact_sha256": "0599e84154f90dd2f30ecfd81cd1251ed0b5972ae5f2552489efd67ef5a2427a",
+      "workflow_run_id": "47259156322",
+      "workflow_head_sha": "1d7328c515aa53befe19a2a2d77a5a9c4af1826e",
+      "artifact_sha256": "d5c7722dd77ed7321397a9b5314ec9095e4998742d51a31e14108877cc28e7d6",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-04T03:00:00.998829+00:00"
+      "recorded_at": "2026-12-04T03:44:01.624564+00:00"
     },
     "repository_count": 1834,
     "source_file_count": 53128,
-    "pending_assessment_count": 47116,
+    "pending_assessment_count": 47079,
     "discovery_fingerprint": "c3aaebe739958d573d7cea49ca77836fb02e1c4a429931ac1f6b9390a878ddd5",
     "latest_assessment": {
-      "workflow_run_id": "47253198885",
-      "updated_at": "2026-12-04T03:00:00.998829+00:00",
+      "workflow_run_id": "47259156322",
+      "updated_at": "2026-12-04T03:44:01.624564+00:00",
       "assessed_this_run_count": 100,
       "persisted_success_count": 96,
-      "next_cursor_url": "https://raw.githubusercontent.com/PoatWee/Rules/master/Quantumult/X/Media/LineTV.list",
-      "batch_id": "2026-12-04T02:51:04.415532+00:00",
+      "next_cursor_url": "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/main/assets/filter_67.txt",
+      "batch_id": "2026-12-04T03:34:19.329207+00:00",
       "candidate_url_count": 37156
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -42,24 +42,24 @@
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
-      "records": 24928,
-      "bytes": 39994940,
-      "sha256": "0f0d40eac08e9f51e7b88872dc5326a55bbd298192148ac423689a3acabaf36f",
-      "uncompressed_bytes": 94175393
+      "records": 24927,
+      "bytes": 39815674,
+      "sha256": "89b329d2b533e0fe427657f87576dd76118dbfc9819ff3496fb0d62e31a39857",
+      "uncompressed_bytes": 93863700
     },
     {
       "file": "part-000001.jsonl.gz",
-      "records": 19858,
-      "bytes": 39931420,
-      "sha256": "b91bbf5e0ca2d816e0eb617f79e91742498b465b107bad5114d06e5698dcd805",
-      "uncompressed_bytes": 90200715
+      "records": 19857,
+      "bytes": 39920888,
+      "sha256": "2f761a187ab5e0b4176b5fc7a38b1d0c5ea26ffb42d5ac59fae966bcff8ca330",
+      "uncompressed_bytes": 90187017
     },
     {
       "file": "part-000002.jsonl.gz",
-      "records": 10176,
-      "bytes": 21941099,
-      "sha256": "4a1588d085bbb2dfeb4a2b0451ecab079480675174d3884590a301f05203370d",
-      "uncompressed_bytes": 49123033
+      "records": 10178,
+      "bytes": 22157116,
+      "sha256": "13bd1cf35dcbff3fa257351fc1c92d3e1c76aa8c2cb8a44f446380750cf3ba18",
+      "uncompressed_bytes": 49526656
     }
   ]
 }
