@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 54962,
-  "total_shard_bytes": 101805366,
-  "total_document_bytes": 101806753,
+  "total_shard_bytes": 101867459,
+  "total_document_bytes": 101868812,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-56facc477fbbd05d-c4f3196fd7",
+  "shard_directory": "source_candidate_registry.json.parts-a7c7ec376e4dfb07-b555f8c060",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-04T02:19:05.450305+00:00",
+    "updated_at": "2026-12-04T03:00:00.998829+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47248386959",
-      "workflow_head_sha": "9674823de1dfafb39db96b3385a94cdb22808452",
-      "artifact_sha256": "56ede1d2c9bba8c2e3bf3e68c866a7c098aff0992c01dd87e05feaa0142f966f",
+      "workflow_run_id": "47253198885",
+      "workflow_head_sha": "f58ede761db09531bc981b246b1b6ed0d8a988db",
+      "artifact_sha256": "0599e84154f90dd2f30ecfd81cd1251ed0b5972ae5f2552489efd67ef5a2427a",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-04T02:19:05.450305+00:00"
+      "recorded_at": "2026-12-04T03:00:00.998829+00:00"
     },
     "repository_count": 1834,
     "source_file_count": 53128,
-    "pending_assessment_count": 47153,
+    "pending_assessment_count": 47116,
     "discovery_fingerprint": "c3aaebe739958d573d7cea49ca77836fb02e1c4a429931ac1f6b9390a878ddd5",
     "latest_assessment": {
-      "workflow_run_id": "47248386959",
-      "updated_at": "2026-12-04T02:19:05.450305+00:00",
+      "workflow_run_id": "47253198885",
+      "updated_at": "2026-12-04T03:00:00.998829+00:00",
       "assessed_this_run_count": 100,
       "persisted_success_count": 96,
-      "next_cursor_url": "https://raw.githubusercontent.com/GrandpaNiuu/cn-direct-rules/main/upstream/sources/apnic-cn-registry/registry-ipv4.txt",
-      "batch_id": "2026-12-04T02:11:10.310356+00:00",
+      "next_cursor_url": "https://raw.githubusercontent.com/PoatWee/Rules/master/Quantumult/X/Media/LineTV.list",
+      "batch_id": "2026-12-04T02:51:04.415532+00:00",
       "candidate_url_count": 37156
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -43,23 +43,23 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 24928,
-      "bytes": 39981323,
-      "sha256": "1a419bf9c8c4d9e6916df1724457c5995f274efac11538bd33383201a26fae06",
-      "uncompressed_bytes": 94132598
+      "bytes": 39994940,
+      "sha256": "0f0d40eac08e9f51e7b88872dc5326a55bbd298192148ac423689a3acabaf36f",
+      "uncompressed_bytes": 94175393
     },
     {
       "file": "part-000001.jsonl.gz",
       "records": 19858,
-      "bytes": 39886757,
-      "sha256": "53968738c3b98cb4d4abbcec7fa40e6d20ec1f3ca74c4ad26997f97833033791",
-      "uncompressed_bytes": 90113041
+      "bytes": 39931420,
+      "sha256": "b91bbf5e0ca2d816e0eb617f79e91742498b465b107bad5114d06e5698dcd805",
+      "uncompressed_bytes": 90200715
     },
     {
       "file": "part-000002.jsonl.gz",
       "records": 10176,
-      "bytes": 21937286,
-      "sha256": "941597a023fe8c152d948cf6e79cc88f0060806a2776c042d85568f7f04ac08f",
-      "uncompressed_bytes": 49109446
+      "bytes": 21941099,
+      "sha256": "4a1588d085bbb2dfeb4a2b0451ecab079480675174d3884590a301f05203370d",
+      "uncompressed_bytes": 49123033
     }
   ]
 }
