@@ -3,63 +3,63 @@
   "format": "jsonl-gzip-shards-v1",
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
-  "record_count": 55095,
-  "total_shard_bytes": 108019441,
-  "total_document_bytes": 108020887,
+  "record_count": 55096,
+  "total_shard_bytes": 108022590,
+  "total_document_bytes": 108023940,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-54803e48146dcf79-b2d2341b8e",
+  "shard_directory": "source_candidate_registry.json.parts-5fea0befef3d32fe-08a27bac9c",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-04T12:28:29.525605+00:00",
+    "updated_at": "2026-12-04T12:49:23.632582+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47331895876",
-      "workflow_head_sha": "8ff207a800bfc8c3182e704c235820d1b2d04067",
-      "artifact_sha256": "0424e1e9c364b7a2d2be28b22b671649529c775723bf97e1294c99b6745006a1",
+      "workflow_run_id": "47335140949",
+      "workflow_head_sha": "6c61dc70cbd5dc7ecd062612da8cf6ba594de27c",
+      "artifact_sha256": "6c6c0e9f43d5de5c56762fc9c601ff9934bc2591715b8fb56b216b8d6cdc6b69",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-04T12:28:29.525605+00:00"
+      "recorded_at": "2026-12-04T12:49:23.632582+00:00"
     },
-    "repository_count": 1838,
+    "repository_count": 1839,
     "source_file_count": 53257,
-    "pending_assessment_count": 46623,
+    "pending_assessment_count": 46618,
     "discovery_fingerprint": "bb6f77c1ec908e1ed29407e0c76a9c64113aacfa2e0bf0fa1ba6aef3e16ec893",
     "latest_assessment": {
-      "workflow_run_id": "47331895876",
-      "updated_at": "2026-12-04T12:28:29.525605+00:00",
+      "workflow_run_id": "47335140949",
+      "updated_at": "2026-12-04T12:49:23.632582+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 68,
-      "next_cursor_url": "https://raw.githubusercontent.com/Mangesh-Bhattacharya/Threat-Intelligence-Automated-Research-and-Analysis-AI-Tool/main/Datasets-bkp/disposable-email-domain-list/domains_sha1.txt",
-      "batch_id": "2026-12-04T12:20:35.783478+00:00",
+      "persisted_success_count": 65,
+      "next_cursor_url": "https://raw.githubusercontent.com/AnonyJcy/shadowrocket-rules/main/sr_cnip_ad.conf",
+      "batch_id": "2026-12-04T12:39:54.633736+00:00",
       "candidate_url_count": 37202
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
     "schema_version": 2,
     "storage_format": "typed-jsonl-shards-v1",
-    "record_count": 55095
+    "record_count": 55096
   },
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
       "records": 22448,
-      "bytes": 39994219,
-      "sha256": "8657d77999b2ebe189b5bae4f8515b6e14a05b10a6e527f8cbc1cceeb414e172",
+      "bytes": 39994356,
+      "sha256": "b1a475852af5a6e673b7b27ce6104c50c85d56ade6fac191dc1f52f10a2991be",
       "uncompressed_bytes": 92561114
     },
     {
       "file": "part-000001.jsonl.gz",
       "records": 20229,
-      "bytes": 39670325,
-      "sha256": "babea14ef285bf5b1b5f80b14002f822ba9c5a98c90702a1509e9f0af6db47f9",
+      "bytes": 39670368,
+      "sha256": "29a1701cc3bc5ca6d0f229fa79f40ced13708d02117a5f6277ff5c101f53f165",
       "uncompressed_bytes": 89891138
     },
     {
       "file": "part-000002.jsonl.gz",
-      "records": 12418,
-      "bytes": 28354897,
-      "sha256": "dee3aebd4646241f7717325bf018395abc51afeefef375ef0afcf71afbb2889d",
-      "uncompressed_bytes": 63092915
+      "records": 12419,
+      "bytes": 28357866,
+      "sha256": "d8708f48c5343d99e20c2fcc10b9670b7b054b628a82453a6ab60889b95b5438",
+      "uncompressed_bytes": 63102801
     }
   ]
 }
