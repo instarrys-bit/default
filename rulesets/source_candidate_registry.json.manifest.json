@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 55104,
-  "total_shard_bytes": 108614086,
-  "total_document_bytes": 108615436,
+  "total_shard_bytes": 108612310,
+  "total_document_bytes": 108613684,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-a049771cff9799b8-39b79cdfdc",
+  "shard_directory": "source_candidate_registry.json.parts-347066aa54ee0d04-130ed070cf",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-04T14:57:04.829883+00:00",
+    "updated_at": "2026-12-04T15:18:47.526761+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47356257925",
-      "workflow_head_sha": "a0d23d17bce7146784dea6fca7a14e9cd624f580",
-      "artifact_sha256": "d24bea19fac1ef208224c11ac688dbd2afad7390a09999c680f89522b05e5bc1",
+      "workflow_run_id": "47360108720",
+      "workflow_head_sha": "25829d8a61cd423a30da0356861d2b1fadb803a5",
+      "artifact_sha256": "fc97fb70eb4adf23f5ca96c070058b522600afdfa8be64ae72b519a7b2720869",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-04T14:57:04.829883+00:00"
+      "recorded_at": "2026-12-04T15:18:47.526761+00:00"
     },
     "repository_count": 1841,
     "source_file_count": 53263,
-    "pending_assessment_count": 46565,
+    "pending_assessment_count": 46564,
     "discovery_fingerprint": "7a7e2cf33894602d3f3b04f2eabbf480ef47327c5788aa943e1d63f5e6571e33",
     "latest_assessment": {
-      "workflow_run_id": "47356257925",
-      "updated_at": "2026-12-04T14:57:04.829883+00:00",
+      "workflow_run_id": "47360108720",
+      "updated_at": "2026-12-04T15:18:47.526761+00:00",
       "assessed_this_run_count": 100,
       "persisted_success_count": 60,
-      "next_cursor_url": "https://raw.githubusercontent.com/techerpierre/addblock-dns/main/configs/hosts.txt",
-      "batch_id": "2026-12-04T14:48:53.958111+00:00",
+      "next_cursor_url": "https://raw.githubusercontent.com/joaogabriel15/adblocker/main/android/app/src/main/assets/hosts_basic.txt",
+      "batch_id": "2026-12-04T15:10:38.236602+00:00",
       "candidate_url_count": 37205
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -42,24 +42,24 @@
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
-      "records": 22447,
-      "bytes": 39963583,
-      "sha256": "151d3de6d821e91aa38fce2dee3941ffb70bfae4a2569cba6a136b632ad0a413",
-      "uncompressed_bytes": 92534446
+      "records": 22448,
+      "bytes": 39999679,
+      "sha256": "132ebdf9eb3862143652e2a4e7f9b13ae50b616492457dd07e85c461d97455b0",
+      "uncompressed_bytes": 92599815
     },
     {
       "file": "part-000001.jsonl.gz",
-      "records": 20230,
-      "bytes": 39712054,
-      "sha256": "9015152c7e227f302d458d3a840a8e40e5a250c2c119f13397eba7b567f0e386",
-      "uncompressed_bytes": 89972038
+      "records": 20229,
+      "bytes": 39674373,
+      "sha256": "8a46a93f6c8c2fcb136f62a8e2874cdade11193e36936184470be0418f740998",
+      "uncompressed_bytes": 89906669
     },
     {
       "file": "part-000002.jsonl.gz",
       "records": 12427,
-      "bytes": 28938449,
-      "sha256": "31e70c2509b3f796db81a8f213e2623988bdf5dda8d7a8bb17d03d6af4ad7f23",
-      "uncompressed_bytes": 64201703
+      "bytes": 28938258,
+      "sha256": "337205d92f42928974eea9db3d701c731aaf00ac7985d1b2ab3600e7a3ab8620",
+      "uncompressed_bytes": 64202861
     }
   ]
 }
