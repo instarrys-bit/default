@@ -20,6 +20,8 @@ class PublishedVerificationTests(unittest.TestCase):
         result=verify_artifacts(*self.fixture())
         self.assertEqual(result["status"],"PASS")
         self.assertEqual(result["published_rule_total"],3)
+        self.assertEqual(result["uu_conf_git_blob_sha"], git_blob_sha(self.fixture()[-1]))
+        self.assertNotIn("ss_conf_git_blob_sha", result)
 
     def test_remote_rule_hash_mismatch_fails(self):
         manifest,queue,files,policy,config=self.fixture()
