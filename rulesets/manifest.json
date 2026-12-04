@@ -106,7 +106,7 @@
       "lineage_status": "unverified",
       "upstream_repositories": [],
       "status": "STALE_QUARANTINED",
-      "error": "auto-johnshall-shadowrocket-adblock-rules-forever-4d665bed source drift exceeds automatic safety limit: 8007 added + 5693 removed = 13700; limit 5312",
+      "error": "auto-johnshall-shadowrocket-adblock-rules-forever-4d665bed source drift exceeds automatic safety limit: 8349 added + 5698 removed = 14047; limit 5312",
       "pending_confirmations": 1,
       "new_entries": 0,
       "removed_entries": 0,
@@ -115,8 +115,8 @@
     },
     {
       "id": "auto-johnshall-shadowrocket-adblock-rules-forever-68903a21",
-      "sha256": "9c46ba1689c7a5bd1f5202b2d362a2b2d36ea3a4f1c9346aed004867150a9e62",
-      "entries": 30194,
+      "sha256": "be13e17bdc1a82b062258c98da03801ce88ecc4eace3899fde7b73d57c2b7a12",
+      "entries": 30196,
       "classification": "PROXY",
       "role": "primary_candidate_source",
       "lineage_status": "unverified",
@@ -124,7 +124,7 @@
       "status": "CURRENT",
       "error": null,
       "pending_confirmations": 0,
-      "new_entries": 12,
+      "new_entries": 14,
       "removed_entries": 1,
       "baseline_initialized": false,
       "bootstrap_enqueued": false
@@ -255,7 +255,7 @@
         "zakird/crux-top-lists"
       ],
       "status": "STALE_QUARANTINED",
-      "error": "hagezi-domains-pro source drift exceeds automatic safety limit: 49530 added + 42592 removed = 92122; limit 22263",
+      "error": "hagezi-domains-pro source drift exceeds automatic safety limit: 49746 added + 42622 removed = 92368; limit 22263",
       "pending_confirmations": 1,
       "new_entries": 0,
       "removed_entries": 0,
@@ -323,7 +323,7 @@
       "candidate_publishers": 31,
       "eligible_publishers": 16,
       "independent_eligible_groups": 10,
-      "candidate_files": 56,
+      "candidate_files": 57,
       "cross_policy_conflict_count": 2,
       "activation_ready": true
     },
@@ -761,7 +761,7 @@
       "baseline_initialized": false
     }
   },
-  "reviewed_total": 166796,
+  "reviewed_total": 166798,
   "approved_total": 20049,
   "promoted_queue_total": 0,
   "publication_accounting": {
@@ -785,7 +785,7 @@
     "published_count_delta_vs_approved_review_total": 5,
     "accounting_reconciled": true
   },
-  "held_total": 146747,
+  "held_total": 146749,
   "reject_manual_approval_required": true,
   "manual_review_scope": "new_reject_rules_after_deterministic_secondary_review",
   "reject_automated_hold_count": 101798,
@@ -828,19 +828,19 @@
     "APPROVED": 24613,
     "CONFLICT": 33450,
     "POLICY_CONFLICT": 456,
-    "REVIEW": 98629,
+    "REVIEW": 98631,
     "RISK_HOLD": 16
   },
   "deterministic_review_progress": {
-    "candidate_total": 166796,
+    "candidate_total": 166798,
     "approved_total": 20049,
-    "held_total": 146747,
+    "held_total": 146749,
     "status_count": {
       "ALREADY_COVERED": 9632,
       "APPROVED": 24613,
       "CONFLICT": 33450,
       "POLICY_CONFLICT": 456,
-      "REVIEW": 98629,
+      "REVIEW": 98631,
       "RISK_HOLD": 16
     }
   },
