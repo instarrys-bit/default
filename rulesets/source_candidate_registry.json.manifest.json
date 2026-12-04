@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 55112,
-  "total_shard_bytes": 108790201,
-  "total_document_bytes": 108791561,
+  "total_shard_bytes": 108790396,
+  "total_document_bytes": 108791758,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-a53d35dc48da0958-32704708d7",
+  "shard_directory": "source_candidate_registry.json.parts-ebb8229264a703f4-610ce97d44",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-04T19:39:24.267079+00:00",
+    "updated_at": "2026-12-04T19:58:29.091816+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47407862970",
-      "workflow_head_sha": "a1c8f83fedd17de2f0ad24cc55fc44795befb174",
-      "artifact_sha256": "30d4fa3cd7d71af9592225ba5b5ec0f9ae4768ddf4f254a56dab8c94501e2a08",
+      "workflow_run_id": "47411271747",
+      "workflow_head_sha": "4fb88e0151eaa8b87868a5ea03a752e123c18797",
+      "artifact_sha256": "5d190061ce60c23c66dbd8dfe19bcb44f812772ffa6ef2aade63c87ddb66b56e",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-04T19:39:24.267079+00:00"
+      "recorded_at": "2026-12-04T19:58:29.091816+00:00"
     },
     "repository_count": 1844,
     "source_file_count": 53268,
     "pending_assessment_count": 46515,
     "discovery_fingerprint": "e6e9fb27a26c30dfa1dfe016a533dd274c0251e813bc673c59658c3e961d003c",
     "latest_assessment": {
-      "workflow_run_id": "47407862970",
-      "updated_at": "2026-12-04T19:39:24.267079+00:00",
+      "workflow_run_id": "47411271747",
+      "updated_at": "2026-12-04T19:58:29.091816+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 95,
-      "next_cursor_url": "https://raw.githubusercontent.com/hezhijie0327/GFWList2PAC/main/dist/cnacc/shadowrocket.conf",
-      "batch_id": "2026-12-04T19:31:36.411777+00:00",
+      "persisted_success_count": 59,
+      "next_cursor_url": "https://raw.githubusercontent.com/wxglenovo/2Shadowrocket-to-AdGuard-Home/main/AdGuardHome.txt",
+      "batch_id": "2026-12-04T19:51:21.542755+00:00",
       "candidate_url_count": 36875
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -42,23 +42,23 @@
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
-      "records": 21573,
-      "bytes": 39999993,
-      "sha256": "932f1d65b97140296ca4c8662b042de0a8c55da452eee361263fb62303411dc0",
-      "uncompressed_bytes": 91979119
+      "records": 21568,
+      "bytes": 39999998,
+      "sha256": "6d35f827f714dea7f2f59e00af75e82bbbdb710e791720bcb45acef5762d8520",
+      "uncompressed_bytes": 91975171
     },
     {
       "file": "part-000001.jsonl.gz",
-      "records": 21104,
-      "bytes": 39767754,
-      "sha256": "855329d302ed86677fe820c091ad4c42a7d876be5ed310dcb75dff73b1b63ce3",
-      "uncompressed_bytes": 90740822
+      "records": 21109,
+      "bytes": 39768113,
+      "sha256": "ba3a039c37b3c96eae9a8ae5ca8a660614cdd799bd2d41a0fec4366290f081f5",
+      "uncompressed_bytes": 90744770
     },
     {
       "file": "part-000002.jsonl.gz",
       "records": 12435,
-      "bytes": 29022454,
-      "sha256": "b01757872407d21b7d137e64952401486cda51869bc7ee74fe282ce45301beda",
+      "bytes": 29022285,
+      "sha256": "16792c05f35514cce5a56a70a9012227aff83a3e05bf8b8b9623d1129ebe7baf",
       "uncompressed_bytes": 64390533
     }
   ]
