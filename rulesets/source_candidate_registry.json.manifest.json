@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 55104,
-  "total_shard_bytes": 108612310,
-  "total_document_bytes": 108613684,
+  "total_shard_bytes": 108612628,
+  "total_document_bytes": 108613992,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-347066aa54ee0d04-130ed070cf",
+  "shard_directory": "source_candidate_registry.json.parts-a04e2b96ec528c9a-14f015450d",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-04T15:18:47.526761+00:00",
+    "updated_at": "2026-12-04T15:41:17.469728+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47360108720",
-      "workflow_head_sha": "25829d8a61cd423a30da0356861d2b1fadb803a5",
-      "artifact_sha256": "fc97fb70eb4adf23f5ca96c070058b522600afdfa8be64ae72b519a7b2720869",
+      "workflow_run_id": "47364265869",
+      "workflow_head_sha": "9f2dcc06f0379e9494044103fca6e8cf5c0974d7",
+      "artifact_sha256": "c46af4afb30d127ff88fabcf129ecbf7f626391fdd864814ff190ae81567b0d8",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-04T15:18:47.526761+00:00"
+      "recorded_at": "2026-12-04T15:41:17.469728+00:00"
     },
     "repository_count": 1841,
     "source_file_count": 53263,
     "pending_assessment_count": 46564,
     "discovery_fingerprint": "7a7e2cf33894602d3f3b04f2eabbf480ef47327c5788aa943e1d63f5e6571e33",
     "latest_assessment": {
-      "workflow_run_id": "47360108720",
-      "updated_at": "2026-12-04T15:18:47.526761+00:00",
+      "workflow_run_id": "47364265869",
+      "updated_at": "2026-12-04T15:41:17.469728+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 60,
-      "next_cursor_url": "https://raw.githubusercontent.com/joaogabriel15/adblocker/main/android/app/src/main/assets/hosts_basic.txt",
-      "batch_id": "2026-12-04T15:10:38.236602+00:00",
+      "persisted_success_count": 59,
+      "next_cursor_url": "https://raw.githubusercontent.com/zxlhhyccc/smartdns-list-scripts/master/direct-domain-list.conf",
+      "batch_id": "2026-12-04T15:33:05.703411+00:00",
       "candidate_url_count": 37205
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -43,22 +43,22 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 22448,
-      "bytes": 39999679,
-      "sha256": "132ebdf9eb3862143652e2a4e7f9b13ae50b616492457dd07e85c461d97455b0",
+      "bytes": 39999666,
+      "sha256": "d2e9557e25b8acfbc9135f401d147a4c967371c463f64887344f0be4d9803d93",
       "uncompressed_bytes": 92599815
     },
     {
       "file": "part-000001.jsonl.gz",
       "records": 20229,
-      "bytes": 39674373,
-      "sha256": "8a46a93f6c8c2fcb136f62a8e2874cdade11193e36936184470be0418f740998",
+      "bytes": 39674376,
+      "sha256": "e3c0ab1ab0e7ed45bd4522665d1afb5276dc41146f5da9d0bc0d4284d8c2c2df",
       "uncompressed_bytes": 89906669
     },
     {
       "file": "part-000002.jsonl.gz",
       "records": 12427,
-      "bytes": 28938258,
-      "sha256": "337205d92f42928974eea9db3d701c731aaf00ac7985d1b2ab3600e7a3ab8620",
+      "bytes": 28938586,
+      "sha256": "3798328cb10df149eda940d11f22c607911e74b696038c0fa76aade0a858bfe1",
       "uncompressed_bytes": 64202861
     }
   ]
