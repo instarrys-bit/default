@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 55014,
-  "total_shard_bytes": 106931540,
-  "total_document_bytes": 106932910,
+  "total_shard_bytes": 106939741,
+  "total_document_bytes": 106941116,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-09ab61f0bdbba2ae-8951f873e9",
+  "shard_directory": "source_candidate_registry.json.parts-5cdf73cb56e6bcc3-b84f4a06e8",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-04T08:55:55.184865+00:00",
+    "updated_at": "2026-12-04T09:16:56.346913+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47299349646",
-      "workflow_head_sha": "85ed148afe33db5eaf23d26dddda8fc38670cbee",
-      "artifact_sha256": "4e5dd0402b65d58fa2e3781d0c220fb778c026d5d3db9cabf37209f82aa47208",
+      "workflow_run_id": "47302408124",
+      "workflow_head_sha": "d85b66d3a560c303d55a12ae9eac4f2d17b40f64",
+      "artifact_sha256": "5175bbf6e17d2a738891bf953ec3814c6daa95713677bb07d7f9cbdf5db88bb1",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-04T08:55:55.184865+00:00"
+      "recorded_at": "2026-12-04T09:16:56.346913+00:00"
     },
     "repository_count": 1836,
     "source_file_count": 53178,
-    "pending_assessment_count": 46612,
+    "pending_assessment_count": 46605,
     "discovery_fingerprint": "8c50eedbd003f84bcb562862fc6c58820a6f741365e39ab344ef7ac048587719",
     "latest_assessment": {
-      "workflow_run_id": "47299349646",
-      "updated_at": "2026-12-04T08:55:55.184865+00:00",
+      "workflow_run_id": "47302408124",
+      "updated_at": "2026-12-04T09:16:56.346913+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 95,
-      "next_cursor_url": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf",
-      "batch_id": "2026-12-04T08:47:56.290623+00:00",
+      "persisted_success_count": 66,
+      "next_cursor_url": "https://raw.githubusercontent.com/OriginVorfeed/shadowrocket-china-list/main/accelerated-domains.china.list",
+      "batch_id": "2026-12-04T09:09:05.851041+00:00",
       "candidate_url_count": 37201
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -43,23 +43,23 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 22448,
-      "bytes": 39993888,
-      "sha256": "77d4eb97f3b088fa31f61e8a9eeaa48a65e6cf7f340a3ac06a86df3ee3c6f297",
-      "uncompressed_bytes": 92556212
+      "bytes": 39994569,
+      "sha256": "881c83e31d1020efdf26ca13501ea60d343171cc3062276483ed28e69e0c4e8d",
+      "uncompressed_bytes": 92557269
     },
     {
       "file": "part-000001.jsonl.gz",
       "records": 20229,
-      "bytes": 39629425,
-      "sha256": "b6a2cfdfcca1f4c99de661fd6fed94608211613acdb8e6031e06449eb8cd3720",
+      "bytes": 39629335,
+      "sha256": "3cf55167f37af8fa69f6040947657cf6817592cc68c8cb34ddf799f499f12618",
       "uncompressed_bytes": 89815391
     },
     {
       "file": "part-000002.jsonl.gz",
       "records": 12337,
-      "bytes": 27308227,
-      "sha256": "3507f7e95e95d39a22456abec07f985484692a5644db1731314334c0132ce366",
-      "uncompressed_bytes": 61043387
+      "bytes": 27315837,
+      "sha256": "be132f4abed1eeff1151ca5764c7ce858a5e7d1965389577b0894a107c8921cb",
+      "uncompressed_bytes": 61060708
     }
   ]
 }
