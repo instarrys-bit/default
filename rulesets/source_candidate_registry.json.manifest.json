@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 55122,
-  "total_shard_bytes": 108981100,
-  "total_document_bytes": 108982461,
+  "total_shard_bytes": 108981098,
+  "total_document_bytes": 108982454,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-3d245196416b9d47-10513f1569",
+  "shard_directory": "source_candidate_registry.json.parts-acdc1d8ffbe7a5d0-dd6fbb955f",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-05T00:37:19.529838+00:00",
+    "updated_at": "2026-12-05T00:55:38.578912+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47453832051",
-      "workflow_head_sha": "223aa65181eb5b590aaed96ea75ae779963b655d",
-      "artifact_sha256": "8d17ede1629db6d7a1b78289959fe38debf3257a755852d316fa65e34d34f1cd",
+      "workflow_run_id": "47456128048",
+      "workflow_head_sha": "f3f7895ad740a98430a2d457dabf4443116f17c1",
+      "artifact_sha256": "f4452258950eed41fda2b25d5b522017f40cdd24749303792c99b5113cf3b815",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-05T00:37:19.529838+00:00"
+      "recorded_at": "2026-12-05T00:55:38.578912+00:00"
     },
     "repository_count": 1844,
     "source_file_count": 53278,
     "pending_assessment_count": 46470,
     "discovery_fingerprint": "fabad781be36c86a2578c5ed0f563eee871d4b7487f66e6b3fb1f7209c2a7198",
     "latest_assessment": {
-      "workflow_run_id": "47453832051",
-      "updated_at": "2026-12-05T00:37:19.529838+00:00",
+      "workflow_run_id": "47456128048",
+      "updated_at": "2026-12-05T00:55:38.578912+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 94,
-      "next_cursor_url": "https://raw.githubusercontent.com/notracking/hosts-blocklists-scripts/master/domains.dead.txt",
-      "batch_id": "2026-12-05T00:30:00.859019+00:00",
+      "persisted_success_count": 59,
+      "next_cursor_url": "https://raw.githubusercontent.com/0libote/Pi-Hole-Blocklist/main/Lists/Trackers-Only.txt",
+      "batch_id": "2026-12-05T00:48:30.786205+00:00",
       "candidate_url_count": 36884
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -42,23 +42,23 @@
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
-      "records": 20847,
-      "bytes": 39999896,
-      "sha256": "1f71cda67712395cb79e6b4d9873c7329b3ab477081a96e081207714f8ccbd30",
-      "uncompressed_bytes": 91451450
+      "records": 20848,
+      "bytes": 39999971,
+      "sha256": "0361980de635b8061fa1b445b1479ddf7fbd3692d7cee833700ee21f0fe884bc",
+      "uncompressed_bytes": 91453274
     },
     {
       "file": "part-000001.jsonl.gz",
-      "records": 21830,
-      "bytes": 39795100,
-      "sha256": "e45b4cea6466da49db7b436c3e1fc2abe0740fca1df7659df404ca62786fb1a5",
-      "uncompressed_bytes": 91347518
+      "records": 21829,
+      "bytes": 39795006,
+      "sha256": "f38e24904778f4874633da7e574a892bd905d632449afbea14acc851391ee86e",
+      "uncompressed_bytes": 91345694
     },
     {
       "file": "part-000002.jsonl.gz",
       "records": 12445,
-      "bytes": 29186104,
-      "sha256": "d562cc01e5c8bf470d6e667e1495f7f42e20ef9a42d16f17219db520ea24c1c6",
+      "bytes": 29186121,
+      "sha256": "13d27c491dbb197cd286c209ec78013d86739d639629d0efe67207f1c2dcb083",
       "uncompressed_bytes": 64738783
     }
   ]
