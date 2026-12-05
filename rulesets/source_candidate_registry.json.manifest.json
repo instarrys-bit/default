@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 55122,
-  "total_shard_bytes": 108981460,
-  "total_document_bytes": 108982820,
+  "total_shard_bytes": 108983836,
+  "total_document_bytes": 108985228,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-ae2f1e8e5c4aeea2-d79f80fd8c",
+  "shard_directory": "source_candidate_registry.json.parts-685fda88889895ab-203fc0ab83",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-05T01:16:57.781484+00:00",
+    "updated_at": "2026-12-05T01:36:55.926521+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47458287773",
-      "workflow_head_sha": "8551be5a426f256bcb82bb75df3f3f745ba5b2aa",
-      "artifact_sha256": "fe6433738762185acfa4f8efbc4e866ec0c3f553fe8a7c08d20f1f55beeaa6e3",
+      "workflow_run_id": "47460776202",
+      "workflow_head_sha": "5990207aa0ea75deb95ca8124c44c5d59811f9ea",
+      "artifact_sha256": "0cf35cb8dda3a85131ea2af0449b1a45c8b745b64a7b40184fa11b16f481d3ef",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-05T01:16:57.781484+00:00"
+      "recorded_at": "2026-12-05T01:36:55.926521+00:00"
     },
     "repository_count": 1844,
     "source_file_count": 53278,
     "pending_assessment_count": 46470,
     "discovery_fingerprint": "fabad781be36c86a2578c5ed0f563eee871d4b7487f66e6b3fb1f7209c2a7198",
     "latest_assessment": {
-      "workflow_run_id": "47458287773",
-      "updated_at": "2026-12-05T01:16:57.781484+00:00",
+      "workflow_run_id": "47460776202",
+      "updated_at": "2026-12-05T01:36:55.926521+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 59,
-      "next_cursor_url": "https://raw.githubusercontent.com/lindbergryan04/privacy-shield/main/blocklists/moderate.txt",
-      "batch_id": "2026-12-05T01:07:19.534649+00:00",
+      "persisted_success_count": 58,
+      "next_cursor_url": "https://raw.githubusercontent.com/digitrob/DigitDNS/main/android/app/src/release/generated/baselineProfiles/startup-prof.txt",
+      "batch_id": "2026-12-05T01:28:52.676024+00:00",
       "candidate_url_count": 36884
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -42,24 +42,24 @@
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
-      "records": 20844,
-      "bytes": 39999918,
-      "sha256": "0b8f481d11e49584c8e6e90cce5ca9fedd11b278e3d1d4b290d120abd41ecaba",
-      "uncompressed_bytes": 91446776
+      "records": 20846,
+      "bytes": 39999909,
+      "sha256": "b1e1fb30b18bde958ad97914f7f34a139053026ccaf8d6def5c4bee872e6da95",
+      "uncompressed_bytes": 91450494
     },
     {
       "file": "part-000001.jsonl.gz",
-      "records": 21833,
-      "bytes": 39795335,
-      "sha256": "4c1f4abc693e7d3ace1534dcf2c48023c3faf445d5317ae9c4f73f1b3699d555",
-      "uncompressed_bytes": 91353067
+      "records": 21831,
+      "bytes": 39795211,
+      "sha256": "7534a7be106340d50a4903fa8d44dbd4f64a717938ef966f5ddf5adaca771b10",
+      "uncompressed_bytes": 91349349
     },
     {
       "file": "part-000002.jsonl.gz",
       "records": 12445,
-      "bytes": 29186207,
-      "sha256": "8b73e3570c06ad5b0295f8132d972a916a9517f66c71304e5fdff588af9baed6",
-      "uncompressed_bytes": 64738783
+      "bytes": 29188716,
+      "sha256": "a983b4df3d73fb23fc93f9c34b58fe47b5ca8b49a54fb1df721a46bf3b90218b",
+      "uncompressed_bytes": 64743330
     }
   ]
 }
