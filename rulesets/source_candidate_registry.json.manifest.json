@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 55123,
-  "total_shard_bytes": 109879271,
-  "total_document_bytes": 109880623,
+  "total_shard_bytes": 109878940,
+  "total_document_bytes": 109880292,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-c67c4a459851b8ff-e221b12906",
+  "shard_directory": "source_candidate_registry.json.parts-0dd16e4b29755b5e-df4adba649",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-05T04:32:59.986810+00:00",
+    "updated_at": "2026-12-05T04:51:20.107245+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47477439295",
-      "workflow_head_sha": "cce20f2f04077c974bf5356627d460a519d6500a",
-      "artifact_sha256": "6278cd23cf1879dcac4957eef675276b775f82bdc3e8d6471eb59f5241d543e4",
+      "workflow_run_id": "47479571877",
+      "workflow_head_sha": "7600bccde7b6adc5ea6f80ee4911e0023af227a7",
+      "artifact_sha256": "c40978dd81472d1fc5b9dd56a73f434456a5e6477ea3e056d6fea4b7255c6ff7",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-05T04:32:59.986810+00:00"
+      "recorded_at": "2026-12-05T04:51:20.107245+00:00"
     },
     "repository_count": 1845,
     "source_file_count": 53278,
-    "pending_assessment_count": 46468,
+    "pending_assessment_count": 46467,
     "discovery_fingerprint": "fabad781be36c86a2578c5ed0f563eee871d4b7487f66e6b3fb1f7209c2a7198",
     "latest_assessment": {
-      "workflow_run_id": "47477439295",
-      "updated_at": "2026-12-05T04:32:59.986810+00:00",
+      "workflow_run_id": "47479571877",
+      "updated_at": "2026-12-05T04:51:20.107245+00:00",
       "assessed_this_run_count": 100,
       "persisted_success_count": 61,
-      "next_cursor_url": "https://raw.githubusercontent.com/tickcount/iplists/main/rules/Apple/ip-observed.txt",
-      "batch_id": "2026-12-05T04:24:15.451511+00:00",
+      "next_cursor_url": "https://raw.githubusercontent.com/guliaev/Rules/main/Shadowrocket-ADBlock-Rules.list",
+      "batch_id": "2026-12-05T04:44:18.593549+00:00",
       "candidate_url_count": 36884
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -42,24 +42,24 @@
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
-      "records": 20840,
-      "bytes": 39999927,
-      "sha256": "3fab319bb6a998bf6e172cf811b03dc5c00dc02a328e67c773b0516c22c162c3",
-      "uncompressed_bytes": 91440278
+      "records": 20841,
+      "bytes": 39999974,
+      "sha256": "1e88c492d742a97ba096b71f82d54226302ba6204bb312d8efd06a6a5be801e5",
+      "uncompressed_bytes": 91442108
     },
     {
       "file": "part-000001.jsonl.gz",
-      "records": 21837,
-      "bytes": 39772298,
-      "sha256": "ac48791900f7183e04c0e607a9e8ddd374b597df9d15cc5b6e209adb80a83fce",
-      "uncompressed_bytes": 91326361
+      "records": 21836,
+      "bytes": 39772011,
+      "sha256": "ba17db7463b08c01bf98152ec6910691b6c583cfe208bff9584fc8146f88b342",
+      "uncompressed_bytes": 91324711
     },
     {
       "file": "part-000002.jsonl.gz",
       "records": 12446,
-      "bytes": 30107046,
-      "sha256": "f0ae262f8257d4d4946956fbd02a75121d41b42888c8bb8a17450b66a4941d74",
-      "uncompressed_bytes": 66449521
+      "bytes": 30106955,
+      "sha256": "5578b33917360edac745b94c66422d52d459e036f4813c9a9a6c79d36ff5cc05",
+      "uncompressed_bytes": 66451334
     }
   ]
 }
