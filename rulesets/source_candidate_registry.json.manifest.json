@@ -4,34 +4,34 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 55123,
-  "total_shard_bytes": 109892942,
-  "total_document_bytes": 109894334,
+  "total_shard_bytes": 109879318,
+  "total_document_bytes": 109880674,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-9e38a80eeb0ecbbc-c648dd2876",
+  "shard_directory": "source_candidate_registry.json.parts-f44cae777c7301f5-476aaa03ef",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-05T03:23:13.671028+00:00",
+    "updated_at": "2026-12-05T04:08:59.743847+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47471588314",
-      "workflow_head_sha": "06b2ae3b825c2390d221b05b688c32b804824201",
-      "artifact_sha256": "7670c6120a34879822e28eb7af6815193db3095a4561391d733d8817439e56f1",
+      "workflow_run_id": "47475127748",
+      "workflow_head_sha": "c0322eaa2962c90279e72b5c2571941468afca70",
+      "artifact_sha256": "5765ff5c243127171400dec9ecca31425d1194eaefc5aec799f5afe150716e75",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-05T03:23:13.671028+00:00"
+      "recorded_at": "2026-12-05T04:08:59.743847+00:00"
     },
     "repository_count": 1845,
     "source_file_count": 53278,
     "pending_assessment_count": 46469,
     "discovery_fingerprint": "fabad781be36c86a2578c5ed0f563eee871d4b7487f66e6b3fb1f7209c2a7198",
     "latest_assessment": {
-      "workflow_run_id": "47471588314",
-      "updated_at": "2026-12-05T03:23:13.671028+00:00",
+      "workflow_run_id": "47475127748",
+      "updated_at": "2026-12-05T04:08:59.743847+00:00",
       "assessed_this_run_count": 100,
       "persisted_success_count": 60,
-      "next_cursor_url": "https://raw.githubusercontent.com/Ding13646/Shadowrocket-ADBlock-Rules-Forever-QuantumultX/main/dist/sr_backcn_ad.quanx.conf",
-      "batch_id": "2026-12-05T03:16:22.718647+00:00",
+      "next_cursor_url": "https://raw.githubusercontent.com/jhz1022/Shadowrocket-Rules/main/dist/Shadowrocket.conf",
+      "batch_id": "2026-12-05T03:57:31.966240+00:00",
       "candidate_url_count": 36884
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -43,22 +43,22 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 20840,
-      "bytes": 39999890,
-      "sha256": "d230f8eec80e61f6c3317e337dfeb998811a8e393821c404683deb70c2046496",
-      "uncompressed_bytes": 91440264
+      "bytes": 39999989,
+      "sha256": "1536346391c9cce1cf180373ce9f4d5a25cebec278358d86496e34469062f534",
+      "uncompressed_bytes": 91440278
     },
     {
       "file": "part-000001.jsonl.gz",
       "records": 21837,
-      "bytes": 39786354,
-      "sha256": "da78a536e060897c0a3f46742bb5a1bafb59dec328017e1d883a9294628f1b08",
-      "uncompressed_bytes": 91343651
+      "bytes": 39772399,
+      "sha256": "daf2f2f1a81fe46c87f0ecb0bbcd4dd43504811853d8d326817726f3fc15be1b",
+      "uncompressed_bytes": 91326361
     },
     {
       "file": "part-000002.jsonl.gz",
       "records": 12446,
-      "bytes": 30106698,
-      "sha256": "4f16aca62fe31de754b5bee9c0963c944e74c72d1abd48254acdf539db324293",
+      "bytes": 30106930,
+      "sha256": "275f314e4b06f00e06944fdaba41aa3e5445a3e01ba708166d7323626187c819",
       "uncompressed_bytes": 66448510
     }
   ]

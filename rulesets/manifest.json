@@ -83,8 +83,8 @@
     },
     {
       "id": "auto-gatework-surge-rules-da7f8038",
-      "sha256": "a8c7b83648304bc10a0a2e20002120bee70f3716430ec26ea8defd7acab5a9d1",
-      "entries": 4484,
+      "sha256": "a5719b2176c564c1e8a9856448627636dbcd5000ea52504d4000a5f6611ea9ab",
+      "entries": 4487,
       "classification": "PROXY",
       "role": "primary_candidate_source",
       "lineage_status": "unverified",
@@ -92,7 +92,7 @@
       "status": "CURRENT",
       "error": null,
       "pending_confirmations": 0,
-      "new_entries": 33,
+      "new_entries": 36,
       "removed_entries": 1,
       "baseline_initialized": false,
       "bootstrap_enqueued": false
@@ -346,10 +346,10 @@
   },
   "rule_count": {
     "DIRECT": 145,
-    "PROXY": 3283,
+    "PROXY": 3286,
     "REJECT": 16626
   },
-  "published_rule_total": 20054,
+  "published_rule_total": 20057,
   "max_published_rules": 30000,
   "queued_rule_total": 0,
   "baseline_conflict_hold_count": 37,
@@ -740,12 +740,16 @@
     },
     "PROXY": {
       "previous_count": 3283,
-      "current_count": 3283,
-      "added_count": 0,
+      "current_count": 3286,
+      "added_count": 3,
       "removed_count": 0,
       "previous_sha256": "f88f61bb789dd0a1c242827181274f47086e8aacff45d0a72f93d0ef94b4a240",
-      "current_sha256": "f88f61bb789dd0a1c242827181274f47086e8aacff45d0a72f93d0ef94b4a240",
-      "added_sample": [],
+      "current_sha256": "0d7c6d1be3acecd126f9791061363f979b87fda40caa40229990cb862056e58c",
+      "added_sample": [
+        "DOMAIN-SUFFIX,qgcmz.com",
+        "DOMAIN-SUFFIX,waifulabs.com",
+        "DOMAIN-SUFFIX,xn--tiq30f9x7a5ym3tz.com"
+      ],
       "removed_sample": [],
       "baseline_initialized": false
     },
@@ -762,14 +766,14 @@
     }
   },
   "reviewed_total": 166798,
-  "approved_total": 20049,
-  "promoted_queue_total": 0,
+  "approved_total": 20052,
+  "promoted_queue_total": 3,
   "publication_accounting": {
-    "published_rule_total": 20054,
-    "approved_review_total": 20049,
-    "approved_review_published_total": 20049,
+    "published_rule_total": 20057,
+    "approved_review_total": 20052,
+    "approved_review_published_total": 20052,
     "approved_review_not_published_total": 0,
-    "promoted_queue_total": 0,
+    "promoted_queue_total": 3,
     "promoted_queue_published_without_current_approval_total": 0,
     "promoted_queue_not_published_total": 0,
     "retained_published_without_current_approval_total": 5,
@@ -785,7 +789,7 @@
     "published_count_delta_vs_approved_review_total": 5,
     "accounting_reconciled": true
   },
-  "held_total": 146749,
+  "held_total": 146746,
   "reject_manual_approval_required": true,
   "manual_review_scope": "new_reject_rules_after_deterministic_secondary_review",
   "reject_automated_hold_count": 101798,
@@ -825,22 +829,22 @@
   },
   "status_count": {
     "ALREADY_COVERED": 9632,
-    "APPROVED": 24613,
+    "APPROVED": 24616,
     "CONFLICT": 33450,
     "POLICY_CONFLICT": 456,
-    "REVIEW": 98631,
+    "REVIEW": 98628,
     "RISK_HOLD": 16
   },
   "deterministic_review_progress": {
     "candidate_total": 166798,
-    "approved_total": 20049,
-    "held_total": 146749,
+    "approved_total": 20052,
+    "held_total": 146746,
     "status_count": {
       "ALREADY_COVERED": 9632,
-      "APPROVED": 24613,
+      "APPROVED": 24616,
       "CONFLICT": 33450,
       "POLICY_CONFLICT": 456,
-      "REVIEW": 98631,
+      "REVIEW": 98628,
       "RISK_HOLD": 16
     }
   },
