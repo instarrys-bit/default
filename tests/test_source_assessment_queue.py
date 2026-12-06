@@ -72,7 +72,10 @@ class AssessmentQueueTests(unittest.TestCase):
         }
         discovery = {"candidates": [{
             "repository": "new/repo",
-            "rule_list_urls": [current_url],
+            "rule_list_urls": [
+                current_url,
+                "https://raw.githubusercontent.com/new/repo/main/requirements.txt",
+            ],
             "default_branch": "main",
         }]}
         provenance = {
@@ -82,8 +85,12 @@ class AssessmentQueueTests(unittest.TestCase):
             "mode": "monolithic_fallback",
         }
         result = build_registry(existing, discovery, provenance, "2026-12-06T00:00:00Z")
-        self.assertEqual(result["source_file_count"], 2)
+        self.assertEqual(result["source_file_count"], 3)
         self.assertEqual(result["pending_assessment_count"], 1)
+        current = next(item for item in result["source_files"] if item["url"] == current_url)
+        excluded = next(item for item in result["source_files"] if item["url"].endswith("requirements.txt"))
+        self.assertTrue(current["assessment_eligible"])
+        self.assertFalse(excluded["assessment_eligible"])
 
     def test_monolithic_fallback_uses_larger_bounded_batch_without_changing_task_cap(self):
         assessor = load_assessor()
