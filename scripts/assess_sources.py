@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+from bisect import bisect_left, bisect_right
 import http.client
 import json
 import os
@@ -438,13 +439,22 @@ def rotate_assessment_urls(
     limit = max(0, int(limit))
     if not limit:
         return []
+    # Cursor traversal must be stable across discovery snapshots. If the
+    # prior URL disappeared from the current inventory, resume at its lexical
+    # successor instead of silently restarting at item zero.
+    # Preserve discovery's seeded/fair ordering while the cursor still exists.
+    # If discovery removed that URL, fall back to a stable lexical successor.
+    ordered = list(items)
     start = 0
     if cursor_url:
-        for index, item in enumerate(items):
-            if item.get("url") == cursor_url:
-                start = (index + 1) % len(items)
-                break
-    rotated = items[start:] + items[:start]
+        position = next((index for index, item in enumerate(ordered) if item.get("url") == cursor_url), None)
+        if position is not None:
+            start = (position + 1) % len(ordered)
+        else:
+            ordered = sorted(items, key=lambda item: str(item.get("url", "")))
+            urls = [str(item.get("url", "")) for item in ordered]
+            start = bisect_right(urls, cursor_url) % len(ordered)
+    rotated = ordered[start:] + ordered[:start]
     previous = previous_by_url or {}
     supported = {"domain-only", "adblock-domain-rules", "shadowrocket-domain-rules", "quantumult-domain-rules"}
     strong_evidence = {"explicit_third_field", "README_RULE-SET_reference", "README_policy_reference"}
@@ -469,12 +479,21 @@ def rotate_assessment_urls(
     pending_limit = min(limit, (limit * 3 + 4) // 5)
     selected = _select_diverse_items(pending, pending_limit) if pending else []
     selected_urls = {item.get("url") for item in selected}
-    fresh = [item for item in rotated if item.get("url") not in previous and item.get("url") not in selected_urls]
+    fresh = [
+        item for item in rotated
+        if item.get("url") not in selected_urls
+        and (
+            item.get("url") not in previous
+            or (isinstance(previous.get(item.get("url")), dict) and previous[item.get("url")].get("error"))
+        )
+    ]
     selected.extend(_select_diverse_items(fresh, limit - len(selected)))
     if len(selected) < limit:
         selected_urls = {item.get("url") for item in selected}
         remaining = [item for item in rotated if item.get("url") not in selected_urls]
         selected.extend(_select_diverse_items(remaining, limit - len(selected)))
+    positions = {item.get("url"): index for index, item in enumerate(rotated)}
+    selected.sort(key=lambda item: positions.get(item.get("url"), len(positions)))
     return selected[:limit]
 
 
@@ -527,12 +546,24 @@ def rotate_assessment_urls_for_task(
     if not limit:
         return []
     seed = hashlib.sha256((run_id + ":" + artifact_sha).encode("ascii")).digest()
-    cursor_index = next((i for i, item in enumerate(items) if item.get("url") == cursor_url), None) if cursor_url else None
-    start = (cursor_index + 1) % len(items) if cursor_index is not None else int.from_bytes(seed[:8], "big") % len(items)
-    rotated = items[start:] + items[:start]
+    ordered = list(items)
+    cursor_index = next((index for index, item in enumerate(ordered) if item.get("url") == cursor_url), None) if cursor_url else None
+    if cursor_url and cursor_index is not None:
+        start = (cursor_index + 1) % len(ordered)
+    elif cursor_url:
+        ordered = sorted(items, key=lambda item: str(item.get("url", "")))
+        ordered_urls = [str(item.get("url", "")) for item in ordered]
+        start = bisect_right(ordered_urls, cursor_url) % len(ordered)
+    else:
+        start = int.from_bytes(seed[:8], "big") % len(ordered)
+    rotated = ordered[start:] + ordered[:start]
     previous = previous_by_url or {}
     stale = [item for item in rotated if item.get("url") in previous and _needs_parser_reassessment(previous[item["url"]], item)]
-    fresh = [item for item in rotated if item.get("url") not in previous]
+    fresh = [
+        item for item in rotated
+        if item.get("url") not in previous
+        or (isinstance(previous.get(item.get("url")), dict) and previous[item.get("url")].get("error"))
+    ]
     selected = _select_diverse_items(stale, min(limit, max(1, limit // 4))) if stale else []
     selected_urls = {item.get("url") for item in selected}
     selected.extend(_select_diverse_items([item for item in fresh if item.get("url") not in selected_urls], limit - len(selected)))
@@ -540,7 +571,23 @@ def rotate_assessment_urls_for_task(
         selected_urls = {item.get("url") for item in selected}
         remaining = [item for item in rotated if item.get("url") not in selected_urls]
         selected.extend(_select_diverse_items(remaining, limit - len(selected)))
+    positions = {item.get("url"): index for index, item in enumerate(rotated)}
+    selected.sort(key=lambda item: positions.get(item.get("url"), len(positions)))
     return selected
+
+
+def assessment_cursor_for_batch(batch: list[dict], previous_by_url: dict, previous_cursor: str | None) -> tuple[str | None, int]:
+    """Advance the durable traversal cursor on newly assessed/retried URLs, not stability rechecks."""
+    progress_urls = [
+        item.get("url") for item in batch
+        if isinstance(item.get("url"), str)
+        and (
+            item.get("url") not in previous_by_url
+            or (isinstance(previous_by_url.get(item.get("url")), dict) and previous_by_url[item.get("url")].get("error"))
+        )
+    ]
+    advancing_urls = [url for url in progress_urls if url != previous_cursor]
+    return (advancing_urls[-1], len(advancing_urls)) if advancing_urls else (previous_cursor, 0)
 
 
 def assessment_history_from_registry(registry: dict) -> tuple[dict, str | None]:
@@ -971,7 +1018,8 @@ def main(argv: list[str] | None = None) -> int:
         "removed_domain_count": sum(x["drift"].get("removed_domain_count") or 0 for x in assessments),
         "policy_changes": sum(1 for x in assessments if x["drift"].get("policy_changed")),
     }
-    next_cursor = assessments[-1]["url"] if assessments else previous_cursor
+    next_cursor, cursor_progress_count = assessment_cursor_for_batch(assessments, previous_by_url, previous_cursor)
+    cursor_advanced = bool(cursor_progress_count and next_cursor != previous_cursor)
     history = dict(previous_by_url)
     for item in assessments:
         url = item.get("url")
@@ -992,7 +1040,11 @@ def main(argv: list[str] | None = None) -> int:
         "deferred_this_run_count": max(0, len(candidate_urls) - len(assessments)),
         "budget_exhausted": budget_exhausted,
         "batch_id": batch_id,
+        "previous_cursor_url": previous_cursor,
         "next_cursor_url": next_cursor,
+        "last_attempted_url": assessments[-1]["url"] if assessments else None,
+        "cursor_progress_count": cursor_progress_count,
+        "cursor_advanced": cursor_advanced,
         "total_bytes_read": total_bytes_read,
         "assessment_capacity": {"max_urls": max_urls, "max_file_bytes": max_file_bytes, "max_total_bytes": max_total_bytes},
         "drift_summary": drift_summary,

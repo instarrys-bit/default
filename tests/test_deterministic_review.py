@@ -903,11 +903,11 @@ class RejectQueueAuthorizationTests(unittest.TestCase):
             "DOMAIN,ads.example", {"DOMAIN,ads.example"}, set(), set()
         ))
 
-    def test_current_secondary_pass_requires_explicit_manual_approval(self):
+    def test_current_secondary_pass_authorizes_automatic_publication(self):
         line = "DOMAIN,ads.example"
-        self.assertFalse(reject_queue_entry_authorized(line, set(), {line}, set()))
-        self.assertTrue(reject_queue_entry_authorized(line, set(), {line}, {line}))
-        self.assertFalse(reject_queue_entry_authorized(line, set(), set(), {line}))
+        self.assertTrue(reject_queue_entry_authorized(line, set(), {line}, set()))
+        self.assertTrue(reject_queue_entry_authorized(line, set(), {line}))
+        self.assertFalse(reject_queue_entry_authorized(line, set(), set()))
 
     def test_without_current_secondary_pass_rule_is_held_for_automated_recheck(self):
         line = "DOMAIN,ads.example"

@@ -27,11 +27,101 @@ class AssessmentQueueTests(unittest.TestCase):
         self.assertEqual([x["url"] for x in third], [x["url"] for x in items[6:7]] + [x["url"] for x in items[:2]])
         self.assertEqual(len({x["url"] for x in first + second}), 6)
 
-    def test_cursor_restarts_safely_when_previous_url_disappears(self):
+    def test_disappeared_cursor_resumes_at_lexical_successor(self):
         assessor = load_assessor()
         items = [{"url": "a"}, {"url": "b"}, {"url": "c"}]
-        self.assertEqual(assessor.rotate_assessment_urls(items, "missing", 2), items[:2])
+        batch = assessor.rotate_assessment_urls(items, "bb", 2)
+        self.assertEqual([item["url"] for item in batch], ["c", "a"])
 
+    def test_cursor_after_inventory_wraps_without_repeating_the_old_prefix(self):
+        assessor = load_assessor()
+        items = [{"url": "a"}, {"url": "b"}, {"url": "c"}]
+        batch = assessor.rotate_assessment_urls(items, "z", 2)
+        self.assertEqual([item["url"] for item in batch], ["a", "b"])
+
+
+    def test_progress_cursor_tracks_fresh_urls_not_stability_rechecks(self):
+        assessor = load_assessor()
+        items = [
+            {"repository": "o/r", "url": f"https://raw.githubusercontent.com/o/r/main/{name}.list"}
+            for name in ("a", "b", "c", "d", "e", "f")
+        ]
+        fingerprints = [f"{n:032x}" for n in range(20)]
+        previous = {
+            items[index]["url"]: {
+                "parser_candidate": "domain-only",
+                "policy_evidence": "README_policy_reference",
+                "exact_domain_count": 20,
+                "domain_fingerprints": fingerprints,
+                "drift": {"status": "baseline_initialized"},
+            }
+            for index in (0, 1)
+        }
+        batch = assessor.rotate_assessment_urls(items, items[2]["url"], 3, previous_by_url=previous)
+        cursor, progress_count = assessor.assessment_cursor_for_batch(batch, previous, items[2]["url"])
+        self.assertEqual(cursor, items[3]["url"])
+        self.assertEqual(progress_count, 1)
+
+    def test_failed_first_assessment_remains_retryable_cursor_progress(self):
+        assessor = load_assessor()
+        url = "https://raw.githubusercontent.com/o/r/main/retry.list"
+        cursor, progress_count = assessor.assessment_cursor_for_batch(
+            [{"url": url}], {url: {"error": "temporary fetch failure"}}, None
+        )
+        self.assertEqual(cursor, url)
+        self.assertEqual(progress_count, 1)
+
+    def test_task_rotation_resumes_after_disappeared_cursor(self):
+        assessor = load_assessor()
+        items = [
+            {"repository": "o/r", "url": url}
+            for url in ("a", "b", "c")
+        ]
+        predecessor = {"workflow_run_id": "123456789", "artifact_sha256": "a" * 64}
+        batch = assessor.rotate_assessment_urls_for_task(
+            items, predecessor, 2, cursor_url="bb", previous_by_url={}
+        )
+        self.assertEqual([item["url"] for item in batch], ["c", "a"])
+
+    def test_registry_backlog_excludes_sources_missing_from_latest_inventory(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from register_discovered_sources import build_registry
+
+        old_url = "https://raw.githubusercontent.com/old/repo/main/old.list"
+        current_url = "https://raw.githubusercontent.com/new/repo/main/current.list"
+        existing = {
+            "schema_version": 1,
+            "repositories": [],
+            "source_files": [{
+                "source_id": "src_old",
+                "_registry_sequence": 0,
+                "repository": "old/repo",
+                "url": old_url,
+                "assessment_status": "PENDING",
+            }],
+        }
+        discovery = {"candidates": [{
+            "repository": "new/repo",
+            "rule_list_urls": [
+                current_url,
+                "https://raw.githubusercontent.com/new/repo/main/requirements.txt",
+            ],
+            "default_branch": "main",
+        }]}
+        provenance = {
+            "workflow_run_id": "123456789",
+            "workflow_head_sha": "a" * 40,
+            "artifact_sha256": "b" * 64,
+            "mode": "monolithic_fallback",
+        }
+        result = build_registry(existing, discovery, provenance, "2026-12-06T00:00:00Z")
+        self.assertEqual(result["source_file_count"], 3)
+        self.assertEqual(result["pending_assessment_count"], 1)
+        current = next(item for item in result["source_files"] if item["url"] == current_url)
+        excluded = next(item for item in result["source_files"] if item["url"].endswith("requirements.txt"))
+        self.assertTrue(current["assessment_eligible"])
+        self.assertFalse(excluded["assessment_eligible"])
 
     def test_monolithic_fallback_uses_larger_bounded_batch_without_changing_task_cap(self):
         assessor = load_assessor()

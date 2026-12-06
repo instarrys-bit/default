@@ -29,7 +29,9 @@ class WorkflowConfigGuardOrderTests(unittest.TestCase):
         )
         self.assertIn("cancel-in-progress: false", workflow)
         self.assertIn("Keep the active audit; stale-commit guards stop obsolete runs safely.", workflow)
-        self.assertIn("group: shadowrocket-main-writer", workflow)
+        self.assertIn("shadowrocket-main-writer", workflow)
+        self.assertIn("shadowrocket-pr-validation", workflow)
+        self.assertIn("github.event_name != 'pull_request'", workflow)
         self.assertIn("Independently verify committed remote rulesets", workflow)
         self.assertLess(
             workflow.index("git push origin HEAD:main"),
@@ -60,7 +62,9 @@ class WorkflowConfigGuardOrderTests(unittest.TestCase):
 
     def test_main_writers_are_serialized_and_retired_intake_is_absent(self):
         auto_sync = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("group: shadowrocket-main-writer", auto_sync)
+        self.assertIn("shadowrocket-main-writer", auto_sync)
+        self.assertIn("shadowrocket-pr-validation", auto_sync)
+        self.assertIn("github.event_name != 'pull_request'", auto_sync)
         self.assertFalse((ROOT / ".github" / "workflows" / "request-intake.yml").exists())
         self.assertFalse((ROOT / ".github" / "workflows" / "self-healing-agent.yml").exists())
         self.assertTrue(STORAGE_WORKFLOW.is_file())

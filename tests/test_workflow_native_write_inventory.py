@@ -57,7 +57,8 @@ class WorkflowNativeWriteInventoryTests(unittest.TestCase):
 
     def test_auto_sync_publisher_mutex_group(self):
         auto_sync = (ROOT / ".github/workflows/auto_sync.yml").read_text(encoding="utf-8")
-        self.assertRegex(auto_sync, r"(?m)^  group: shadowrocket-main-writer$")
+        self.assertRegex(auto_sync, r"(?m)^  group: .*shadowrocket-main-writer.*$")
+        self.assertIn("shadowrocket-pr-validation", auto_sync)
         self.assertRegex(auto_sync, r"(?m)^  cancel-in-progress: false$")
 
 
