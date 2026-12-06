@@ -35,7 +35,7 @@ class RejectAutomaticPublicationTests(unittest.TestCase):
 
     def test_reject_review_queue_has_a_hard_40mb_file_limit(self):
         payload = {"schema_version": 1, "items": [{"rule": "DOMAIN,one.example"}]}
-        self.assertTrue(build_rulesets.serialize_reject_review_queue(payload).endswith(b"\\n"))
+        self.assertTrue(build_rulesets.serialize_reject_review_queue(payload).endswith(b"\n"))
         original_limit = build_rulesets.MAX_REJECT_REVIEW_QUEUE_BYTES
         try:
             build_rulesets.MAX_REJECT_REVIEW_QUEUE_BYTES = 10
