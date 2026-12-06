@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+from bisect import bisect_left, bisect_right
 import http.client
 import json
 import os
@@ -438,13 +439,19 @@ def rotate_assessment_urls(
     limit = max(0, int(limit))
     if not limit:
         return []
+    # Cursor traversal must be stable across discovery snapshots. If the
+    # prior URL disappeared from the current inventory, resume at its lexical
+    # successor instead of silently restarting at item zero.
+    ordered = sorted(items, key=lambda item: str(item.get("url", "")))
+    urls = [str(item.get("url", "")) for item in ordered]
     start = 0
     if cursor_url:
-        for index, item in enumerate(items):
-            if item.get("url") == cursor_url:
-                start = (index + 1) % len(items)
-                break
-    rotated = items[start:] + items[:start]
+        position = bisect_left(urls, cursor_url)
+        if position < len(urls) and urls[position] == cursor_url:
+            start = (position + 1) % len(ordered)
+        else:
+            start = bisect_right(urls, cursor_url) % len(ordered)
+    rotated = ordered[start:] + ordered[:start]
     previous = previous_by_url or {}
     supported = {"domain-only", "adblock-domain-rules", "shadowrocket-domain-rules", "quantumult-domain-rules"}
     strong_evidence = {"explicit_third_field", "README_RULE-SET_reference", "README_policy_reference"}
@@ -527,9 +534,16 @@ def rotate_assessment_urls_for_task(
     if not limit:
         return []
     seed = hashlib.sha256((run_id + ":" + artifact_sha).encode("ascii")).digest()
-    cursor_index = next((i for i, item in enumerate(items) if item.get("url") == cursor_url), None) if cursor_url else None
-    start = (cursor_index + 1) % len(items) if cursor_index is not None else int.from_bytes(seed[:8], "big") % len(items)
-    rotated = items[start:] + items[:start]
+    ordered = sorted(items, key=lambda item: str(item.get("url", "")))
+    ordered_urls = [str(item.get("url", "")) for item in ordered]
+    cursor_index = bisect_left(ordered_urls, cursor_url) if cursor_url else None
+    if cursor_url and cursor_index < len(ordered_urls) and ordered_urls[cursor_index] == cursor_url:
+        start = (cursor_index + 1) % len(ordered)
+    elif cursor_url:
+        start = bisect_right(ordered_urls, cursor_url) % len(ordered)
+    else:
+        start = int.from_bytes(seed[:8], "big") % len(ordered)
+    rotated = ordered[start:] + ordered[:start]
     previous = previous_by_url or {}
     stale = [item for item in rotated if item.get("url") in previous and _needs_parser_reassessment(previous[item["url"]], item)]
     fresh = [item for item in rotated if item.get("url") not in previous]
@@ -972,6 +986,7 @@ def main(argv: list[str] | None = None) -> int:
         "policy_changes": sum(1 for x in assessments if x["drift"].get("policy_changed")),
     }
     next_cursor = assessments[-1]["url"] if assessments else previous_cursor
+    cursor_advanced = bool(assessments and next_cursor != previous_cursor)
     history = dict(previous_by_url)
     for item in assessments:
         url = item.get("url")
@@ -992,7 +1007,9 @@ def main(argv: list[str] | None = None) -> int:
         "deferred_this_run_count": max(0, len(candidate_urls) - len(assessments)),
         "budget_exhausted": budget_exhausted,
         "batch_id": batch_id,
+        "previous_cursor_url": previous_cursor,
         "next_cursor_url": next_cursor,
+        "cursor_advanced": cursor_advanced,
         "total_bytes_read": total_bytes_read,
         "assessment_capacity": {"max_urls": max_urls, "max_file_bytes": max_file_bytes, "max_total_bytes": max_total_bytes},
         "drift_summary": drift_summary,
