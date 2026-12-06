@@ -10,6 +10,7 @@ on:
       - "scripts/**"
       - "tests/**"
       - "automation/production_control.json"
+      - "automation/production_inputs.json"
       - "automation/production_workflow_map.json"
   workflow_dispatch:
     inputs:
