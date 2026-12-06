@@ -4,38 +4,38 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 55200,
-  "total_shard_bytes": 111265766,
-  "total_document_bytes": 111267403,
+  "total_shard_bytes": 111265542,
+  "total_document_bytes": 111267167,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-bf5e6b661f900f43-74e9edc53c",
+  "shard_directory": "source_candidate_registry.json.parts-c8d1d7b86f3ed58d-e10e7f5ff8",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-06T07:52:21.015500+00:00",
+    "updated_at": "2026-12-06T08:12:48.369470+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47623489157",
-      "workflow_head_sha": "7e6a8044e6330fb9ad3e33d5e371ba278cb8cad6",
-      "artifact_sha256": "6cbe124e64571bfa0abd4224011774dadd7acb745144b24eee8bcbed7c4d3763",
+      "workflow_run_id": "47625256896",
+      "workflow_head_sha": "6bf8f16b7becc86485d9dd252085bb600e81d025",
+      "artifact_sha256": "df45883e06408e18ecec7405e4251776639155ddd473f398ac594914aae3c563",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-06T07:52:21.015500+00:00"
+      "recorded_at": "2026-12-06T08:12:48.369470+00:00"
     },
     "repository_count": 1855,
     "source_file_count": 53345,
     "pending_assessment_count": 32717,
     "discovery_fingerprint": "5b9e6e48d11a15dafd3ca8b87e1823d9405010bdfa431ff689208c392a8f6925",
     "latest_assessment": {
-      "workflow_run_id": "47623489157",
-      "updated_at": "2026-12-06T07:52:21.015500+00:00",
+      "workflow_run_id": "47625256896",
+      "updated_at": "2026-12-06T08:12:48.369470+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 94,
-      "previous_cursor_url": "https://raw.githubusercontent.com/ZaunEkko/ekko-rules/main/selfhost/nginx/sub.example.com.conf",
-      "next_cursor_url": "https://raw.githubusercontent.com/phishdestroy/destroylist/main/community/blocklist.txt",
+      "persisted_success_count": 59,
+      "previous_cursor_url": "https://raw.githubusercontent.com/phishdestroy/destroylist/main/community/blocklist.txt",
+      "next_cursor_url": "https://raw.githubusercontent.com/techerpierre/addblock-dns/main/configs/hosts.txt",
       "last_attempted_url": "https://raw.githubusercontent.com/birdy0000/openclash-mobile-rules/main/shadowrocket.conf",
       "cursor_progress_count": 40,
       "cursor_advanced": true,
-      "batch_id": "2026-12-06T07:43:16.083705+00:00",
+      "batch_id": "2026-12-06T08:04:57.124314+00:00",
       "candidate_url_count": 39573
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -47,22 +47,22 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 20684,
-      "bytes": 39612676,
-      "sha256": "51e44b428e1be6ac83f61794dc8b68a8924aa2f386b4d4dc5097fdd75bd24ef6",
+      "bytes": 39612823,
+      "sha256": "38a2a6c9183d14b37257648046c5a2816411e3d3e6ce19fb387c4f44ef60af77",
       "uncompressed_bytes": 91107782
     },
     {
       "file": "part-000001.jsonl.gz",
       "records": 21991,
-      "bytes": 39847424,
-      "sha256": "b0069354881a8891191c9f4f7d8136ba1049a108e266148be049cf6fce6c6204",
-      "uncompressed_bytes": 92275920
+      "bytes": 39847195,
+      "sha256": "b949313671076dbcb742988dcb7ec48af26ed0b5701d84eadfc81278476d0a71",
+      "uncompressed_bytes": 92276065
     },
     {
       "file": "part-000002.jsonl.gz",
       "records": 12525,
-      "bytes": 31805666,
-      "sha256": "74d99b79a7ceaa9a5cd54db48b69433f01fbf58e316ab0f8b9119045753ead43",
+      "bytes": 31805524,
+      "sha256": "5a466ca86cd50fba08b36c61fe1218e73c7c9b8e99c5387d18130e397f638840",
       "uncompressed_bytes": 70034594
     }
   ]
