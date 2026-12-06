@@ -128,7 +128,11 @@ class DurableSourceAssessmentRegistryTests(unittest.TestCase):
                 "drift": {"status": "baseline_initialized"},
                 "assessed_at": "2026-11-24T00:00:00Z",
             }],
+            "previous_cursor_url": None,
             "next_cursor_url": url,
+            "last_attempted_url": url,
+            "cursor_progress_count": 1,
+            "cursor_advanced": True,
             "batch_id": "2026-11-24T00:00:00Z",
             "candidate_url_count": 1,
         }
@@ -158,7 +162,14 @@ class DurableSourceAssessmentRegistryTests(unittest.TestCase):
         }
         merged = register_discovered_sources.merge_assessment_results(
             registry,
-            {"assessments": [{"url": url, "error": "temporary timeout"}]},
+            {
+                "assessments": [{"url": url, "error": "temporary timeout"}],
+                "previous_cursor_url": url,
+                "next_cursor_url": url,
+                "last_attempted_url": url,
+                "cursor_progress_count": 0,
+                "cursor_advanced": False,
+            },
             "2026-11-24T00:01:00Z",
             "123456789",
         )
@@ -372,6 +383,9 @@ class AssessSourcesArtifactVerifierTests(unittest.TestCase):
             runtime.write_text(json.dumps({
                 "assessment_count": 1, "assessed_this_run_count": 1,
                 "total_bytes_read": 123, "activation_count": 0,
+                "previous_cursor_url": None, "next_cursor_url": item["url"],
+                "last_attempted_url": item["url"], "cursor_progress_count": 1,
+                "cursor_advanced": True,
                 "assessments": [item],
             }), encoding="utf-8")
             persistent.write_text(json.dumps({
@@ -501,6 +515,9 @@ class AssessSourcesArtifactVerifierTests(unittest.TestCase):
             runtime.write_text(json.dumps({
                 "assessment_count": 0, "assessed_this_run_count": 0,
                 "total_bytes_read": 0, "activation_count": 1, "assessments": [],
+                "previous_cursor_url": None, "next_cursor_url": None,
+                "last_attempted_url": None, "cursor_progress_count": 0,
+                "cursor_advanced": False,
             }), encoding="utf-8")
             persistent.write_text(json.dumps({"assessment_count": 0, "assessments": []}), encoding="utf-8")
             report.write_text("report", encoding="utf-8")
