@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "dispatch_mode": "enabled",
-  "updated_at": "2026-11-22T08:19:52.305Z",
-  "reason": "Keep deterministic two-stage REJECT review, then require explicit user approval for every new REJECT rule. Existing published REJECT rules remain preserved; DIRECT and PROXY automation is unchanged. The approval ledger is a read-only production input; production outputs remain restricted to rulesets/**.",
+  "updated_at": "2026-12-06T01:45:00Z",
+  "reason": "New REJECT rules publish automatically only after passing deterministic first-stage review, stricter deterministic secondary screening, and all config/conflict/capacity gates. No manual approval is required; held or conflicting candidates remain excluded. Existing published REJECT rules are preserved. DIRECT and PROXY automation is unchanged. modules/uu.conf remains read-only.",
   "policy": {
     "automatic_watchdog_dispatch": true,
     "explicit_manual_watchdog_authorization": true,
     "unknown_or_invalid_mode": "hold",
     "protected_config": "modules/uu.conf remains read-only",
     "source_discovery_mode": "monolithic_fallback; Production auto_sync runs discovery and assessment in the same bounded workflow, so no fifth workflow is required.",
-    "reject_publication_mode": "manual_approval_after_deterministic_gates",
-    "manual_review_scope": "new_reject_rules_after_deterministic_secondary_review",
-    "manual_approved_reject_rules": []
+    "reject_publication_mode": "automatic_after_deterministic_secondary_review",
+    "reject_manual_approval_required": false,
+    "manual_review_scope": "none"
   },
   "source_discovery_mode": "monolithic_fallback"
 }
