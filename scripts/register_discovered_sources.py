@@ -205,7 +205,7 @@ def build_registry(existing: dict, discovery: dict, provenance: dict, now: str) 
         "latest_discovery": latest,
         "repository_count": len(ordered_repositories),
         "source_file_count": len(ordered_sources),
-        "pending_assessment_count": sum(1 for item in ordered_sources if item.get("assessment_status") in {"PENDING", "FETCH_ERROR"}),
+        "pending_assessment_count": sum(1 for item in ordered_sources if item.get("present_in_latest_discovery_inventory") is True and item.get("assessment_status") in {"PENDING", "FETCH_ERROR"}),
         "discovery_fingerprint": fingerprint,
         "latest_assessment": existing.get("latest_assessment"),
         "repositories": ordered_repositories,
@@ -232,6 +232,14 @@ def merge_assessment_results(registry: dict, runtime: dict, now: str, run_id: st
     assessments = runtime.get("assessments")
     if not isinstance(records, list) or not isinstance(assessments, list):
         raise ValueError("source registry files and runtime assessments must be arrays")
+    if assessments:
+        if runtime.get("next_cursor_url") != assessments[-1].get("url"):
+            raise ValueError("assessment cursor must identify the last attempted URL in the verified batch")
+        if runtime.get("next_cursor_url") == runtime.get("previous_cursor_url"):
+            raise ValueError("assessment batch did not advance its durable cursor")
+    elif runtime.get("next_cursor_url") != runtime.get("previous_cursor_url"):
+        raise ValueError("empty assessment batch cannot advance its durable cursor")
+
     by_url = {}
     for record in records:
         if not isinstance(record, dict) or not isinstance(record.get("url"), str):
@@ -305,7 +313,9 @@ def merge_assessment_results(registry: dict, runtime: dict, now: str, run_id: st
         "updated_at": now,
         "assessed_this_run_count": len(assessments),
         "persisted_success_count": merged,
+        "previous_cursor_url": runtime.get("previous_cursor_url"),
         "next_cursor_url": runtime.get("next_cursor_url"),
+        "cursor_advanced": runtime.get("cursor_advanced") is True,
         "batch_id": runtime.get("batch_id"),
         "candidate_url_count": runtime.get("candidate_url_count"),
     }
@@ -314,7 +324,8 @@ def merge_assessment_results(registry: dict, runtime: dict, now: str, run_id: st
     registry["latest_assessment"] = latest
     registry["pending_assessment_count"] = sum(
         1 for record in records
-        if record.get("assessment_status") in {"PENDING", "FETCH_ERROR"}
+        if record.get("present_in_latest_discovery_inventory") is True
+        and record.get("assessment_status") in {"PENDING", "FETCH_ERROR"}
     )
     registry["updated_at"] = now
     registry["policy_boundary"] = (
