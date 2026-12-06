@@ -23,6 +23,7 @@ DEFAULT_CHUNK_BYTES = 4 * 1024 * 1024
 MAX_CHUNK_BYTES = 8 * 1024 * 1024
 MAX_ARTIFACT_BYTES = 50 * 1024 * 1024
 MAX_API_RETRIES = 3
+MAX_RATE_LIMIT_WAIT_SECONDS = 60.0
 RETRY_BASE_SECONDS = 0.5
 GITHUB_OBJECT_ROOT = "storage/v2/artifacts/sha256"
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
@@ -259,10 +260,57 @@ class GitHubContentsObjectBackend:
                     return None
                 if exc.code in {409, 422}:
                     raise ArtifactConflict(f"GitHub immutable object create conflict ({exc.code})") from None
-                if exc.code in {429, 500, 502, 503, 504} and attempt < MAX_API_RETRIES:
+
+                # GitHub App installation rate limits can be reported as HTTP 403,
+                # not only 429. Retry only when the response explicitly identifies
+                # rate limiting; ordinary permission-denied 403s must fail closed.
+                detail = exc.read(2048).decode("utf-8", "replace")
+                headers = exc.headers or {}
+                lowered_detail = detail.lower()
+                remaining = headers.get("X-RateLimit-Remaining", "")
+                is_rate_limited = (
+                    exc.code == 429
+                    or (
+                        exc.code == 403
+                        and (
+                            "rate limit" in lowered_detail
+                            or "secondary rate limit" in lowered_detail
+                            or "abuse detection" in lowered_detail
+                            or str(remaining).strip() == "0"
+                        )
+                    )
+                )
+                if is_rate_limited and attempt < MAX_API_RETRIES:
+                    delays = []
+                    retry_after = headers.get("Retry-After")
+                    if retry_after:
+                        try:
+                            delays.append(max(0.0, float(retry_after)))
+                        except (TypeError, ValueError):
+                            pass
+                    reset_at = headers.get("X-RateLimit-Reset")
+                    if reset_at and str(remaining).strip() == "0":
+                        try:
+                            delays.append(max(0.0, float(reset_at) - time.time()))
+                        except (TypeError, ValueError):
+                            pass
+                    delay = max(delays) if delays else min(
+                        8.0, RETRY_BASE_SECONDS * (2 ** attempt)
+                    )
+                    # Keep each wait bounded so an API outage cannot pin a worker
+                    # indefinitely. A longer reset is surfaced as a clear failure
+                    # for the scheduler's normal retry/recovery path.
+                    if delay <= MAX_RATE_LIMIT_WAIT_SECONDS:
+                        time.sleep(delay)
+                        continue
+                    raise ArtifactError(
+                        f"GitHub API rate limited (HTTP {exc.code}); "
+                        f"retry window {delay:.1f}s exceeds bounded wait "
+                        f"{MAX_RATE_LIMIT_WAIT_SECONDS}s"
+                    ) from None
+                if exc.code in {500, 502, 503, 504} and attempt < MAX_API_RETRIES:
                     time.sleep(min(8.0, RETRY_BASE_SECONDS * (2 ** attempt)))
                     continue
-                detail = exc.read(500).decode("utf-8", "replace")
                 raise ArtifactError(f"GitHub Contents API HTTP {exc.code}: {detail[:300]}") from None
             except (urllib.error.URLError, TimeoutError, OSError) as exc:
                 if attempt < MAX_API_RETRIES:
