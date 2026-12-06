@@ -237,13 +237,18 @@ def merge_assessment_results(registry: dict, runtime: dict, now: str, run_id: st
     assessments = runtime.get("assessments")
     if not isinstance(records, list) or not isinstance(assessments, list):
         raise ValueError("source registry files and runtime assessments must be arrays")
-    if assessments:
-        if runtime.get("next_cursor_url") != assessments[-1].get("url"):
-            raise ValueError("assessment cursor must identify the last attempted URL in the verified batch")
-        if runtime.get("next_cursor_url") == runtime.get("previous_cursor_url") or runtime.get("cursor_advanced") is not True:
-            raise ValueError("assessment batch did not advance its durable cursor")
-    elif runtime.get("next_cursor_url") != runtime.get("previous_cursor_url"):
-        raise ValueError("empty assessment batch cannot advance its durable cursor")
+    cursor_progress_count = runtime.get("cursor_progress_count")
+    if isinstance(cursor_progress_count, bool) or not isinstance(cursor_progress_count, int) or cursor_progress_count < 0:
+        raise ValueError("assessment cursor progress count must be a non-negative integer")
+    assessment_urls = {item.get("url") for item in assessments if isinstance(item, dict)}
+    if cursor_progress_count:
+        if (runtime.get("next_cursor_url") not in assessment_urls
+                or runtime.get("next_cursor_url") == runtime.get("previous_cursor_url")
+                or runtime.get("cursor_advanced") is not True):
+            raise ValueError("assessment batch cursor does not identify verified forward progress")
+    elif (runtime.get("next_cursor_url") != runtime.get("previous_cursor_url")
+            or runtime.get("cursor_advanced") is not False):
+        raise ValueError("assessment cursor moved without any first-time or retry progress")
 
     by_url = {}
     for record in records:
@@ -320,6 +325,8 @@ def merge_assessment_results(registry: dict, runtime: dict, now: str, run_id: st
         "persisted_success_count": merged,
         "previous_cursor_url": runtime.get("previous_cursor_url"),
         "next_cursor_url": runtime.get("next_cursor_url"),
+        "last_attempted_url": runtime.get("last_attempted_url"),
+        "cursor_progress_count": cursor_progress_count,
         "cursor_advanced": runtime.get("cursor_advanced") is True,
         "batch_id": runtime.get("batch_id"),
         "candidate_url_count": runtime.get("candidate_url_count"),
