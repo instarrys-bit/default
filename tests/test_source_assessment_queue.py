@@ -40,6 +40,37 @@ class AssessmentQueueTests(unittest.TestCase):
         self.assertEqual([item["url"] for item in batch], ["a", "b"])
 
 
+    def test_progress_cursor_tracks_fresh_urls_not_stability_rechecks(self):
+        assessor = load_assessor()
+        items = [
+            {"repository": "o/r", "url": f"https://raw.githubusercontent.com/o/r/main/{name}.list"}
+            for name in ("a", "b", "c", "d", "e", "f")
+        ]
+        fingerprints = [f"{n:032x}" for n in range(20)]
+        previous = {
+            items[index]["url"]: {
+                "parser_candidate": "domain-only",
+                "policy_evidence": "README_policy_reference",
+                "exact_domain_count": 20,
+                "domain_fingerprints": fingerprints,
+                "drift": {"status": "baseline_initialized"},
+            }
+            for index in (0, 1)
+        }
+        batch = assessor.rotate_assessment_urls(items, items[2]["url"], 3, previous_by_url=previous)
+        cursor, progress_count = assessor.assessment_cursor_for_batch(batch, previous, items[2]["url"])
+        self.assertEqual(cursor, items[3]["url"])
+        self.assertEqual(progress_count, 1)
+
+    def test_failed_first_assessment_remains_retryable_cursor_progress(self):
+        assessor = load_assessor()
+        url = "https://raw.githubusercontent.com/o/r/main/retry.list"
+        cursor, progress_count = assessor.assessment_cursor_for_batch(
+            [{"url": url}], {url: {"error": "temporary fetch failure"}}, None
+        )
+        self.assertEqual(cursor, url)
+        self.assertEqual(progress_count, 1)
+
     def test_task_rotation_resumes_after_disappeared_cursor(self):
         assessor = load_assessor()
         items = [
