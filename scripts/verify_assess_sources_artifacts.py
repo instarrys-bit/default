@@ -42,13 +42,19 @@ def verify(result_path: Path) -> dict:
     next_cursor=runtime.get("next_cursor_url")
     if previous_cursor is not None and not isinstance(previous_cursor,str):
         raise ValueError("previous assessment cursor must be a URL or null")
-    if assessments:
-        if next_cursor != assessments[-1].get("url"):
-            raise ValueError("next assessment cursor must identify the last attempted URL")
-        if next_cursor == previous_cursor or runtime.get("cursor_advanced") is not True:
-            raise ValueError("non-empty assessment batch did not advance its cursor")
-    elif next_cursor != previous_cursor or runtime.get("cursor_advanced") is not False:
-        raise ValueError("empty assessment batch has inconsistent cursor metadata")
+    progress_count=runtime.get("cursor_progress_count")
+    if isinstance(progress_count,bool) or not isinstance(progress_count,int) or progress_count<0:
+        raise ValueError("assessment cursor progress count is invalid")
+    assessment_urls={item.get("url") for item in assessments if isinstance(item,dict)}
+    if progress_count:
+        if (next_cursor not in assessment_urls or next_cursor==previous_cursor
+                or runtime.get("cursor_advanced") is not True):
+            raise ValueError("assessment cursor does not identify verified forward progress")
+    elif next_cursor!=previous_cursor or runtime.get("cursor_advanced") is not False:
+        raise ValueError("assessment cursor moved without first-time or retry progress")
+    last_attempted=assessments[-1].get("url") if assessments else None
+    if runtime.get("last_attempted_url")!=last_attempted:
+        raise ValueError("last attempted URL does not match the runtime assessment batch")
     if runtime.get("activation_count")!=0 or result.get("activated")!=0:
         raise ValueError("assessment capability must never activate a source")
     if runtime.get("total_bytes_read")!=result.get("bytes_read"):
