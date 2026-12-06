@@ -38,6 +38,17 @@ def verify(result_path: Path) -> dict:
         raise ValueError("stdout assessed count is invalid")
     if len(assessments)!=assessed or runtime.get("assessment_count")!=assessed or runtime.get("assessed_this_run_count")!=assessed:
         raise ValueError("runtime assessment count does not match stdout")
+    previous_cursor=runtime.get("previous_cursor_url")
+    next_cursor=runtime.get("next_cursor_url")
+    if previous_cursor is not None and not isinstance(previous_cursor,str):
+        raise ValueError("previous assessment cursor must be a URL or null")
+    if assessments:
+        if next_cursor != assessments[-1].get("url"):
+            raise ValueError("next assessment cursor must identify the last attempted URL")
+        if next_cursor == previous_cursor or runtime.get("cursor_advanced") is not True:
+            raise ValueError("non-empty assessment batch did not advance its cursor")
+    elif next_cursor != previous_cursor or runtime.get("cursor_advanced") is not False:
+        raise ValueError("empty assessment batch has inconsistent cursor metadata")
     if runtime.get("activation_count")!=0 or result.get("activated")!=0:
         raise ValueError("assessment capability must never activate a source")
     if runtime.get("total_bytes_read")!=result.get("bytes_read"):
