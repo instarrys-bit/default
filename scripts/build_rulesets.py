@@ -591,16 +591,6 @@ def main():
     report_lines.extend(f"- {name}: {count}" for name,count in sorted(reject_first_stage_status_counts.items()))
     report_lines.extend(["","## 二审拦截原因",""])
     report_lines.extend(f"- {name}: {count}" for name,count in sorted(reject_secondary_hold_reason_counts.items()))
-    report_lines.extend(["","## 等待人工审批",""])
-    report_lines.extend(["| 规则 | 当前来源数 | 独立发布者组 | 置信度 | 来源 |","|---|---:|---:|---:|---|"])
-    for item in reject_review_items:
-        if item.get("status")!="AWAITING_MANUAL_APPROVAL":
-            continue
-        report_lines.append(
-            f"| {item.get('rule', '')} | {item.get('current_source_count', '—')} | "
-            f"{item.get('independent_publisher_count', '—')} | "
-            f"{float(item.get('confidence', 0)):.2f} | {', '.join(item.get('source_ids', []))} |"
-        )
     report_lines.extend(["","## 自动暂缓队列",""])
     for item in reject_review_items:
         if item.get("status")!="HELD_FOR_AUTOMATED_RECHECK":
