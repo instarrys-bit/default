@@ -3,6 +3,13 @@ name: Shadowrocket Deterministic Domain Audit (User Config Baseline)
 run-name: Automation task ${{ inputs.automation_task_id || 'manual' }}
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - "automation/production_control.json"
+      - "automation/production_workflow_map.json"
   workflow_dispatch:
     inputs:
       restore_requests_json:
@@ -50,7 +57,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: shadowrocket-main-writer
+  group: ${{ github.event_name == 'pull_request' && format('shadowrocket-pr-validation-{0}', github.event.pull_request.number) || 'shadowrocket-main-writer' }}
   # Keep the active audit; stale-commit guards stop obsolete runs safely.
   cancel-in-progress: false
 
@@ -87,6 +94,7 @@ jobs:
           python3 scripts/run_preflight_tests.py
 
   audit:
+    if: ${{ github.event_name != 'pull_request' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     env:
@@ -1012,7 +1020,7 @@ jobs:
           retention-days: 90
 
   notify-failure:
-    if: ${{ always() && (needs.audit.result == 'failure' || needs.audit.result == 'cancelled' || needs.preflight.result == 'failure' || needs.preflight.result == 'cancelled' || needs.publish.result == 'failure' || needs.publish.result == 'cancelled') }}
+    if: ${{ github.event_name != 'pull_request' && always() && (needs.audit.result == 'failure' || needs.audit.result == 'cancelled' || needs.preflight.result == 'failure' || needs.preflight.result == 'cancelled' || needs.publish.result == 'failure' || needs.publish.result == 'cancelled') }}
     needs: [audit, preflight, publish]
     runs-on: ubuntu-24.04
     permissions:
@@ -1061,7 +1069,7 @@ jobs:
   watchdog-reconciliation:
     name: Wake Watchdog after production workflow completion
     needs: [notify-failure, resolve-failure]
-    if: ${{ always() }}
+    if: ${{ always() && github.event_name != 'pull_request' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     permissions:
