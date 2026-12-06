@@ -40,6 +40,51 @@ class AssessmentQueueTests(unittest.TestCase):
         self.assertEqual([item["url"] for item in batch], ["a", "b"])
 
 
+    def test_task_rotation_resumes_after_disappeared_cursor(self):
+        assessor = load_assessor()
+        items = [
+            {"repository": "o/r", "url": url}
+            for url in ("a", "b", "c")
+        ]
+        predecessor = {"workflow_run_id": "123456789", "artifact_sha256": "a" * 64}
+        batch = assessor.rotate_assessment_urls_for_task(
+            items, predecessor, 2, cursor_url="bb", previous_by_url={}
+        )
+        self.assertEqual([item["url"] for item in batch], ["c", "a"])
+
+    def test_registry_backlog_excludes_sources_missing_from_latest_inventory(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from register_discovered_sources import build_registry
+
+        old_url = "https://raw.githubusercontent.com/old/repo/main/old.list"
+        current_url = "https://raw.githubusercontent.com/new/repo/main/current.list"
+        existing = {
+            "schema_version": 1,
+            "repositories": [],
+            "source_files": [{
+                "source_id": "src_old",
+                "_registry_sequence": 0,
+                "repository": "old/repo",
+                "url": old_url,
+                "assessment_status": "PENDING",
+            }],
+        }
+        discovery = {"candidates": [{
+            "repository": "new/repo",
+            "rule_list_urls": [current_url],
+            "default_branch": "main",
+        }]}
+        provenance = {
+            "workflow_run_id": "123456789",
+            "workflow_head_sha": "a" * 40,
+            "artifact_sha256": "b" * 64,
+            "mode": "monolithic_fallback",
+        }
+        result = build_registry(existing, discovery, provenance, "2026-12-06T00:00:00Z")
+        self.assertEqual(result["source_file_count"], 2)
+        self.assertEqual(result["pending_assessment_count"], 1)
+
     def test_monolithic_fallback_uses_larger_bounded_batch_without_changing_task_cap(self):
         assessor = load_assessor()
         self.assertEqual(assessor.MAX_URLS, 20)
