@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Storage Management JSON state store with Contents API SHA-CAS and Git Blob read fallback."""
 from __future__ import annotations
-import base64, binascii, copy, hashlib, json, os
+import base64, binascii, copy, hashlib, json, os, time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+
+MAX_API_RETRIES = 3
+MAX_RATE_LIMIT_WAIT_SECONDS = 60.0
+RETRY_BASE_SECONDS = 0.5
 
 DEFAULT_QUEUE_PATH = "automation/task_queue.json"
 ALLOWED_STATE_PATHS = {DEFAULT_QUEUE_PATH, "storage/v2/incidents.json", "storage/v2/projections/repository_integrity.json"}
@@ -57,15 +61,59 @@ class GitHubContentsJsonStore:
             headers["Content-Type"] = "application/json"
             data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode()
         req = Request(url, data=data, headers=headers, method=method)
-        try:
-            with urlopen(req, timeout=self.timeout) as resp:
-                raw = resp.read()
-        except HTTPError as e:
-            if e.code == 409:
-                raise ConcurrentUpdate("conflict") from None
-            raise GitHubAPIError(f"{method} HTTP {e.code} {e.read(400).decode('utf-8','replace')[:300]}") from None
-        except (URLError, TimeoutError, OSError) as e:
-            raise GitHubAPIError(str(e)) from None
+        for attempt in range(MAX_API_RETRIES + 1):
+            try:
+                with urlopen(req, timeout=self.timeout) as resp:
+                    raw = resp.read()
+                break
+            except HTTPError as e:
+                if e.code == 409:
+                    raise ConcurrentUpdate("conflict") from None
+                detail = e.read(2048).decode("utf-8", "replace")
+                headers = e.headers or {}
+                lowered_detail = detail.lower()
+                remaining = headers.get("X-RateLimit-Remaining", "")
+                is_rate_limited = (
+                    e.code == 429
+                    or (
+                        e.code == 403
+                        and (
+                            "rate limit" in lowered_detail
+                            or "secondary rate limit" in lowered_detail
+                            or "abuse detection" in lowered_detail
+                            or str(remaining).strip() == "0"
+                        )
+                    )
+                )
+                if is_rate_limited and attempt < MAX_API_RETRIES:
+                    delays = []
+                    retry_after = headers.get("Retry-After")
+                    if retry_after:
+                        try:
+                            delays.append(max(0.0, float(retry_after)))
+                        except (TypeError, ValueError):
+                            pass
+                    reset_at = headers.get("X-RateLimit-Reset")
+                    if reset_at and str(remaining).strip() == "0":
+                        try:
+                            delays.append(max(0.0, float(reset_at) - time.time()))
+                        except (TypeError, ValueError):
+                            pass
+                    delay = max(delays) if delays else min(
+                        8.0, RETRY_BASE_SECONDS * (2 ** attempt)
+                    )
+                    if delay <= MAX_RATE_LIMIT_WAIT_SECONDS:
+                        time.sleep(delay)
+                        continue
+                    raise GitHubAPIError(
+                        f"{method} rate limited (HTTP {e.code}); retry window "
+                        f"{delay:.1f}s exceeds bounded wait {MAX_RATE_LIMIT_WAIT_SECONDS}s"
+                    ) from None
+                raise GitHubAPIError(f"{method} HTTP {e.code} {detail[:300]}") from None
+            except (URLError, TimeoutError, OSError) as e:
+                raise GitHubAPIError(str(e)) from None
+        else:
+            raise GitHubAPIError(f"{method} exhausted bounded rate-limit retries") from None
         if not raw:
             raise GitHubAPIError(f"{method} returned an empty HTTP response")
         try:
