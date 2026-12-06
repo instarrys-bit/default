@@ -1013,7 +1013,7 @@ def main(argv: list[str] | None = None) -> int:
         "removed_domain_count": sum(x["drift"].get("removed_domain_count") or 0 for x in assessments),
         "policy_changes": sum(1 for x in assessments if x["drift"].get("policy_changed")),
     }
-    next_cursor, cursor_progress_count = assessment_cursor_for_batch(batch, previous_by_url, previous_cursor)
+    next_cursor, cursor_progress_count = assessment_cursor_for_batch(assessments, previous_by_url, previous_cursor)
     cursor_advanced = bool(cursor_progress_count and next_cursor != previous_cursor)
     history = dict(previous_by_url)
     for item in assessments:
