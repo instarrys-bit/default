@@ -44,7 +44,7 @@ def serialize_reject_review_queue(payload):
     """Serialize the automated REJECT secondary-review queue within the repository's per-file cap."""
     raw=(json.dumps(payload,ensure_ascii=False,indent=2)+"\n").encode("utf-8")
     if len(raw)>MAX_REJECT_REVIEW_QUEUE_BYTES:
-        raise ValueError("REJECT manual-review queue exceeds the 40 MB per-file limit")
+        raise ValueError("REJECT secondary-review queue exceeds the 40 MB per-file limit")
     return raw
 
 
@@ -570,7 +570,7 @@ def main():
         "eligible_count":reject_secondary_eligible_count,
         "held_for_automated_recheck_count":held_for_automated_recheck_count,
         "held_for_manual_approval_count":held_for_manual_approval_count,
-        "manual_approved_count":manual_approved_current_count,
+        "manual_approved_count":0,
         "items":reject_review_items
     }
     reject_queue_storage=write_reject_review_queue(reject_queue_path,reject_queue_payload)
