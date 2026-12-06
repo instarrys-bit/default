@@ -41,6 +41,9 @@ def _validate_rule_url(repository: str, value: str) -> tuple[str, str]:
 
 
 def build_registry(existing: dict, discovery: dict, provenance: dict, now: str) -> dict:
+    # Keep the backlog definition identical to the assessor's real URL eligibility gate.
+    from assess_sources import candidate_url_priority
+
     if not isinstance(existing, dict):
         raise ValueError("existing source candidate registry must be an object")
     if existing and existing.get("schema_version") != REGISTRY_SCHEMA:
@@ -87,6 +90,7 @@ def build_registry(existing: dict, discovery: dict, provenance: dict, now: str) 
         item["present_in_latest_discovery_inventory"] = False
     for item in source_files.values():
         item["present_in_latest_discovery_inventory"] = False
+        item["assessment_eligible"] = False
 
     candidates = discovery.get("candidates")
     if not isinstance(candidates, list):
@@ -142,6 +146,7 @@ def build_registry(existing: dict, discovery: dict, provenance: dict, now: str) 
                 "policy_classification": None,
                 "activation_status": "NOT_ACTIVATED",
                 "assessment_status": old_source.get("assessment_status", "PENDING"),
+                "assessment_eligible": candidate_url_priority(url, False, repository) is not None,
                 "first_seen_at": old_source.get("first_seen_at", discovered_at),
                 "last_seen_at": now if source_new_run else old_source.get("last_seen_at", now),
                 "first_seen_run_id": old_source.get("first_seen_run_id", run_id),
@@ -205,7 +210,7 @@ def build_registry(existing: dict, discovery: dict, provenance: dict, now: str) 
         "latest_discovery": latest,
         "repository_count": len(ordered_repositories),
         "source_file_count": len(ordered_sources),
-        "pending_assessment_count": sum(1 for item in ordered_sources if item.get("present_in_latest_discovery_inventory") is True and item.get("assessment_status") in {"PENDING", "FETCH_ERROR"}),
+        "pending_assessment_count": sum(1 for item in ordered_sources if item.get("present_in_latest_discovery_inventory") is True and item.get("assessment_eligible") is True and item.get("assessment_status") in {"PENDING", "FETCH_ERROR"}),
         "discovery_fingerprint": fingerprint,
         "latest_assessment": existing.get("latest_assessment"),
         "repositories": ordered_repositories,
@@ -235,7 +240,7 @@ def merge_assessment_results(registry: dict, runtime: dict, now: str, run_id: st
     if assessments:
         if runtime.get("next_cursor_url") != assessments[-1].get("url"):
             raise ValueError("assessment cursor must identify the last attempted URL in the verified batch")
-        if runtime.get("next_cursor_url") == runtime.get("previous_cursor_url"):
+        if runtime.get("next_cursor_url") == runtime.get("previous_cursor_url") or runtime.get("cursor_advanced") is not True:
             raise ValueError("assessment batch did not advance its durable cursor")
     elif runtime.get("next_cursor_url") != runtime.get("previous_cursor_url"):
         raise ValueError("empty assessment batch cannot advance its durable cursor")
@@ -325,6 +330,7 @@ def merge_assessment_results(registry: dict, runtime: dict, now: str, run_id: st
     registry["pending_assessment_count"] = sum(
         1 for record in records
         if record.get("present_in_latest_discovery_inventory") is True
+        and record.get("assessment_eligible") is True
         and record.get("assessment_status") in {"PENDING", "FETCH_ERROR"}
     )
     registry["updated_at"] = now
