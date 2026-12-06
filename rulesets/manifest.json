@@ -106,7 +106,7 @@
       "lineage_status": "unverified",
       "upstream_repositories": [],
       "status": "STALE_QUARANTINED",
-      "error": "auto-johnshall-shadowrocket-adblock-rules-forever-4d665bed source drift exceeds automatic safety limit: 8349 added + 5698 removed = 14047; limit 5312",
+      "error": "auto-johnshall-shadowrocket-adblock-rules-forever-4d665bed source drift exceeds automatic safety limit: 8715 added + 5700 removed = 14415; limit 5312",
       "pending_confirmations": 1,
       "new_entries": 0,
       "removed_entries": 0,
@@ -115,7 +115,7 @@
     },
     {
       "id": "auto-johnshall-shadowrocket-adblock-rules-forever-68903a21",
-      "sha256": "be13e17bdc1a82b062258c98da03801ce88ecc4eace3899fde7b73d57c2b7a12",
+      "sha256": "a94691611afdc8326d60e39c6967a7d61bf9fd5cb82d5b8af0d608632e2f9c31",
       "entries": 30196,
       "classification": "PROXY",
       "role": "primary_candidate_source",
@@ -255,7 +255,7 @@
         "zakird/crux-top-lists"
       ],
       "status": "STALE_QUARANTINED",
-      "error": "hagezi-domains-pro source drift exceeds automatic safety limit: 54515 added + 42337 removed = 96852; limit 22263",
+      "error": "hagezi-domains-pro source drift exceeds automatic safety limit: 54502 added + 42366 removed = 96868; limit 22263",
       "pending_confirmations": 1,
       "new_entries": 0,
       "removed_entries": 0,
@@ -320,10 +320,10 @@
   "lineage_not_fully_verified_sources": 13,
   "source_candidate_summary": {
     "DIRECT": {
-      "candidate_publishers": 32,
+      "candidate_publishers": 31,
       "eligible_publishers": 17,
       "independent_eligible_groups": 9,
-      "candidate_files": 63,
+      "candidate_files": 62,
       "cross_policy_conflict_count": 2,
       "activation_ready": true
     },
@@ -786,8 +786,8 @@
     "accounting_reconciled": true
   },
   "held_total": 146746,
-  "reject_manual_approval_required": true,
-  "manual_review_scope": "new_reject_rules_after_deterministic_secondary_review",
+  "reject_manual_approval_required": false,
+  "manual_review_scope": "none",
   "reject_automated_hold_count": 101798,
   "reject_secondary_review": {
     "candidate_count": 118421,
@@ -801,7 +801,7 @@
     "held_for_automated_recheck_count": 101798,
     "held_for_manual_approval_count": 0,
     "manual_approved_count": 0,
-    "queue_role": "deterministic_secondary_review_then_manual_approval",
+    "queue_role": "deterministic_secondary_review_then_automatic_publication",
     "held_reason_counts": {
       "first_stage_conflict": 32797,
       "first_stage_policy_conflict": 388,
@@ -815,7 +815,7 @@
       "hagezi-domains-pro",
       "sr-adblock-domain-lite"
     ],
-    "manual_approval_required": true,
+    "manual_approval_required": false,
     "queue_path": "rulesets/reject_review_queue.json",
     "queue_storage_format": "jsonl-gzip-shards-v1",
     "queue_storage_manifest": "rulesets/reject_review_queue.json.manifest.json",
