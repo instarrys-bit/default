@@ -27,10 +27,17 @@ class AssessmentQueueTests(unittest.TestCase):
         self.assertEqual([x["url"] for x in third], [x["url"] for x in items[6:7]] + [x["url"] for x in items[:2]])
         self.assertEqual(len({x["url"] for x in first + second}), 6)
 
-    def test_cursor_restarts_safely_when_previous_url_disappears(self):
+    def test_disappeared_cursor_resumes_at_lexical_successor(self):
         assessor = load_assessor()
         items = [{"url": "a"}, {"url": "b"}, {"url": "c"}]
-        self.assertEqual(assessor.rotate_assessment_urls(items, "missing", 2), items[:2])
+        batch = assessor.rotate_assessment_urls(items, "bb", 2)
+        self.assertEqual([item["url"] for item in batch], ["c", "a"])
+
+    def test_cursor_after_inventory_wraps_without_repeating_the_old_prefix(self):
+        assessor = load_assessor()
+        items = [{"url": "a"}, {"url": "b"}, {"url": "c"}]
+        batch = assessor.rotate_assessment_urls(items, "z", 2)
+        self.assertEqual([item["url"] for item in batch], ["a", "b"])
 
 
     def test_monolithic_fallback_uses_larger_bounded_batch_without_changing_task_cap(self):
