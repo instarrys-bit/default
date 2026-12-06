@@ -442,14 +442,17 @@ def rotate_assessment_urls(
     # Cursor traversal must be stable across discovery snapshots. If the
     # prior URL disappeared from the current inventory, resume at its lexical
     # successor instead of silently restarting at item zero.
-    ordered = sorted(items, key=lambda item: str(item.get("url", "")))
-    urls = [str(item.get("url", "")) for item in ordered]
+    # Preserve discovery's seeded/fair ordering while the cursor still exists.
+    # If discovery removed that URL, fall back to a stable lexical successor.
+    ordered = list(items)
     start = 0
     if cursor_url:
-        position = bisect_left(urls, cursor_url)
-        if position < len(urls) and urls[position] == cursor_url:
+        position = next((index for index, item in enumerate(ordered) if item.get("url") == cursor_url), None)
+        if position is not None:
             start = (position + 1) % len(ordered)
         else:
+            ordered = sorted(items, key=lambda item: str(item.get("url", "")))
+            urls = [str(item.get("url", "")) for item in ordered]
             start = bisect_right(urls, cursor_url) % len(ordered)
     rotated = ordered[start:] + ordered[:start]
     previous = previous_by_url or {}
@@ -543,12 +546,13 @@ def rotate_assessment_urls_for_task(
     if not limit:
         return []
     seed = hashlib.sha256((run_id + ":" + artifact_sha).encode("ascii")).digest()
-    ordered = sorted(items, key=lambda item: str(item.get("url", "")))
-    ordered_urls = [str(item.get("url", "")) for item in ordered]
-    cursor_index = bisect_left(ordered_urls, cursor_url) if cursor_url else None
-    if cursor_url and cursor_index < len(ordered_urls) and ordered_urls[cursor_index] == cursor_url:
+    ordered = list(items)
+    cursor_index = next((index for index, item in enumerate(ordered) if item.get("url") == cursor_url), None) if cursor_url else None
+    if cursor_url and cursor_index is not None:
         start = (cursor_index + 1) % len(ordered)
     elif cursor_url:
+        ordered = sorted(items, key=lambda item: str(item.get("url", "")))
+        ordered_urls = [str(item.get("url", "")) for item in ordered]
         start = bisect_right(ordered_urls, cursor_url) % len(ordered)
     else:
         start = int.from_bytes(seed[:8], "big") % len(ordered)
