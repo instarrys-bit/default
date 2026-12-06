@@ -4,38 +4,38 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 55200,
-  "total_shard_bytes": 110999419,
-  "total_document_bytes": 111001056,
+  "total_shard_bytes": 111002255,
+  "total_document_bytes": 111003884,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-8afc08df56c70508-ca98cc3acc",
+  "shard_directory": "source_candidate_registry.json.parts-0994ec0e2f9394b8-2462a3e470",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-06T06:00:46.673415+00:00",
+    "updated_at": "2026-12-06T06:24:48.457807+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47614634756",
-      "workflow_head_sha": "64d575a294ee155ca68d8a74a562ede104df3610",
-      "artifact_sha256": "7e51e6bebda2d167a160cf2d3d9a433e7802ec56898742c6ab82771332ba5b7b",
+      "workflow_run_id": "47616105243",
+      "workflow_head_sha": "305e8bafccad1341a8f13e3dd6889de1b5a170d2",
+      "artifact_sha256": "6b2ba8a122d4ab2de32d983da0a6795f78e7786f825e93671461cadcc7126287",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-06T06:00:46.673415+00:00"
+      "recorded_at": "2026-12-06T06:24:48.457807+00:00"
     },
     "repository_count": 1855,
     "source_file_count": 53345,
-    "pending_assessment_count": 32776,
+    "pending_assessment_count": 32774,
     "discovery_fingerprint": "5b9e6e48d11a15dafd3ca8b87e1823d9405010bdfa431ff689208c392a8f6925",
     "latest_assessment": {
-      "workflow_run_id": "47614634756",
-      "updated_at": "2026-12-06T06:00:46.673415+00:00",
+      "workflow_run_id": "47616105243",
+      "updated_at": "2026-12-06T06:24:48.457807+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 63,
-      "previous_cursor_url": "https://raw.githubusercontent.com/marvolo666/Shadowrocket-ADBlock-Rules-Forever/release/sr_backcn_ad.conf",
-      "next_cursor_url": "https://raw.githubusercontent.com/hrd201/shadowrocket-rules/main/hrd201-sr-v2.conf",
-      "last_attempted_url": "https://raw.githubusercontent.com/corneliusztw/shadowrocket-rules/main/sr_cnip.conf",
+      "persisted_success_count": 62,
+      "previous_cursor_url": "https://raw.githubusercontent.com/hrd201/shadowrocket-rules/main/hrd201-sr-v2.conf",
+      "next_cursor_url": "https://raw.githubusercontent.com/yubisyuu/clash-rules/main/rules/Futu/Futu.list",
+      "last_attempted_url": "https://raw.githubusercontent.com/hu-dafeiyu/shadowrocket-rules/main/Splash-Killer-Shadowrocket.list",
       "cursor_progress_count": 40,
       "cursor_advanced": true,
-      "batch_id": "2026-12-06T05:53:45.635283+00:00",
+      "batch_id": "2026-12-06T06:14:35.721634+00:00",
       "candidate_url_count": 39573
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -47,23 +47,23 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 20686,
-      "bytes": 39999558,
-      "sha256": "abbee631dcb248edb511c1c798b340faffffbea8cad9a7f750c6e6086dec425a",
-      "uncompressed_bytes": 91806947
+      "bytes": 39999828,
+      "sha256": "33ba1c34d72e3b3d872eed5bde519774cf5deef73b28c22181b9473f11d1b252",
+      "uncompressed_bytes": 91807092
     },
     {
       "file": "part-000001.jsonl.gz",
       "records": 21991,
-      "bytes": 39817975,
-      "sha256": "751b7ecd75d7bbf68d1590da8e950d509f43b3d3faec833d06a9a80cc9a1009c",
-      "uncompressed_bytes": 92199486
+      "bytes": 39818270,
+      "sha256": "c984c83bff345de40f3d5440967270eedb6ff050a7f19d8eb92f3fb4b92ce227",
+      "uncompressed_bytes": 92199734
     },
     {
       "file": "part-000002.jsonl.gz",
       "records": 12523,
-      "bytes": 31181886,
-      "sha256": "fa25813d47240120958e9bd4c63af09826fa84e6435b91e0df5f2af497b5b802",
-      "uncompressed_bytes": 68870364
+      "bytes": 31184157,
+      "sha256": "920ba88e3b95d31300f03f9e40bf0a9d60832bd7d0f5a4ca792a1255dd5128f0",
+      "uncompressed_bytes": 68875638
     }
   ]
 }
