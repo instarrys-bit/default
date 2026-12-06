@@ -586,7 +586,8 @@ def assessment_cursor_for_batch(batch: list[dict], previous_by_url: dict, previo
             or (isinstance(previous_by_url.get(item.get("url")), dict) and previous_by_url[item.get("url")].get("error"))
         )
     ]
-    return (progress_urls[-1], len(progress_urls)) if progress_urls else (previous_cursor, 0)
+    advancing_urls = [url for url in progress_urls if url != previous_cursor]
+    return (advancing_urls[-1], len(advancing_urls)) if advancing_urls else (previous_cursor, 0)
 
 
 def assessment_history_from_registry(registry: dict) -> tuple[dict, str | None]:
