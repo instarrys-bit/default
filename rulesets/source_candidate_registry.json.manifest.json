@@ -4,38 +4,38 @@
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
   "record_count": 56861,
-  "total_shard_bytes": 113768848,
-  "total_document_bytes": 113770480,
+  "total_shard_bytes": 113769144,
+  "total_document_bytes": 113770769,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-f617fdddaf371603-9f3bf204d2",
+  "shard_directory": "source_candidate_registry.json.parts-30f5ba82bb62e115-5e6e817a80",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-07T07:17:35.312758+00:00",
+    "updated_at": "2026-12-07T07:38:55.465277+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "47768278382",
-      "workflow_head_sha": "0d08a069570d6b7d60dac34b731c6a4006ef97fc",
-      "artifact_sha256": "4f27a3450ef2f6b65d174686d0013639b5e34b0cd51767729176edfe6c8a0562",
+      "workflow_run_id": "47771146314",
+      "workflow_head_sha": "97b8a8bd7a9c90075ef972e22888da213f356a16",
+      "artifact_sha256": "a26f8f4bcb69ccaf172cf2094408890f9d610a230007fdb2a14b2df74fa74107",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-07T07:17:35.312758+00:00"
+      "recorded_at": "2026-12-07T07:38:55.465277+00:00"
     },
     "repository_count": 1867,
     "source_file_count": 54994,
     "pending_assessment_count": 34163,
     "discovery_fingerprint": "ef41b04ab117ba4355d4e832d85bc86b2deeb2299b80c6d007c40740fcb17a70",
     "latest_assessment": {
-      "workflow_run_id": "47768278382",
-      "updated_at": "2026-12-07T07:17:35.312758+00:00",
+      "workflow_run_id": "47771146314",
+      "updated_at": "2026-12-07T07:38:55.465277+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 93,
-      "previous_cursor_url": "https://raw.githubusercontent.com/mahlenko/shadowrocket-rules-v2fly/main/data/anon-v.list",
-      "next_cursor_url": "https://raw.githubusercontent.com/phishdestroy/destroylist/main/community/blocklist.txt",
+      "persisted_success_count": 59,
+      "previous_cursor_url": "https://raw.githubusercontent.com/phishdestroy/destroylist/main/community/blocklist.txt",
+      "next_cursor_url": "https://raw.githubusercontent.com/techerpierre/addblock-dns/main/configs/hosts.txt",
       "last_attempted_url": "https://raw.githubusercontent.com/birdy0000/openclash-mobile-rules/main/shadowrocket.conf",
       "cursor_progress_count": 40,
       "cursor_advanced": true,
-      "batch_id": "2026-12-07T07:09:36.124515+00:00",
+      "batch_id": "2026-12-07T07:30:48.325488+00:00",
       "candidate_url_count": 41202
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
@@ -47,22 +47,22 @@
     {
       "file": "part-000000.jsonl.gz",
       "records": 20684,
-      "bytes": 39793662,
-      "sha256": "26c4dd781a4ef5fcdfab0319b456fd725ec3b351e4dc3b52368bd0cc6499d97a",
+      "bytes": 39793737,
+      "sha256": "2411da4ed8fba2c72d2c24fa4e46af8b689151426c1b60d65b422497b1bd2f3a",
       "uncompressed_bytes": 91489702
     },
     {
       "file": "part-000001.jsonl.gz",
       "records": 21991,
-      "bytes": 39872809,
-      "sha256": "f641def32d4d0b9ba39cfeba23f64ab1c2d73aee953194d2b8edbfd13fae3f65",
+      "bytes": 39872863,
+      "sha256": "259798c43d9d849fbed766350f1e3df6b60458aa179c0b1a3c5bd92ff9b7a040",
       "uncompressed_bytes": 92362607
     },
     {
       "file": "part-000002.jsonl.gz",
       "records": 14186,
-      "bytes": 34102377,
-      "sha256": "428caab4613fd518d892bfd4dd1b59720f57e20026bc657970c73388d43e8381",
+      "bytes": 34102544,
+      "sha256": "60f3a9167cec874cfac1980f5092857996b3028fa00c417968f2d1a2e0d2ad91",
       "uncompressed_bytes": 75611068
     }
   ]
