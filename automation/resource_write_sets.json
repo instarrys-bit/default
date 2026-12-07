@@ -19,7 +19,7 @@
           "automation/resource_write_sets.json"
         ],
         "authorization": "User-authorized metadata-only registration by Storage Management after verifying all intervening modules/uu.conf commits are repository-owner-authored. This permission does not authorize config content changes or any production/ruleset writer.",
-        "fence": "Dedicated main push/schedule job; full-history owner-attribution check; clean-main compare; exact four-path staging allowlist; config Blob SHA checked before/after; non-force push.",
+        "fence": "Dedicated main push/schedule or Auto Sync-completion job; full-history owner-attribution check; clean-main compare; exact four-path staging allowlist; config Blob SHA checked before/after; non-force push.",
         "never_write": [
           "modules/uu.conf"
         ]
@@ -1408,7 +1408,7 @@
   ],
   "review_context": {
     "release_id": "shadowrocket-automation-four-workflow-monolithic-2026.11.22.1",
-    "release_manifest_blob_sha": "2ceb353f6d7627b8480b2fa47f28d82020ec6b25",
+    "release_manifest_blob_sha": "6d43319d5fc478db98d76adc4f1d2bc3f5066e87",
     "program_registry_blob_sha": "e7ad0cb8a5af1ca3ae2abfa88aaeb51889b3050e",
     "execution_adapters_blob_sha": "ae7cc180413e20840c383c555b0a5326ce4b7818",
     "note": "Static entrypoint inventory for registered Python components and workflow-native write sites. It is not a complete transitive/runtime trace; remaining gaps are enumerated in not_yet_proven. Storage Management is the only V2 segmented event-state writer; the approved-config baseline metadata writer is active under owner-attributed history verification and the metadata-only allowlist. Production publisher scope remains rulesets/**; modules/uu.conf content remains protected."

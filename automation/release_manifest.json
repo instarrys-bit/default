@@ -37,7 +37,7 @@
     },
     "config_baseline": {
       "path": "modules/uu.conf",
-      "git_blob_sha": "8c9f0c4617c354df488a5a3bcb7e24913a0704c7",
+      "git_blob_sha": "8558de2da2143344eb54c1d5d9947b743e0e5ce3",
       "access": "read_only"
     },
     "source_assessor": {
@@ -203,7 +203,7 @@
     },
     "storage_management_workflow": {
       "path": ".github/workflows/storage-management.yml",
-      "git_blob_sha": "9c9513d93dd62913906389e3c7da0ec79ba7c644"
+      "git_blob_sha": "44dee4a0f8c5c2dd5e0e8ecebdb42a6be7437980"
     },
     "repository_integrity_tests": {
       "path": "tests/v2/test_repository_integrity.py",
@@ -219,7 +219,7 @@
     },
     "baseline_registration_runtime": {
       "path": "scripts/register_config_baseline.py",
-      "git_blob_sha": "91e620beee156e87ac5d0982ec2cea46e9942d38"
+      "git_blob_sha": "901f5f0023efe817f80b75c763bea4986f5c3b92"
     },
     "baseline_metadata_publisher": {
       "path": "scripts/publish_config_baseline_metadata.sh",
@@ -260,7 +260,8 @@
       "writer": "Storage Management / File Management",
       "trigger": [
         "push",
-        "schedule"
+        "schedule",
+        "workflow_run (Auto Sync completion on main)"
       ],
       "authorization": "The user explicitly authorizes automatic updates to the approved modules/uu.conf Blob SHA, formal baseline SHA and derived Release SHA metadata. File Management may do so only after GitHub verifies every intervening uu.conf-changing commit since the prior approved anchor is authored by the repository owner. Only the four metadata paths in write_allowlist may be written. modules/uu.conf bytes are never writable.",
       "write_allowlist": [
