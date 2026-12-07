@@ -1,5 +1,5 @@
 #!name=AdBlock
-#!desc=YouTube 专用广告过滤：仅保留 YouTube 请求拦截、播放流处理与 iOS Protobuf 响应处理；Google 广告由 uu.conf 统一管理。
+#!desc=YouTube 专用广告过滤：使用 Clean Pro 单脚本处理 YouTube iOS Protobuf、网页 JSON 与 initplayback 请求；Google 广告由 uu.conf 统一管理。
 [Rule]
 # YouTube-only UDP/QUIC filtering.
 AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP)),REJECT
@@ -8,19 +8,15 @@ AND,((DOMAIN-SUFFIX,youtube.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN-SUFFIX,ytimg.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN-SUFFIX,ggpht.com),(PROTOCOL,UDP)),REJECT
 [URL Rewrite]
-# YouTube playback ad request filtering and stream parameter cleanup.
-^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?)).+&oad _ reject-200
+# YouTube playback ad and tracking request filtering.
 (^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?)&ctier=L(&.+?),ctier,(.+) $1$2$3 302
 ^https?:\/\/(www|s|m)\.youtube\.com\/(pagead|ptracking|get_midroll_info) _ reject-200
 ^https?:\/\/(www|s|m)\.youtube\.com\/api\/stats\/(ads|atr|qoe\?.*(adformat|adcontext)=) _ reject-200
 ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(ad_break|att\/get|player\/ad_break) _ reject-dict
-[Map Local]
-# YouTube initplayback ad-response fallback.
-^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&oad data-type=text data="" status-code=200
 [Script]
-# YouTube iOS Protobuf response and initplayback request processing.
-youtube.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|reel\/reel_item_watch|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/instarrys-bit/default/main/modules/maasea/youtube_response.js,argument="{\"captionLang\":\"off\",\"blockUpload\":true,\"blockImmersive\":true,\"blockShorts\":false,\"debug\":false}"
-youtube.request.init = type=http-request,pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/instarrys-bit/default/main/modules/maasea/youtube_request_local.js,argument="{\"captionLang\":\"off\"}"
+# Unified Clean Pro script; patterns restrict execution to YouTube only.
+youtube.cleanpro.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|reel\/reel_item_watch|guide|account\/get_setting|get_watch|log_event|config)(\?(.*))?$,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/instarrys-bit/default/main/modules/adblock/scripts/Clean_Pro.js,argument="{\"captionLang\":\"off\",\"blockUpload\":true,\"blockImmersive\":true,\"blockShortsTab\":false,\"blockShortsFeed\":false}"
+youtube.cleanpro.request = type=http-request,pattern=^https:\/\/[\w-]+\.googlevideo\.com\/initplayback.*$,script-path=https://raw.githubusercontent.com/instarrys-bit/default/main/modules/adblock/scripts/Clean_Pro.js
 [MITM]
-# Keep only YouTube hosts required by the YouTube scripts.
+# Keep only YouTube hosts required by the YouTube filters.
 hostname = %APPEND% -redirector*.googlevideo.com, *.googlevideo.com, youtubei.googleapis.com, www.youtube.com, s.youtube.com, m.youtube.com
