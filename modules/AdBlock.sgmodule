@@ -12,5 +12,5 @@ google.search.ads = type=http-response,pattern=^https?:\/\/(www|m)\.google\.[a-z
 youtube.cleanpro.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|reel\/reel_item_watch|guide|account\/get_setting|get_watch|log_event|config)(\?(.*))?$,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/instarrys-bit/default/main/modules/adblock/scripts/Clean_Pro.js,argument="{\"captionLang\":\"off\",\"blockUpload\":true,\"blockImmersive\":true,\"blockShortsTab\":false,\"blockShortsFeed\":false}"
 youtube.cleanpro.request = type=http-request,pattern=^https:\/\/[\w-]+\.googlevideo\.com\/initplayback.*$,script-path=https://raw.githubusercontent.com/instarrys-bit/default/main/modules/adblock/scripts/Clean_Pro.js
 [MITM]
-# YouTube hosts only; Google Search MITM is maintained in uu.conf.
+# YouTube and Google Search hosts are managed by this module; uu.conf keeps global MITM settings only.
 hostname = %APPEND% -redirector*.googlevideo.com, *.googlevideo.com, youtubei.googleapis.com, www.youtube.com, s.youtube.com, m.youtube.com, www.google.com, m.google.com, ogs.google.com
