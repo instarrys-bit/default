@@ -83,6 +83,36 @@ class AssessmentQueueTests(unittest.TestCase):
         )
         self.assertEqual([item["url"] for item in batch], ["c", "a"])
 
+    def test_task_rotation_prioritizes_eligible_second_observations_before_fresh_inventory(self):
+        assessor = load_assessor()
+        items = [
+            {"repository": f"org/r{n}", "url": f"https://raw.githubusercontent.com/org/r{n}/main/rules.list"}
+            for n in range(6)
+        ]
+        fingerprints = [f"{n:032x}" for n in range(100)]
+        previous = {}
+        for item in items[:2]:
+            previous[item["url"]] = {
+                "parser_candidate": "domain-only",
+                "policy_candidate": "PROXY",
+                "policy_evidence": "README_policy_reference",
+                "exact_domain_count": 100,
+                "suffix_domain_count": 0,
+                "adblock_domain_count": 0,
+                "domain_only_count": 0,
+                "domain_fingerprints": fingerprints,
+                "archived": False,
+                "drift": {"status": "baseline_initialized"},
+            }
+        predecessor = {"workflow_run_id": "123456789", "artifact_sha256": "b" * 64}
+        batch = assessor.rotate_assessment_urls_for_task(
+            items, predecessor, 3, cursor_url=items[-1]["url"], previous_by_url=previous
+        )
+        self.assertEqual({item["url"] for item in batch[:2]}, {item["url"] for item in items[:2]})
+        self.assertEqual(batch[2]["url"], items[2]["url"])
+        self.assertEqual(len(batch), 3)
+        self.assertEqual(len({item["url"] for item in batch}), 3)
+
     def test_registry_backlog_excludes_sources_missing_from_latest_inventory(self):
         import sys
         sys.path.insert(0, str(ROOT / "scripts"))
