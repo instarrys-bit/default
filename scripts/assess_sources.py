@@ -581,7 +581,7 @@ def rotate_assessment_urls_for_task(
             prior.get("parser_candidate") in supported
             and prior.get("policy_candidate") in {"DIRECT", "PROXY", "REJECT"}
             and prior.get("policy_evidence") in strong_evidence
-            and not prior.get("archived", False)
+            and not item.get("archived", False)
             and has_valid_domain_fingerprints(prior)
             and sum(int(prior.get(key, 0) or 0) for key in (
                 "exact_domain_count", "suffix_domain_count",
