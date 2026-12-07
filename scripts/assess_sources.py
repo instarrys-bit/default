@@ -558,13 +558,49 @@ def rotate_assessment_urls_for_task(
         start = int.from_bytes(seed[:8], "big") % len(ordered)
     rotated = ordered[start:] + ordered[:start]
     previous = previous_by_url or {}
-    stale = [item for item in rotated if item.get("url") in previous and _needs_parser_reassessment(previous[item["url"]], item)]
+    supported = {"domain-only", "adblock-domain-rules", "shadowrocket-domain-rules", "quantumult-domain-rules"}
+    strong_evidence = {"explicit_third_field", "README_RULE-SET_reference", "README_policy_reference"}
+    stability_statuses = {
+        "baseline_initialized", "domain_set_changed",
+        "content_changed_no_domain_change", "policy_metadata_changed",
+        "domain_set_changed_and_policy_changed",
+        "content_changed_no_domain_change_and_policy_changed",
+    }
+    # Task-mode batches previously prioritized parser-version retries but not
+    # second-observation checks. With a large discovery inventory, fresh URLs
+    # filled every batch and stable candidates waited for a complete cursor
+    # cycle. Recheck eligible first observations before spending the batch on
+    # more fresh URLs; never advance the discovery cursor for these rechecks.
+    stability_rechecks = []
+    parser_rechecks = []
+    for item in rotated:
+        prior = previous.get(item.get("url"))
+        if not isinstance(prior, dict) or prior.get("error"):
+            continue
+        if (
+            prior.get("parser_candidate") in supported
+            and prior.get("policy_candidate") in {"DIRECT", "PROXY", "REJECT"}
+            and prior.get("policy_evidence") in strong_evidence
+            and not prior.get("archived", False)
+            and has_valid_domain_fingerprints(prior)
+            and sum(int(prior.get(key, 0) or 0) for key in (
+                "exact_domain_count", "suffix_domain_count",
+                "adblock_domain_count", "domain_only_count",
+            )) >= 100
+            and (prior.get("drift") or {}).get("status") in stability_statuses
+        ):
+            stability_rechecks.append(item)
+        elif _needs_parser_reassessment(prior, item):
+            parser_rechecks.append(item)
+
     fresh = [
         item for item in rotated
         if item.get("url") not in previous
         or (isinstance(previous.get(item.get("url")), dict) and previous[item.get("url")].get("error"))
     ]
-    selected = _select_diverse_items(stale, min(limit, max(1, limit // 4))) if stale else []
+    pending = stability_rechecks + parser_rechecks
+    pending_limit = min(limit, (limit * 3 + 4) // 5) if pending else 0
+    selected = _select_diverse_items(pending, pending_limit) if pending_limit else []
     selected_urls = {item.get("url") for item in selected}
     selected.extend(_select_diverse_items([item for item in fresh if item.get("url") not in selected_urls], limit - len(selected)))
     if len(selected) < limit:
