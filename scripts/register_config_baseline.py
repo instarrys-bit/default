@@ -97,7 +97,7 @@ def build_release_pin_updates(root: Path, config_path: str, config_sha: str) -> 
     sync = execution_policy.setdefault("watchdog_baseline_metadata_sync", {})
     sync.update({
         "writer": WRITER,
-        "trigger": ["push", "schedule"],
+        "trigger": ["push", "schedule", "workflow_run (Auto Sync completion on main)"],
         "authorization": (
             "The user explicitly authorizes automatic updates to the approved modules/uu.conf Blob SHA, "
             "formal baseline SHA and derived Release SHA metadata. File Management may do so only after "
@@ -135,7 +135,7 @@ def build_release_pin_updates(root: Path, config_path: str, config_sha: str) -> 
             "content changes or any production/ruleset writer."
         ),
         "fence": (
-            "Dedicated main push/schedule job; full-history owner-attribution check; clean-main compare; "
+            "Dedicated main push/schedule or Auto Sync-completion job; full-history owner-attribution check; clean-main compare; "
             "exact four-path staging allowlist; config Blob SHA checked before/after; non-force push."
         ),
         "never_write": [CONFIG_PATH],
@@ -288,8 +288,8 @@ def main() -> int:
         }, ensure_ascii=False, sort_keys=True))
         return 0
 
-    if os.environ.get("GITHUB_EVENT_NAME") not in {"push", "schedule"} or os.environ.get("GITHUB_REF") != "refs/heads/main":
-        raise ValueError("--apply is restricted to the Storage Management main push/schedule job")
+    if os.environ.get("GITHUB_EVENT_NAME") not in {"push", "schedule", "workflow_run"} or os.environ.get("GITHUB_REF") != "refs/heads/main":
+        raise ValueError("--apply is restricted to the Storage Management main push/schedule or Auto Sync-completion job")
     if not owner or not os.environ.get("GITHUB_REPOSITORY"):
         raise ValueError("repository owner context is required for metadata registration")
     if run(["git", "status", "--porcelain"]):
