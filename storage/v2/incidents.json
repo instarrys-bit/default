@@ -5755,6 +5755,22 @@
       "source_sha": "88cbb0159db52a88e032a2205104e8ec1e0dd679",
       "summary": "The deterministic pipeline ended with audit=failure and publish=skipped.",
       "workflow": "auto_sync"
+    },
+    {
+      "before_run_id": "48017335941",
+      "classifications": [
+        "PIPELINE_FAILURE"
+      ],
+      "event_id": "auto-sync-recovery-48017335941",
+      "operation": "resolve",
+      "resolved_incident_ids": [
+        "f69f5cbd08ae381784eb-48005758350",
+        "f0347f8ebcc00bfc3008-48007649512",
+        "82e143bdf62dfdc85d50-48011006450",
+        "92e00c1c187febba49e1-48014782986"
+      ],
+      "verification_url": "https://github.com/instarrys-bit/default/actions/runs/48017335941",
+      "workflow": "auto_sync"
     }
   ],
   "incidents": [
@@ -17542,12 +17558,14 @@
       "workflow": "auto_sync"
     },
     {
-      "body": "The deterministic pipeline ended with audit=failure and publish=skipped.\n\n<!-- shadowrocket-incident-state:v1\n{\"classification\": \"PIPELINE_FAILURE\", \"history\": [\"DETECTED\", \"DIAGNOSING\", \"MANUAL_INTERVENTION\"], \"incident_id\": \"f69f5cbd08ae381784eb\", \"processed_events\": [\"auto-sync-failure-48005758350\"], \"revision\": 2, \"schema_version\": 1, \"source_sha\": \"74141fcf9a0a8b8a3cad4f9cd471cfa8a834cc96\", \"state\": \"MANUAL_INTERVENTION\", \"verification\": null, \"workflow\": \"auto_sync\"}\n-->\n",
+      "body": "The deterministic pipeline ended with audit=failure and publish=skipped.\n\n<!-- shadowrocket-incident-state:v1\n{\"classification\": \"PIPELINE_FAILURE\", \"history\": [\"DETECTED\", \"DIAGNOSING\", \"MANUAL_INTERVENTION\", \"VERIFYING\", \"RECOVERED\"], \"incident_id\": \"f69f5cbd08ae381784eb\", \"processed_events\": [\"auto-sync-failure-48005758350\", \"auto-sync-recovery-48017335941:verify:f69f5cbd08ae381784eb-48005758350\", \"auto-sync-recovery-48017335941:recovered:f69f5cbd08ae381784eb-48005758350\"], \"revision\": 4, \"schema_version\": 1, \"source_sha\": \"74141fcf9a0a8b8a3cad4f9cd471cfa8a834cc96\", \"state\": \"RECOVERED\", \"verification\": {\"event_id\": \"auto-sync-recovery-48017335941:recovered:f69f5cbd08ae381784eb-48005758350\", \"url\": \"https://github.com/instarrys-bit/default/actions/runs/48017335941\"}, \"workflow\": \"auto_sync\"}\n-->\n",
       "classification": "PIPELINE_FAILURE",
       "created_at": "auto-sync-failure-48005758350",
       "diagnosis": null,
       "events": [
-        "auto-sync-failure-48005758350"
+        "auto-sync-failure-48005758350",
+        "auto-sync-recovery-48017335941:verify:f69f5cbd08ae381784eb-48005758350",
+        "auto-sync-recovery-48017335941:recovered:f69f5cbd08ae381784eb-48005758350"
       ],
       "identity_key": "f69f5cbd08ae381784eb",
       "incident_id": "f69f5cbd08ae381784eb-48005758350",
@@ -17556,35 +17574,45 @@
         "history": [
           "DETECTED",
           "DIAGNOSING",
-          "MANUAL_INTERVENTION"
+          "MANUAL_INTERVENTION",
+          "VERIFYING",
+          "RECOVERED"
         ],
         "incident_id": "f69f5cbd08ae381784eb",
         "processed_events": [
-          "auto-sync-failure-48005758350"
+          "auto-sync-failure-48005758350",
+          "auto-sync-recovery-48017335941:verify:f69f5cbd08ae381784eb-48005758350",
+          "auto-sync-recovery-48017335941:recovered:f69f5cbd08ae381784eb-48005758350"
         ],
-        "revision": 2,
+        "revision": 4,
         "schema_version": 1,
         "source_sha": "74141fcf9a0a8b8a3cad4f9cd471cfa8a834cc96",
-        "state": "MANUAL_INTERVENTION",
-        "verification": null,
+        "state": "RECOVERED",
+        "verification": {
+          "event_id": "auto-sync-recovery-48017335941:recovered:f69f5cbd08ae381784eb-48005758350",
+          "url": "https://github.com/instarrys-bit/default/actions/runs/48017335941"
+        },
         "workflow": "auto_sync"
       },
       "legacy_sources": [],
-      "lifecycle_status": "MANUAL_INTERVENTION",
+      "lifecycle_status": "RECOVERED",
       "run_id": "48005758350",
       "run_url": "https://github.com/instarrys-bit/default/actions/runs/48005758350",
       "source_sha": "74141fcf9a0a8b8a3cad4f9cd471cfa8a834cc96",
       "summary": "The deterministic pipeline ended with audit=failure and publish=skipped.",
-      "updated_at": "auto-sync-failure-48005758350",
+      "updated_at": "auto-sync-recovery-48017335941",
+      "verification_url": "https://github.com/instarrys-bit/default/actions/runs/48017335941",
       "workflow": "auto_sync"
     },
     {
-      "body": "The deterministic pipeline ended with audit=success and publish=failure.\n\n<!-- shadowrocket-incident-state:v1\n{\"classification\": \"PIPELINE_FAILURE\", \"history\": [\"DETECTED\", \"DIAGNOSING\", \"MANUAL_INTERVENTION\"], \"incident_id\": \"f0347f8ebcc00bfc3008\", \"processed_events\": [\"auto-sync-failure-48007649512\"], \"revision\": 2, \"schema_version\": 1, \"source_sha\": \"4dd0b80703bedc67b8b175e22ce921fffb1994fb\", \"state\": \"MANUAL_INTERVENTION\", \"verification\": null, \"workflow\": \"auto_sync\"}\n-->\n",
+      "body": "The deterministic pipeline ended with audit=success and publish=failure.\n\n<!-- shadowrocket-incident-state:v1\n{\"classification\": \"PIPELINE_FAILURE\", \"history\": [\"DETECTED\", \"DIAGNOSING\", \"MANUAL_INTERVENTION\", \"VERIFYING\", \"RECOVERED\"], \"incident_id\": \"f0347f8ebcc00bfc3008\", \"processed_events\": [\"auto-sync-failure-48007649512\", \"auto-sync-recovery-48017335941:verify:f0347f8ebcc00bfc3008-48007649512\", \"auto-sync-recovery-48017335941:recovered:f0347f8ebcc00bfc3008-48007649512\"], \"revision\": 4, \"schema_version\": 1, \"source_sha\": \"4dd0b80703bedc67b8b175e22ce921fffb1994fb\", \"state\": \"RECOVERED\", \"verification\": {\"event_id\": \"auto-sync-recovery-48017335941:recovered:f0347f8ebcc00bfc3008-48007649512\", \"url\": \"https://github.com/instarrys-bit/default/actions/runs/48017335941\"}, \"workflow\": \"auto_sync\"}\n-->\n",
       "classification": "PIPELINE_FAILURE",
       "created_at": "auto-sync-failure-48007649512",
       "diagnosis": null,
       "events": [
-        "auto-sync-failure-48007649512"
+        "auto-sync-failure-48007649512",
+        "auto-sync-recovery-48017335941:verify:f0347f8ebcc00bfc3008-48007649512",
+        "auto-sync-recovery-48017335941:recovered:f0347f8ebcc00bfc3008-48007649512"
       ],
       "identity_key": "f0347f8ebcc00bfc3008",
       "incident_id": "f0347f8ebcc00bfc3008-48007649512",
@@ -17593,35 +17621,45 @@
         "history": [
           "DETECTED",
           "DIAGNOSING",
-          "MANUAL_INTERVENTION"
+          "MANUAL_INTERVENTION",
+          "VERIFYING",
+          "RECOVERED"
         ],
         "incident_id": "f0347f8ebcc00bfc3008",
         "processed_events": [
-          "auto-sync-failure-48007649512"
+          "auto-sync-failure-48007649512",
+          "auto-sync-recovery-48017335941:verify:f0347f8ebcc00bfc3008-48007649512",
+          "auto-sync-recovery-48017335941:recovered:f0347f8ebcc00bfc3008-48007649512"
         ],
-        "revision": 2,
+        "revision": 4,
         "schema_version": 1,
         "source_sha": "4dd0b80703bedc67b8b175e22ce921fffb1994fb",
-        "state": "MANUAL_INTERVENTION",
-        "verification": null,
+        "state": "RECOVERED",
+        "verification": {
+          "event_id": "auto-sync-recovery-48017335941:recovered:f0347f8ebcc00bfc3008-48007649512",
+          "url": "https://github.com/instarrys-bit/default/actions/runs/48017335941"
+        },
         "workflow": "auto_sync"
       },
       "legacy_sources": [],
-      "lifecycle_status": "MANUAL_INTERVENTION",
+      "lifecycle_status": "RECOVERED",
       "run_id": "48007649512",
       "run_url": "https://github.com/instarrys-bit/default/actions/runs/48007649512",
       "source_sha": "4dd0b80703bedc67b8b175e22ce921fffb1994fb",
       "summary": "The deterministic pipeline ended with audit=success and publish=failure.",
-      "updated_at": "auto-sync-failure-48007649512",
+      "updated_at": "auto-sync-recovery-48017335941",
+      "verification_url": "https://github.com/instarrys-bit/default/actions/runs/48017335941",
       "workflow": "auto_sync"
     },
     {
-      "body": "The deterministic pipeline ended with audit=success and publish=failure.\n\n<!-- shadowrocket-incident-state:v1\n{\"classification\": \"PIPELINE_FAILURE\", \"history\": [\"DETECTED\", \"DIAGNOSING\", \"MANUAL_INTERVENTION\"], \"incident_id\": \"82e143bdf62dfdc85d50\", \"processed_events\": [\"auto-sync-failure-48011006450\"], \"revision\": 2, \"schema_version\": 1, \"source_sha\": \"90726cb8e4df79946a86b81f2c76952f2acef36e\", \"state\": \"MANUAL_INTERVENTION\", \"verification\": null, \"workflow\": \"auto_sync\"}\n-->\n",
+      "body": "The deterministic pipeline ended with audit=success and publish=failure.\n\n<!-- shadowrocket-incident-state:v1\n{\"classification\": \"PIPELINE_FAILURE\", \"history\": [\"DETECTED\", \"DIAGNOSING\", \"MANUAL_INTERVENTION\", \"VERIFYING\", \"RECOVERED\"], \"incident_id\": \"82e143bdf62dfdc85d50\", \"processed_events\": [\"auto-sync-failure-48011006450\", \"auto-sync-recovery-48017335941:verify:82e143bdf62dfdc85d50-48011006450\", \"auto-sync-recovery-48017335941:recovered:82e143bdf62dfdc85d50-48011006450\"], \"revision\": 4, \"schema_version\": 1, \"source_sha\": \"90726cb8e4df79946a86b81f2c76952f2acef36e\", \"state\": \"RECOVERED\", \"verification\": {\"event_id\": \"auto-sync-recovery-48017335941:recovered:82e143bdf62dfdc85d50-48011006450\", \"url\": \"https://github.com/instarrys-bit/default/actions/runs/48017335941\"}, \"workflow\": \"auto_sync\"}\n-->\n",
       "classification": "PIPELINE_FAILURE",
       "created_at": "auto-sync-failure-48011006450",
       "diagnosis": null,
       "events": [
-        "auto-sync-failure-48011006450"
+        "auto-sync-failure-48011006450",
+        "auto-sync-recovery-48017335941:verify:82e143bdf62dfdc85d50-48011006450",
+        "auto-sync-recovery-48017335941:recovered:82e143bdf62dfdc85d50-48011006450"
       ],
       "identity_key": "82e143bdf62dfdc85d50",
       "incident_id": "82e143bdf62dfdc85d50-48011006450",
@@ -17630,35 +17668,45 @@
         "history": [
           "DETECTED",
           "DIAGNOSING",
-          "MANUAL_INTERVENTION"
+          "MANUAL_INTERVENTION",
+          "VERIFYING",
+          "RECOVERED"
         ],
         "incident_id": "82e143bdf62dfdc85d50",
         "processed_events": [
-          "auto-sync-failure-48011006450"
+          "auto-sync-failure-48011006450",
+          "auto-sync-recovery-48017335941:verify:82e143bdf62dfdc85d50-48011006450",
+          "auto-sync-recovery-48017335941:recovered:82e143bdf62dfdc85d50-48011006450"
         ],
-        "revision": 2,
+        "revision": 4,
         "schema_version": 1,
         "source_sha": "90726cb8e4df79946a86b81f2c76952f2acef36e",
-        "state": "MANUAL_INTERVENTION",
-        "verification": null,
+        "state": "RECOVERED",
+        "verification": {
+          "event_id": "auto-sync-recovery-48017335941:recovered:82e143bdf62dfdc85d50-48011006450",
+          "url": "https://github.com/instarrys-bit/default/actions/runs/48017335941"
+        },
         "workflow": "auto_sync"
       },
       "legacy_sources": [],
-      "lifecycle_status": "MANUAL_INTERVENTION",
+      "lifecycle_status": "RECOVERED",
       "run_id": "48011006450",
       "run_url": "https://github.com/instarrys-bit/default/actions/runs/48011006450",
       "source_sha": "90726cb8e4df79946a86b81f2c76952f2acef36e",
       "summary": "The deterministic pipeline ended with audit=success and publish=failure.",
-      "updated_at": "auto-sync-failure-48011006450",
+      "updated_at": "auto-sync-recovery-48017335941",
+      "verification_url": "https://github.com/instarrys-bit/default/actions/runs/48017335941",
       "workflow": "auto_sync"
     },
     {
-      "body": "The deterministic pipeline ended with audit=failure and publish=skipped.\n\n<!-- shadowrocket-incident-state:v1\n{\"classification\": \"PIPELINE_FAILURE\", \"history\": [\"DETECTED\", \"DIAGNOSING\", \"MANUAL_INTERVENTION\"], \"incident_id\": \"92e00c1c187febba49e1\", \"processed_events\": [\"auto-sync-failure-48014782986\"], \"revision\": 2, \"schema_version\": 1, \"source_sha\": \"88cbb0159db52a88e032a2205104e8ec1e0dd679\", \"state\": \"MANUAL_INTERVENTION\", \"verification\": null, \"workflow\": \"auto_sync\"}\n-->\n",
+      "body": "The deterministic pipeline ended with audit=failure and publish=skipped.\n\n<!-- shadowrocket-incident-state:v1\n{\"classification\": \"PIPELINE_FAILURE\", \"history\": [\"DETECTED\", \"DIAGNOSING\", \"MANUAL_INTERVENTION\", \"VERIFYING\", \"RECOVERED\"], \"incident_id\": \"92e00c1c187febba49e1\", \"processed_events\": [\"auto-sync-failure-48014782986\", \"auto-sync-recovery-48017335941:verify:92e00c1c187febba49e1-48014782986\", \"auto-sync-recovery-48017335941:recovered:92e00c1c187febba49e1-48014782986\"], \"revision\": 4, \"schema_version\": 1, \"source_sha\": \"88cbb0159db52a88e032a2205104e8ec1e0dd679\", \"state\": \"RECOVERED\", \"verification\": {\"event_id\": \"auto-sync-recovery-48017335941:recovered:92e00c1c187febba49e1-48014782986\", \"url\": \"https://github.com/instarrys-bit/default/actions/runs/48017335941\"}, \"workflow\": \"auto_sync\"}\n-->\n",
       "classification": "PIPELINE_FAILURE",
       "created_at": "auto-sync-failure-48014782986",
       "diagnosis": null,
       "events": [
-        "auto-sync-failure-48014782986"
+        "auto-sync-failure-48014782986",
+        "auto-sync-recovery-48017335941:verify:92e00c1c187febba49e1-48014782986",
+        "auto-sync-recovery-48017335941:recovered:92e00c1c187febba49e1-48014782986"
       ],
       "identity_key": "92e00c1c187febba49e1",
       "incident_id": "92e00c1c187febba49e1-48014782986",
@@ -17667,26 +17715,34 @@
         "history": [
           "DETECTED",
           "DIAGNOSING",
-          "MANUAL_INTERVENTION"
+          "MANUAL_INTERVENTION",
+          "VERIFYING",
+          "RECOVERED"
         ],
         "incident_id": "92e00c1c187febba49e1",
         "processed_events": [
-          "auto-sync-failure-48014782986"
+          "auto-sync-failure-48014782986",
+          "auto-sync-recovery-48017335941:verify:92e00c1c187febba49e1-48014782986",
+          "auto-sync-recovery-48017335941:recovered:92e00c1c187febba49e1-48014782986"
         ],
-        "revision": 2,
+        "revision": 4,
         "schema_version": 1,
         "source_sha": "88cbb0159db52a88e032a2205104e8ec1e0dd679",
-        "state": "MANUAL_INTERVENTION",
-        "verification": null,
+        "state": "RECOVERED",
+        "verification": {
+          "event_id": "auto-sync-recovery-48017335941:recovered:92e00c1c187febba49e1-48014782986",
+          "url": "https://github.com/instarrys-bit/default/actions/runs/48017335941"
+        },
         "workflow": "auto_sync"
       },
       "legacy_sources": [],
-      "lifecycle_status": "MANUAL_INTERVENTION",
+      "lifecycle_status": "RECOVERED",
       "run_id": "48014782986",
       "run_url": "https://github.com/instarrys-bit/default/actions/runs/48014782986",
       "source_sha": "88cbb0159db52a88e032a2205104e8ec1e0dd679",
       "summary": "The deterministic pipeline ended with audit=failure and publish=skipped.",
-      "updated_at": "auto-sync-failure-48014782986",
+      "updated_at": "auto-sync-recovery-48017335941",
+      "verification_url": "https://github.com/instarrys-bit/default/actions/runs/48017335941",
       "workflow": "auto_sync"
     }
   ],
@@ -17696,6 +17752,6 @@
     "records_imported": 85,
     "source": "GitHub Issues"
   },
-  "revision": 502,
+  "revision": 503,
   "schema_version": 1
 }
