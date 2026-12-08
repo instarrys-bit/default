@@ -205,12 +205,12 @@ jobs:
         run: python3 scripts/validate_program_registry.py
       - name: Validate automation write boundaries
         run: python3 scripts/validate_automation_write_boundary.py
-      - name: Verify separate human-reviewed config baseline metadata PR
+      - name: Verify owner-authenticated automatic config baseline metadata transition
         if: ${{ github.event_name == 'pull_request' }}
         env:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
           GH_TOKEN: ${{ github.token }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}

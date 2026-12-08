@@ -13,6 +13,13 @@ class AutomationWriteBoundaryTests(unittest.TestCase):
     def test_current_repository_write_boundary_is_valid(self):
         self.assertEqual(validate_write_boundary(ROOT), [])
 
+    def test_storage_management_declares_automatic_metadata_writer_without_review_gate(self):
+        import json
+        policy = json.loads((ROOT / "sources/policy.json").read_text(encoding="utf-8"))
+        metadata = policy["managed_config_guard"]["baseline_metadata_policy"]
+        self.assertFalse(metadata["reviewed_pr_required"])
+        self.assertTrue(metadata["automatic_registration_enabled"])
+
     def test_storage_management_declares_the_guarded_metadata_writer(self):
         content = (ROOT / ".github/workflows/storage-management.yml").read_text(encoding="utf-8")
         self.assertIn("reconcile-config-baseline:", content)

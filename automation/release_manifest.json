@@ -263,7 +263,7 @@
         "schedule",
         "workflow_run (Auto Sync completion on main)"
       ],
-      "authorization": "The user explicitly authorizes automatic updates to the approved modules/uu.conf Blob SHA, formal baseline SHA and derived Release SHA metadata. File Management may do so only after GitHub verifies every intervening uu.conf-changing commit since the prior approved anchor is authored by the repository owner. Only the four metadata paths in write_allowlist may be written. modules/uu.conf bytes are never writable.",
+      "authorization": "The user explicitly authorizes unattended updates to the approved modules/uu.conf Blob SHA, formal baseline SHA and derived Release SHA metadata. Storage Management verifies every intervening uu.conf-changing commit is authored or committed by the repository owner, then publishes only the exact four metadata paths. No human approval or metadata PR is required. modules/uu.conf bytes are never writable.",
       "write_allowlist": [
         "sources/policy.json",
         "automation/release_manifest.json",
@@ -271,7 +271,9 @@
         "automation/resource_write_sets.json"
       ],
       "protected_config": "modules/uu.conf is byte-for-byte read-only to automation.",
-      "stale_main_guard": "Require a clean checkout at current origin/main; verify the config blob before and after; stage only the exact metadata allowlist; publish with a non-force fast-forward push."
+      "stale_main_guard": "Require a clean checkout at current origin/main; verify the config blob before and after; stage only the exact metadata allowlist; publish with a non-force fast-forward push.",
+      "approval_mode": "automatic_after_owner_authored_history_verification",
+      "manual_approval_required": false
     },
     "independent_python_dispatch": "disabled",
     "source_discovery_mode": "monolithic_fallback",

@@ -2404,7 +2404,7 @@
     "release_id": "shadowrocket-automation-four-workflow-monolithic-2026.11.22.1",
     "execution_adapters_blob_sha": "ae7cc180413e20840c383c555b0a5326ce4b7818",
     "program_registry_blob_sha": "e7ad0cb8a5af1ca3ae2abfa88aaeb51889b3050e",
-    "note": "Historical V1 contract details are retained for traceability only and are not an activation authority. Counts and registered program paths are reconciled to the current 74-entry registry (70 Python components and four workflows). Current runtime topology is monolithic fallback; independent Python dispatch remains disabled. Baseline registration is runner-local proposal-only and metadata changes require a separate reviewed pull request.",
+    "note": "Historical V1 contract details are retained for traceability only and are not an activation authority. Counts and registered program paths are reconciled to the current 74-entry registry (70 Python components and four workflows). Current runtime topology is monolithic fallback; independent Python dispatch remains disabled. Baseline registration is an active Storage Management metadata-only writer: it automatically follows owner-authored uu.conf SHA changes without human approval and never writes config bytes.",
     "release_manifest_blob_sha": "1c206ebb95a8ce15074139e5adca0450183d6101"
   }
 }

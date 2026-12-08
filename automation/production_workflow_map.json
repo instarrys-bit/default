@@ -347,7 +347,7 @@
     "Assessment history, runtime and report are runner-local immutable artifacts. script_register_discovered_sources merges only verified assessment results into rulesets/source_candidate_registry.json under the enclosing production-pipeline lease; no per-URL automation/task_queue.json checkpoint is active.",
     "The registry manifest preserves the assessment cursor and per-source fingerprints. Watchdog continues bounded assessment batches until the active discovered-source backlog clears; a missing cursor resumes at its stable lexical successor rather than restarting the inventory.",
     "New REJECT rules publish automatically only after deterministic first-stage approval, stricter deterministic secondary screening, config-conflict checks, and capacity checks; no manual approval is required. The production publisher stages and publishes only rulesets/**. Watchdog/Storage Management queue and incident control-plane writes are separately fenced and do not expand the production publisher allowlist.",
-    "No automated config-baseline metadata writer exists in this proposal-only branch. Baseline observation produces a runner-local proposal; approved uu.conf Blob SHA and Release pin changes require a separate reviewed PR. modules/uu.conf remains byte-for-byte read-only to automation.",
+    "Storage Management automatically observes uu.conf Blob SHA changes on main pushes, scheduled reconciliation and Auto Sync completion; after verifying the complete owner-authored config history, it updates only the four approved metadata paths. No human approval or metadata PR is required. modules/uu.conf remains byte-for-byte read-only to automation.",
     "Other non-dispatchable Python capabilities remain default-deny until their complete transitive side-effect and resource contracts are reviewed."
   ],
   "decomposition_constraints": [
@@ -362,7 +362,7 @@
     "release_manifest_blob_sha": "6d43319d5fc478db98d76adc4f1d2bc3f5066e87",
     "program_registry_blob_sha": "e7ad0cb8a5af1ca3ae2abfa88aaeb51889b3050e",
     "execution_adapters_blob_sha": "ae7cc180413e20840c383c555b0a5326ce4b7818",
-    "note": "Descriptive only; no additional write/dispatch authorization. Production publication is rulesets/** only. modules/uu.conf remains byte-for-byte read-only. Config baseline content remains read-only to automation. Storage Management may update only approved Blob SHA, approved baseline SHA and derived Release SHA metadata after owner-attributed history verification; manual metadata PRs require human review.",
+    "note": "Descriptive only; no additional write/dispatch authorization. Production publication is rulesets/** only. modules/uu.conf remains byte-for-byte read-only. Storage Management automatically updates only approved Blob SHA, approved baseline SHA and derived Release SHA metadata after owner-authored history verification; no human approval is required. The four-path metadata allowlist and clean-main, before/after config hash, exact staging and non-force push guards remain mandatory.",
     "registry_blob_sha": "f10eb04382073718b0a93df8d96bdc4a441b80a6",
     "storage_management_workflow_blob_sha": "9c9513d93dd62913906389e3c7da0ec79ba7c644"
   },

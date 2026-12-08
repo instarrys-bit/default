@@ -87,8 +87,8 @@ def validate_write_boundary(root: Path = ROOT) -> list[str]:
             errors.append(f"baseline metadata policy must explicitly authorize {key}")
     if metadata_policy.get("owner_authored_config_history_required") is not True:
         errors.append("automatic baseline metadata sync must verify all intervening owner-authored config commits")
-    if metadata_policy.get("reviewed_pr_required") is not True:
-        errors.append("manual baseline metadata PRs must still require human review")
+    if metadata_policy.get("reviewed_pr_required") is not False or metadata_policy.get("automatic_registration_enabled") is not True:
+        errors.append("baseline SHA metadata must be registered automatically without a human-approval gate")
     if set(metadata_policy.get("metadata_write_allowlist", [])) != BASELINE_ALLOWLIST:
         errors.append("policy baseline metadata allowlist is not the exact four-path set")
     if metadata_policy.get("registration_must_not_write_config_content") is not True:
@@ -99,7 +99,9 @@ def validate_write_boundary(root: Path = ROOT) -> list[str]:
         errors.append("release manifest must pin the same read-only approved uu.conf baseline")
     release_sync = release.get("execution_policy", {}).get("watchdog_baseline_metadata_sync", {})
     if (release_sync.get("writer") != BASELINE_WRITER
-            or release_sync.get("trigger") != ["push", "schedule"]
+            or release_sync.get("trigger") != ["push", "schedule", "workflow_run (Auto Sync completion on main)"]
+            or release_sync.get("approval_mode") != "automatic_after_owner_authored_history_verification"
+            or release_sync.get("manual_approval_required") is not False
             or set(release_sync.get("write_allowlist", [])) != BASELINE_ALLOWLIST
             or release_sync.get("protected_config") != "modules/uu.conf is byte-for-byte read-only to automation."):
         errors.append("release manifest metadata-only writer contract is invalid")

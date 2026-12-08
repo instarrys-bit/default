@@ -18,11 +18,13 @@
           "automation/production_workflow_map.json",
           "automation/resource_write_sets.json"
         ],
-        "authorization": "User-authorized metadata-only registration by Storage Management after verifying all intervening modules/uu.conf commits are repository-owner-authored. This permission does not authorize config content changes or any production/ruleset writer.",
+        "authorization": "User-authorized unattended metadata-only registration by Storage Management after verifying all intervening modules/uu.conf commits are authored or committed by the repository owner. No human approval or metadata PR is required. This permission does not authorize config content changes or any production/ruleset writer.",
         "fence": "Dedicated main push/schedule or Auto Sync-completion job; full-history owner-attribution check; clean-main compare; exact four-path staging allowlist; config Blob SHA checked before/after; non-force push.",
         "never_write": [
           "modules/uu.conf"
-        ]
+        ],
+        "manual_approval_required": false,
+        "approval_mode": "automatic_after_owner_authored_history_verification"
       },
       "owner_may_edit_content": true,
       "user_authorized_ai_may_edit_content": true,
