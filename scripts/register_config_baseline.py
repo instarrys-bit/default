@@ -162,7 +162,7 @@ def write_baseline_proposal(proposal: dict) -> Path:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--apply", action="store_true", help="apply the exact metadata-only allowlist; Storage Management only")
+    parser.add_argument("--apply", action="store_true", help="apply the exact metadata-only allowlist from the Storage Management main push/schedule job")
     args = parser.parse_args()
 
     policy = json.loads(POLICY.read_text(encoding="utf-8"))
