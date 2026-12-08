@@ -1,7 +1,7 @@
 #!name=AdBlock
-#!desc=基于真实代理日志审计定制：集成 YouTube iOS v21+ Protobuf 二进制去广告引擎 (含 get_watch/Shorts/信息流/贴片) + X (Twitter) GraphQL 时间线去推广 + Instagram / Google 搜索去广告。已绑定您的 instarrys-bit/shadowrocket 仓库专属脚本地址。
+#!desc=YouTube iOS v21+ Protobuf 去广告与 Google 搜索广告清理。
 [Rule]
-# === 1. 强制阻断 YouTube / X / Instagram / Google 的 QUIC (UDP 443)，逼迫回退 HTTPS 以确保 MITM 100% 生效 ===
+# === 1. YouTube / Google QUIC 规则 ===
 AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN-SUFFIX,youtube.com),(PROTOCOL,UDP)),REJECT
@@ -10,28 +10,13 @@ AND,((DOMAIN-SUFFIX,ggpht.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN-SUFFIX,googleapis.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN-SUFFIX,google.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN-SUFFIX,gstatic.com),(PROTOCOL,UDP)),REJECT
-AND,((DOMAIN-SUFFIX,x.com),(PROTOCOL,UDP)),REJECT
-AND,((DOMAIN-SUFFIX,twitter.com),(PROTOCOL,UDP)),REJECT
-AND,((DOMAIN-SUFFIX,twimg.com),(PROTOCOL,UDP)),REJECT
-AND,((DOMAIN-SUFFIX,instagram.com),(PROTOCOL,UDP)),REJECT
-AND,((DOMAIN-SUFFIX,cdninstagram.com),(PROTOCOL,UDP)),REJECT
-# === 2. YouTube / Google / X / Instagram 专属广告与遥测域名级硬拦截 ===
+# === 2. YouTube / Google 广告与遥测域名拦截 ===
 DOMAIN-SUFFIX,doubleclick.net,REJECT
 DOMAIN-SUFFIX,googlesyndication.com,REJECT
 DOMAIN-SUFFIX,googleadservices.com,REJECT
 DOMAIN,adservice.google.com,REJECT
 DOMAIN-SUFFIX,ads.youtube.com,REJECT
 DOMAIN,ad.youtube.com,REJECT
-DOMAIN,ads-api.x.com,REJECT
-DOMAIN,ads-api.twitter.com,REJECT
-DOMAIN,ads.twitter.com,REJECT
-DOMAIN,analytics.twitter.com,REJECT
-DOMAIN,analytics.x.com,REJECT
-DOMAIN,scribe.twitter.com,REJECT
-DOMAIN,scribe.x.com,REJECT
-DOMAIN-SUFFIX,ads-twitter.com,REJECT
-DOMAIN-SUFFIX,impression.instagram.com,REJECT
-DOMAIN,graph.instagram.com.edgekey.net,REJECT
 DOMAIN,ogads-pa.clients6.google.com,REJECT
 DOMAIN,firebaselogging-pa.googleapis.com,REJECT
 DOMAIN-SUFFIX,app-measurement.com,REJECT
@@ -66,5 +51,5 @@ youtube.request.init = type=http-request,pattern=^https?:\/\/[\w-]+\.googlevideo
 # === 9. X (Twitter) / Instagram Web / Google JSON 响应体深度去广告引擎 (绑定您的 instarrys-bit/shadowrocket 仓库) ===
 Social_JSON_AdBlock = type=http-response,pattern=^https?:\/\/((api|www)\.(x|twitter)\.com\/(graphql\/.+|1\.1\/.+|2\/timeline\/.+)|www\.instagram\.com\/(api\/v1\/(feed|discover|clips|stories)\/.+|graphql\/query.*)|(www|m)\.google\.[a-z.]+\/search\?),requires-body=true,max-size=5242880,timeout=10,script-path=https://raw.githubusercontent.com/instarrys-bit/default/main/modules/adblock/Social_Adblock.js
 [MITM]
-# 排除 -redirector*.googlevideo.com 与 Instagram 原生 Pinning 域名 (i.instagram.com / i-fallback.instagram.com)，防止证书固定导致断流
-hostname = %APPEND% -redirector*.googlevideo.com, *.googlevideo.com, youtubei.googleapis.com, www.youtube.com, s.youtube.com, m.youtube.com, www.google.com, api.x.com, x.com, m.google.com, ogs.google.com, ads-api.x.com, ads-api.twitter.com, twitter.com, www.instagram.com
+# 排除 -redirector*.googlevideo.com，保留 YouTube / Google 所需 MITM 域名
+hostname = %APPEND% -redirector*.googlevideo.com, *.googlevideo.com, youtubei.googleapis.com, www.youtube.com, s.youtube.com, m.youtube.com, www.google.com, m.google.com, ogs.google.com
