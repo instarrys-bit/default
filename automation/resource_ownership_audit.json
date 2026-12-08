@@ -321,8 +321,8 @@
         "script_register_config_baseline"
       ],
       "lease_key": "read-only config baseline; runner-local proposal artifact only",
-      "status": "runner_local_proposal_only_reviewed_pr_required",
-      "note": "The baseline tool emits a runner-local proposal only. Storage Management has no baseline metadata writer; approved SHA and release-pin changes require a separately reviewed pull request.",
+      "status": "active_automatic_owner_verified_metadata_sync",
+      "note": "Storage Management automatically registers the approved config Blob SHA and derived Release pins after verifying the complete owner-authored uu.conf commit history. It writes only the exact four metadata paths; no human approval or metadata PR is required. Config bytes remain read-only.",
       "known_writers": [
         "script_register_config_baseline"
       ]

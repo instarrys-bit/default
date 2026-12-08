@@ -117,6 +117,9 @@ class ConfigBaselineMetadataTests(unittest.TestCase):
             self.assertEqual(release_doc["implementation_pins"]["config_baseline"]["git_blob_sha"], "c" * 40)
             sync = release_doc["execution_policy"]["watchdog_baseline_metadata_sync"]
             self.assertEqual(sync["writer"], baseline.WRITER)
+            self.assertEqual(sync["trigger"], ["push", "schedule", "workflow_run (Auto Sync completion on main)"])
+            self.assertEqual(sync["approval_mode"], "automatic_after_owner_authored_history_verification")
+            self.assertFalse(sync["manual_approval_required"])
             self.assertEqual(set(sync["write_allowlist"]), set(baseline.ALLOWLIST))
             self.assertEqual(json.loads(map_text)["review_context"]["release_manifest_blob_sha"], release_sha)
             sets = json.loads(sets_text)
@@ -214,6 +217,8 @@ class ConfigBaselineMetadataTests(unittest.TestCase):
             updated_policy = json.loads(policy_path.read_text(encoding="utf-8"))
             self.assertEqual(updated_policy["managed_config_guard"]["approved_git_blob_sha"], actual)
             self.assertTrue(updated_policy["managed_config_guard"]["baseline_metadata_policy"]["automation_may_update_approved_baseline_sha"])
+            self.assertFalse(updated_policy["managed_config_guard"]["baseline_metadata_policy"]["reviewed_pr_required"])
+            self.assertTrue(updated_policy["managed_config_guard"]["baseline_metadata_policy"]["automatic_registration_enabled"])
             self.assertFalse(updated_policy["managed_config_guard"]["content_protection"]["automation_may_modify_content"])
 
 

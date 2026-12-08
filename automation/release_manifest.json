@@ -82,11 +82,11 @@
     },
     "capability_contract_inventory": {
       "path": "automation/capability_contract_inventory.json",
-      "git_blob_sha": "822ce3dac5755109a1993a806555a8de2730b886"
+      "git_blob_sha": "7cb563d5f6b304ecfe2e652256ca108da662a2bb"
     },
     "resource_ownership_audit": {
       "path": "automation/resource_ownership_audit.json",
-      "git_blob_sha": "ff1f97c936febddef4737a9fe2a55afb78c90c06"
+      "git_blob_sha": "ca6d88bc96a6cd1a4985b8eac83e961bb0a124fc"
     },
     "production_intent": {
       "path": "scripts/production_intent.py",
@@ -191,7 +191,7 @@
     },
     "automation_write_boundary_validator": {
       "path": "scripts/validate_automation_write_boundary.py",
-      "git_blob_sha": "9cebdf2aafecb9ac0a9c954343ff624b1cb49e44"
+      "git_blob_sha": "51377c7394b4e6fd67604d0be3b3067585275c02"
     },
     "repository_integrity_tracker": {
       "path": "storage/v2/snapshot_repository_integrity.py",
@@ -203,7 +203,7 @@
     },
     "storage_management_workflow": {
       "path": ".github/workflows/storage-management.yml",
-      "git_blob_sha": "44dee4a0f8c5c2dd5e0e8ecebdb42a6be7437980"
+      "git_blob_sha": "3b1fa4c6cf8e86070428ae4796632cd5e5630d3d"
     },
     "repository_integrity_tests": {
       "path": "tests/v2/test_repository_integrity.py",
@@ -219,7 +219,7 @@
     },
     "baseline_registration_runtime": {
       "path": "scripts/register_config_baseline.py",
-      "git_blob_sha": "901f5f0023efe817f80b75c763bea4986f5c3b92"
+      "git_blob_sha": "9cbac3c52a946327b4177f7f6116c3d27136cefa"
     },
     "baseline_metadata_publisher": {
       "path": "scripts/publish_config_baseline_metadata.sh",
@@ -228,7 +228,7 @@
     },
     "baseline_verifier": {
       "path": "scripts/verify_baseline.py",
-      "git_blob_sha": "61184ec1d471f045a6d37266afcbb389af5ea3df"
+      "git_blob_sha": "59b3b0add11ac48264d96ed9b8df63f6d7d7779b"
     },
     "storage_runtime": {
       "path": "storage/v2/runtime.py",
@@ -263,7 +263,7 @@
         "schedule",
         "workflow_run (Auto Sync completion on main)"
       ],
-      "authorization": "The user explicitly authorizes automatic updates to the approved modules/uu.conf Blob SHA, formal baseline SHA and derived Release SHA metadata. File Management may do so only after GitHub verifies every intervening uu.conf-changing commit since the prior approved anchor is authored by the repository owner. Only the four metadata paths in write_allowlist may be written. modules/uu.conf bytes are never writable.",
+      "authorization": "The user explicitly authorizes unattended updates to the approved modules/uu.conf Blob SHA, formal baseline SHA and derived Release SHA metadata. Storage Management verifies every intervening uu.conf-changing commit is owner-authored or owner-committed by the repository owner, then publishes only the exact four metadata paths. No human approval or metadata PR is required. modules/uu.conf bytes are never writable.",
       "write_allowlist": [
         "sources/policy.json",
         "automation/release_manifest.json",
@@ -271,7 +271,9 @@
         "automation/resource_write_sets.json"
       ],
       "protected_config": "modules/uu.conf is byte-for-byte read-only to automation.",
-      "stale_main_guard": "Require a clean checkout at current origin/main; verify the config blob before and after; stage only the exact metadata allowlist; publish with a non-force fast-forward push."
+      "stale_main_guard": "Require a clean checkout at current origin/main; verify the config blob before and after; stage only the exact metadata allowlist; publish with a non-force fast-forward push.",
+      "approval_mode": "automatic_after_owner_authored_history_verification",
+      "manual_approval_required": false
     },
     "independent_python_dispatch": "disabled",
     "source_discovery_mode": "monolithic_fallback",

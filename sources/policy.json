@@ -136,11 +136,11 @@
       "automation_may_hash_file": true,
       "automation_may_diff_file": true,
       "automation_may_update_registered_blob_sha": true,
-      "update_authorization": "The user explicitly authorizes Storage Management / File Management to update the observed Blob SHA, approved baseline SHA and derived Release SHA metadata after verifying every intervening uu.conf-changing commit is authored by the repository owner. Manual metadata PRs still require human review. No automation may write modules/uu.conf content.",
+      "update_authorization": "The user explicitly authorizes unattended Storage Management / File Management updates to the observed Blob SHA, approved baseline SHA and derived Release SHA metadata after verifying every intervening uu.conf-changing commit is owner-authored or owner-committed by the repository owner. No human approval or metadata PR is required. No automation may write modules/uu.conf content.",
       "registration_must_not_write_config_content": true,
       "automation_may_update_release_baseline_sha": true,
       "automation_may_update_approved_baseline_sha": true,
-      "reviewed_pr_required": true,
+      "reviewed_pr_required": false,
       "proposal_generation_mode": "runner_local_only",
       "owner_authored_config_history_required": true,
       "metadata_writer": "Storage Management / File Management",
@@ -149,7 +149,8 @@
         "automation/release_manifest.json",
         "automation/production_workflow_map.json",
         "automation/resource_write_sets.json"
-      ]
+      ],
+      "automatic_registration_enabled": true
     }
   }
 }

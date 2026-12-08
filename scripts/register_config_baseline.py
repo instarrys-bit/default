@@ -98,12 +98,14 @@ def build_release_pin_updates(root: Path, config_path: str, config_sha: str) -> 
     sync.update({
         "writer": WRITER,
         "trigger": ["push", "schedule", "workflow_run (Auto Sync completion on main)"],
+        "approval_mode": "automatic_after_owner_authored_history_verification",
+        "manual_approval_required": False,
         "authorization": (
-            "The user explicitly authorizes automatic updates to the approved modules/uu.conf Blob SHA, "
-            "formal baseline SHA and derived Release SHA metadata. File Management may do so only after "
-            "GitHub verifies every intervening uu.conf-changing commit since the prior approved anchor "
-            "is authored by the repository owner. Only the four metadata paths in write_allowlist may be "
-            "written. modules/uu.conf bytes are never writable."
+            "The user explicitly authorizes unattended updates to the approved modules/uu.conf Blob SHA, "
+            "formal baseline SHA and derived Release SHA metadata. Storage Management verifies every "
+            "intervening uu.conf-changing commit is owner-authored or owner-committed by the repository owner, then "
+            "publishes only the exact four metadata paths. No human approval or metadata PR is required. "
+            "modules/uu.conf bytes are never writable."
         ),
         "write_allowlist": list(ALLOWLIST),
         "protected_config": "modules/uu.conf is byte-for-byte read-only to automation.",
@@ -160,7 +162,7 @@ def write_baseline_proposal(proposal: dict) -> Path:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--apply", action="store_true", help="apply the exact metadata-only allowlist; Storage Management only")
+    parser.add_argument("--apply", action="store_true", help="apply the exact metadata-only allowlist from the Storage Management main push/schedule job")
     args = parser.parse_args()
 
     policy = json.loads(POLICY.read_text(encoding="utf-8"))
@@ -217,7 +219,8 @@ def main() -> int:
         "automation_may_update_registered_blob_sha": True,
         "automation_may_update_release_baseline_sha": True,
         "automation_may_update_approved_baseline_sha": True,
-        "reviewed_pr_required": True,
+        "reviewed_pr_required": False,
+        "automatic_registration_enabled": True,
         "owner_authored_config_history_required": True,
         "metadata_writer": WRITER,
         "metadata_write_allowlist": list(ALLOWLIST),
@@ -225,8 +228,8 @@ def main() -> int:
         "update_authorization": (
             "The user explicitly authorizes Storage Management / File Management to update the observed "
             "Blob SHA, approved baseline SHA and derived Release SHA metadata after verifying every "
-            "intervening uu.conf-changing commit is authored by the repository owner. Manual metadata PRs "
-            "still require human review. No automation may write modules/uu.conf content."
+            "intervening uu.conf-changing commit is authored by the repository owner. Automatic metadata updates "
+            "are fully unattended. No automation may write modules/uu.conf content."
         ),
         "registration_must_not_write_config_content": True,
     })

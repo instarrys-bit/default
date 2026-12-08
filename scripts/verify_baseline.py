@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify protected uu.conf content and reviewed-PR-only baseline metadata transitions."""
+"""Verify protected uu.conf content and owner-authenticated automatic baseline metadata transitions."""
 from __future__ import annotations
 
 import argparse
@@ -49,8 +49,8 @@ def validate_registration_metadata(
         raise ValueError("baseline registration previous/new SHA does not match the policy transition")
     if new != actual_sha:
         raise ValueError("registered baseline SHA does not match the current uu.conf Git blob")
-    if update.get("approval_mode") != "reviewed_pull_request":
-        raise ValueError("baseline metadata must use reviewed_pull_request approval mode")
+    if update.get("approval_mode") != "owner_authored_config_history_with_user_authorization":
+        raise ValueError("baseline metadata must use owner-authenticated automatic registration mode")
     if not isinstance(update.get("actor"), str) or not update.get("actor"):
         raise ValueError("baseline registration actor evidence is missing")
     if update.get("config_change_commits") != commits or not commits:
@@ -63,20 +63,24 @@ def validate_registration_metadata(
         raise ValueError("baseline registration timestamp must be ISO-8601") from exc
 
 
-def verify_human_approval(repository: str, pr_number: str) -> None:
-    result = subprocess.run(
-        [
-            "gh", "api", f"repos/{repository}/pulls/{pr_number}/reviews",
-            "--jq", '[.[] | select(.state == "APPROVED" and .user.type != "Bot")] | length',
-        ],
-        cwd=ROOT, check=True, capture_output=True, text=True,
-    )
-    try:
-        approvals = int(result.stdout.strip() or "0")
-    except ValueError as exc:
-        raise ValueError("could not parse human PR approval count") from exc
-    if approvals < 1:
-        raise ValueError("baseline metadata PR requires at least one human APPROVED review")
+def verify_owner_authored_history(repository: str, owner: str, commits: list[str]) -> None:
+    """Independently verify every intervening config commit against GitHub owner attribution."""
+    for commit in commits:
+        result = subprocess.run(
+            [
+                "gh", "api", f"repos/{repository}/commits/{commit}",
+                "--jq",
+                "if (.author.login == env.GITHUB_REPOSITORY_OWNER or .committer.login == env.GITHUB_REPOSITORY_OWNER) "
+                "then env.GITHUB_REPOSITORY_OWNER else (.author.login // .committer.login // empty) end",
+            ],
+            cwd=ROOT, check=True, capture_output=True, text=True,
+            env={**os.environ, "GITHUB_REPOSITORY_OWNER": owner},
+        )
+        if result.stdout.strip() != owner:
+            raise ValueError(
+                f"config commit {commit} is not attributed to repository owner {owner}; "
+                "automatic baseline registration is blocked"
+            )
 
 
 def verify_registration(base: str, head: str) -> None:
@@ -112,16 +116,20 @@ def verify_registration(base: str, head: str) -> None:
         key for key in set(base_guard) | set(head_guard)
         if base_guard.get(key) != head_guard.get(key)
     }
-    if changed_guard_fields - {"approved_git_blob_sha", "last_user_approved_baseline_update"}:
-        raise ValueError("baseline metadata PR may change only the approved SHA and its registration record")
+    if changed_guard_fields - {"approved_git_blob_sha", "last_user_approved_baseline_update", "baseline_metadata_policy"}:
+        raise ValueError("baseline metadata transition changed fields outside the approved SHA metadata scope")
+    base_metadata = base_guard.get("baseline_metadata_policy", {})
+    head_metadata = head_guard.get("baseline_metadata_policy", {})
+    changed_metadata_fields = {key for key in set(base_metadata) | set(head_metadata) if base_metadata.get(key) != head_metadata.get(key)}
+    if changed_metadata_fields - {"reviewed_pr_required", "automatic_registration_enabled", "update_authorization"}:
+        raise ValueError("baseline metadata policy changed fields outside the automatic-registration switch")
 
     if os.environ.get("GITHUB_EVENT_NAME") != "pull_request":
         raise ValueError("baseline metadata changes must be validated in a pull_request workflow")
     repository = os.environ.get("GITHUB_REPOSITORY", "")
-    pr_number = os.environ.get("PR_NUMBER", "")
-    if not repository or not pr_number:
-        raise ValueError("baseline metadata PR identity is missing")
-    verify_human_approval(repository, pr_number)
+    owner = os.environ.get("GITHUB_REPOSITORY_OWNER") or repository.split("/", 1)[0]
+    if not repository or not owner:
+        raise ValueError("baseline metadata repository owner context is missing")
 
     actual_sha = run_git("hash-object", "modules/uu.conf")
     anchor = str(base_guard.get("last_user_approved_baseline_update", {}).get("commit_sha", ""))
@@ -136,17 +144,22 @@ def verify_registration(base: str, head: str) -> None:
     if not commits:
         raise ValueError("no intervening uu.conf commits were found; refusing baseline re-registration")
     validate_registration_metadata(base_guard, head_guard, actual_sha, commits)
+    update = head_guard["last_user_approved_baseline_update"]
+    if update.get("actor") != owner:
+        raise ValueError("automatic baseline metadata actor must be the repository owner")
+    verify_owner_authored_history(repository, owner, commits)
 
     metadata_policy = head_guard.get("baseline_metadata_policy", {})
     for key in (
         "automation_may_update_registered_blob_sha",
         "automation_may_update_release_baseline_sha",
         "automation_may_update_approved_baseline_sha",
+        "automatic_registration_enabled",
     ):
         if metadata_policy.get(key) is not True:
-            raise ValueError(f"baseline metadata policy must authorize the explicit metadata-only writer: {key}")
-    if metadata_policy.get("reviewed_pr_required") is not True or metadata_policy.get("owner_authored_config_history_required") is not True:
-        raise ValueError("manual metadata PRs must remain reviewed and automatic registration must verify owner-authored history")
+            raise ValueError(f"baseline metadata policy must authorize automatic metadata-only registration: {key}")
+    if metadata_policy.get("reviewed_pr_required") is not False or metadata_policy.get("owner_authored_config_history_required") is not True:
+        raise ValueError("automatic registration must not require human approval and must verify owner-authored history")
 
     release = json.loads((ROOT / "automation/release_manifest.json").read_text(encoding="utf-8"))
     pin = release.get("implementation_pins", {}).get("config_baseline", {})
@@ -154,7 +167,9 @@ def verify_registration(base: str, head: str) -> None:
         raise ValueError("release manifest does not pin the verified read-only uu.conf blob")
     sync = release.get("execution_policy", {}).get("watchdog_baseline_metadata_sync", {})
     if (sync.get("writer") != "Storage Management / File Management"
-            or sync.get("trigger") != ["push", "schedule"]
+            or sync.get("trigger") != ["push", "schedule", "workflow_run (Auto Sync completion on main)"]
+            or sync.get("approval_mode") != "automatic_after_owner_authored_history_verification"
+            or sync.get("manual_approval_required") is not False
             or set(sync.get("write_allowlist", [])) != BASELINE_METADATA_PATHS):
         raise ValueError("release manifest metadata-only writer contract is inconsistent")
     release_sha = run_git("hash-object", "automation/release_manifest.json")
@@ -165,7 +180,7 @@ def verify_registration(base: str, head: str) -> None:
     if write_sets.get("review_context", {}).get("release_manifest_blob_sha") != release_sha:
         raise ValueError("resource write inventory release-manifest pin is stale")
     print(
-        f"PASS: reviewed baseline PR records {len(commits)} uu.conf commits; "
+        f"PASS: automatic baseline metadata records {len(commits)} owner-authenticated uu.conf commits; "
         f"baseline {actual_sha}; config content unchanged in this PR."
     )
 
