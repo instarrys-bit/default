@@ -1,5 +1,5 @@
 #!name=AdBlock
-#!desc=YouTube iOS v21+ Protobuf 去广告与 Google 搜索广告清理。
+#!desc=YouTube Ad Block
 [Rule]
 # === 1. YouTube / Google QUIC 规则 ===
 AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP)),REJECT
