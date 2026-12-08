@@ -242,7 +242,7 @@
       "worker_id": "48028348250"
     }
   },
-  "revision": 3633,
+  "revision": 3634,
   "schema_version": 1,
   "tasks": [
     {
@@ -77105,6 +77105,39 @@
         "verified_at": "2026-12-08T09:27:52Z",
         "verifier_program_id": "script_task_result_verifier"
       }
+    },
+    {
+      "attempts": 0,
+      "capability": "deterministic_audit",
+      "created_at": "2026-12-08T09:28:43Z",
+      "execution_backend": "github_contents",
+      "idempotency_key": "source-assessment:cursor:48b3b8bc6998b980cfc5e010a4e53fdfb199b0aa76b769d244e3e02488b21603:36c2ba5f2aa29e2516786bd9845942a4b67fec0c1d03b10b3879b130e67127b3:recovery:2",
+      "input": {
+        "baseline_source_actor": "github-actions[bot]",
+        "baseline_source_before": "",
+        "baseline_source_event": "workflow_dispatch",
+        "baseline_source_sha": "7045aed635d8d21a223be4720982843fd86112cc",
+        "production_decision": "RECOVERY_REQUIRED",
+        "production_fingerprint": "821141d5db79bd6dc3948875d72cad4a051071df6358c8b6733417314c70c9b5",
+        "production_reason": "bounded recovery 2/2 after retryable CANCELLED task task_f5a51f51fade49a5a733d6f1",
+        "source_assessment_cursor_sha256": "48b3b8bc6998b980cfc5e010a4e53fdfb199b0aa76b769d244e3e02488b21603",
+        "source_assessment_discovery_fingerprint": "36c2ba5f2aa29e2516786bd9845942a4b67fec0c1d03b10b3879b130e67127b3",
+        "source_assessment_pending_count": 34304
+      },
+      "last_error": null,
+      "lease": null,
+      "max_attempts": 2,
+      "not_before": "2026-12-08T09:28:43Z",
+      "priority": 100,
+      "requester_program_id": "workflow_automation_watchdog",
+      "result": null,
+      "state_history": [
+        "QUEUED"
+      ],
+      "status": "QUEUED",
+      "target_program_id": "workflow_auto_sync",
+      "task_id": "task_52bc1e1884054eba89720b27",
+      "trace_id": "54f29083cf464481a4b5b9bf9fb07c7c"
     }
   ]
 }
