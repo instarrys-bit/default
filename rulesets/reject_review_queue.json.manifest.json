@@ -3,17 +3,17 @@
   "format": "jsonl-gzip-shards-v1",
   "logical_path": "reject_review_queue.json",
   "collection_key": "items",
-  "record_count": 101798,
-  "total_shard_bytes": 1620462,
-  "total_document_bytes": 1620944,
+  "record_count": 101799,
+  "total_shard_bytes": 1620306,
+  "total_document_bytes": 1620788,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "reject_review_queue.json.parts-187eb809de39412a-c752eb0730",
+  "shard_directory": "reject_review_queue.json.parts-8432968061bd22a6-f4da94441c",
   "metadata": {
     "schema_version": 1,
     "policy": "REJECT",
-    "updated_at": "2026-12-07T09:04:30.353633+00:00",
+    "updated_at": "2026-12-08T06:04:17.926899+00:00",
     "criteria": {
       "minimum_current_sources": 3,
       "minimum_independent_publishers": 2,
@@ -25,17 +25,17 @@
       "queue_role": "deterministic_secondary_review_then_automatic_publication"
     },
     "eligible_count": 0,
-    "held_for_automated_recheck_count": 101798,
+    "held_for_automated_recheck_count": 101799,
     "held_for_manual_approval_count": 0,
     "manual_approved_count": 0
   },
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
-      "records": 101798,
-      "bytes": 1620462,
-      "sha256": "8607d8db8a2689d078def96e4a6e40f6adebce314e90c5e4968244b5109675c0",
-      "uncompressed_bytes": 42811726
+      "records": 101799,
+      "bytes": 1620306,
+      "sha256": "6dd9b38b0bfdbdab08885f60bd47dda77455f02cffe887308506ed64a110b374",
+      "uncompressed_bytes": 42813199
     }
   ]
 }

@@ -1923,7 +1923,55 @@
       "effective_config_policy": null,
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "restored_at": null
+    },
+    {
+      "id": "cfg-2a55b89919a61d8579a5",
+      "policy": "PROXY",
+      "rule": "DOMAIN-SUFFIX,9oju31.launches.appsflyersdk.com",
+      "domain": "9oju31.launches.appsflyersdk.com",
+      "scope": "suffix_candidate",
+      "origin": "published_ruleset",
+      "removed_at": "2026-12-08T05:59:44.939386+00:00",
+      "config_blob_sha": "bf87ba3507efc5e8c8ea61c4c361e79ba04b31f7",
+      "config_sha256": "5b5be4c994ca7833655791d2a1b47e14974a70cbfc8415c3aca33c392c8d776e",
+      "config_rule_line": null,
+      "config_rule": "L39: DOMAIN-SUFFIX,appsflyersdk.com,REJECT [REJECT]",
+      "effective_config_policy": null,
+      "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
+      "restored_at": null
+    },
+    {
+      "id": "cfg-6d5f32eb4072a15255f9",
+      "policy": "PROXY",
+      "rule": "DOMAIN-SUFFIX,sgqt0j.launches.appsflyersdk.com",
+      "domain": "sgqt0j.launches.appsflyersdk.com",
+      "scope": "suffix_candidate",
+      "origin": "published_ruleset",
+      "removed_at": "2026-12-08T05:59:44.939386+00:00",
+      "config_blob_sha": "bf87ba3507efc5e8c8ea61c4c361e79ba04b31f7",
+      "config_sha256": "5b5be4c994ca7833655791d2a1b47e14974a70cbfc8415c3aca33c392c8d776e",
+      "config_rule_line": null,
+      "config_rule": "L39: DOMAIN-SUFFIX,appsflyersdk.com,REJECT [REJECT]",
+      "effective_config_policy": null,
+      "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
+      "restored_at": null
+    },
+    {
+      "id": "cfg-3afde265fd14e6d85fe3",
+      "policy": "REJECT",
+      "rule": "DOMAIN,metrics.mzstatic.com",
+      "domain": "metrics.mzstatic.com",
+      "scope": "exact_candidate",
+      "origin": "published_ruleset",
+      "removed_at": "2026-12-08T05:59:44.939386+00:00",
+      "config_blob_sha": "bf87ba3507efc5e8c8ea61c4c361e79ba04b31f7",
+      "config_sha256": "5b5be4c994ca7833655791d2a1b47e14974a70cbfc8415c3aca33c392c8d776e",
+      "config_rule_line": null,
+      "config_rule": "L47: DOMAIN-SUFFIX,mzstatic.com,DIRECT [DIRECT]",
+      "effective_config_policy": null,
+      "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
+      "restored_at": null
     }
   ],
-  "updated_at": "2026-11-30T17:16:45.365082+00:00"
+  "updated_at": "2026-12-08T05:59:44.939386+00:00"
 }
