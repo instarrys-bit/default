@@ -562,15 +562,11 @@ jobs:
           PYTHONPATH=storage/v2 python3 storage/v2/ingest_actions_artifacts.py | tee "$GITHUB_STEP_SUMMARY"
   reconcile-config-baseline:
     name: Register authorized uu.conf baseline metadata (metadata only)
+    # Baseline metadata refresh is gated by successful preflight only.
+    # The shared main-writer concurrency group serializes it with Auto Sync; unrelated
+    # artifact ingestion and incident reconciliation must not delay the SHA follow-up.
     needs:
-      - ensure-watchdog-enabled
       - validate-storage
-      - initialize-v2-event-store
-      - mutate-ledger
-      - reconcile-verified-auto-sync-incidents
-      - repository-integrity-snapshot
-      - poll-recent-actions-artifacts
-      - ingest-actions-artifacts
     if: ${{ always() && github.ref == 'refs/heads/main' && ((github.event_name == 'push' || github.event_name == 'schedule') || (github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.path == '.github/workflows/auto_sync.yml')) && needs.validate-storage.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 8
