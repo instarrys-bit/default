@@ -1,5 +1,12 @@
 #!name=AdBlock
-#!desc=YouTube 专用广告过滤：使用 Clean Pro 单脚本处理 YouTube iOS Protobuf、网页 JSON 与 initplayback 请求；所有分流及 QUIC 策略由 uu.conf 统一管理。
+#!desc=YouTube 专用广告过滤：使用 Clean Pro 单脚本处理 YouTube iOS Protobuf、网页 JSON 与 initplayback 请求；Google 台湾/香港 QUIC 拦截由本模块管理，其余分流由 uu.conf 管理。
+[Rule]
+# Google Taiwan/Hong Kong: block HTTP/3 QUIC on UDP/443
+AND,((DOMAIN,www.google.com.tw),(PROTOCOL,UDP),(DST-PORT,443)),REJECT
+AND,((DOMAIN,m.google.com.tw),(PROTOCOL,UDP),(DST-PORT,443)),REJECT
+AND,((DOMAIN,www.google.com.hk),(PROTOCOL,UDP),(DST-PORT,443)),REJECT
+AND,((DOMAIN,m.google.com.hk),(PROTOCOL,UDP),(DST-PORT,443)),REJECT
+
 [URL Rewrite]
 # YouTube playback ad and tracking request filtering.
 (^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?)&ctier=L(&.+?),ctier,(.+) $1$2$3 302
