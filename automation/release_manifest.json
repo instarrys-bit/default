@@ -219,7 +219,7 @@
     },
     "baseline_registration_runtime": {
       "path": "scripts/register_config_baseline.py",
-      "git_blob_sha": "eb531bce5164bb53094e54c6dd4ee0cf5fa981dc"
+      "git_blob_sha": "e04c487ba581231043b26e6226158c0b74938811"
     },
     "baseline_metadata_publisher": {
       "path": "scripts/publish_config_baseline_metadata.sh",
@@ -263,7 +263,7 @@
         "schedule",
         "workflow_run (Auto Sync completion on main)"
       ],
-      "authorization": "The user explicitly authorizes unattended updates to the approved modules/uu.conf Blob SHA, formal baseline SHA and derived Release SHA metadata. Storage Management verifies every intervening uu.conf-changing commit is authored or committed by the repository owner, then publishes only the exact four metadata paths. No human approval or metadata PR is required. modules/uu.conf bytes are never writable.",
+      "authorization": "The user explicitly authorizes unattended updates to the approved modules/uu.conf Blob SHA, formal baseline SHA and derived Release SHA metadata. Storage Management verifies every intervening uu.conf-changing commit is owner-authored or owner-committed by the repository owner, then publishes only the exact four metadata paths. No human approval or metadata PR is required. modules/uu.conf bytes are never writable.",
       "write_allowlist": [
         "sources/policy.json",
         "automation/release_manifest.json",

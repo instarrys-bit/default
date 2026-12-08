@@ -103,7 +103,7 @@ def build_release_pin_updates(root: Path, config_path: str, config_sha: str) -> 
         "authorization": (
             "The user explicitly authorizes unattended updates to the approved modules/uu.conf Blob SHA, "
             "formal baseline SHA and derived Release SHA metadata. Storage Management verifies every "
-            "intervening uu.conf-changing commit is authored or committed by the repository owner, then "
+            "intervening uu.conf-changing commit is owner-authored or owner-committed by the repository owner, then "
             "publishes only the exact four metadata paths. No human approval or metadata PR is required. "
             "modules/uu.conf bytes are never writable."
         ),
