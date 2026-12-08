@@ -34,7 +34,6 @@ DOMAIN-SUFFIX,app-measurement.com,REJECT
 # === 4. Google 搜索结果赞助商广告链接与点击追踪拦截 ===
 ^https?:\/\/(www|m)\.google\.[a-z.]+\/(aclk|pagead|ads|adwords|gen_204\?.*ad).* _ reject-200
 ^https?:\/\/ogs\.google\.[a-z.]+\/widget\/app\/so _ reject-200
-^https?:\/\/x\.com\/i\/commerce\/paywall\/webview\?entrypoint=prewarm _ reject-200
 [Map Local]
 # === 7. 本地空响应降级（防止 YouTube 广告流超时转圈）===
 ^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&oad data-type=text data="" status-code=200
