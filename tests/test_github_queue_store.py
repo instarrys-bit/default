@@ -338,6 +338,49 @@ class RepositoryJsonQueueStoreTests(unittest.TestCase):
             with self.assertRaises(ConcurrentUpdate):
                 self.store._request("PUT", self.store.contents_endpoint, {})
 
+    def test_installation_rate_limit_403_retries_using_reset_header(self):
+        headers = {"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "102"}
+        error = HTTPError(
+            self.store.contents_endpoint, 403, "Forbidden", headers,
+            BytesIO(b'{"message":"API rate limit exceeded for installation"}'),
+        )
+        attempts = {"count": 0}
+
+        def responses(request, timeout=20):
+            attempts["count"] += 1
+            if attempts["count"] == 1:
+                raise error
+            return FakeResponse({"ok": True})
+
+        with patch("storage.v2.queue_store.urlopen", side_effect=responses), \
+             patch("storage.v2.queue_store.time.time", return_value=100), \
+             patch("storage.v2.queue_store.time.sleep") as sleep:
+            self.assertEqual(self.store._request("GET", self.store.contents_endpoint), {"ok": True})
+
+        self.assertEqual(attempts["count"], 2)
+        sleep.assert_called_once_with(2.0)
+
+    def test_rate_limit_wait_over_cap_fails_without_retry(self):
+        error = HTTPError(
+            self.store.contents_endpoint, 403, "Forbidden",
+            {"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "200"},
+            BytesIO(b'{"message":"API rate limit exceeded"}'),
+        )
+        attempts = {"count": 0}
+
+        def forbidden(request, timeout=20):
+            attempts["count"] += 1
+            raise error
+
+        with patch("storage.v2.queue_store.urlopen", side_effect=forbidden), \
+             patch("storage.v2.queue_store.time.time", return_value=100), \
+             patch("storage.v2.queue_store.time.sleep") as sleep:
+            with self.assertRaisesRegex(GitHubAPIError, "exceeds bounded wait"):
+                self.store._request("GET", self.store.contents_endpoint)
+
+        self.assertEqual(attempts["count"], 1)
+        sleep.assert_not_called()
+
     def test_permission_403_fails_closed_without_retry(self):
         attempts = {"count": 0}
 

@@ -158,6 +158,64 @@ class ArtifactStoreTests(unittest.TestCase):
             GitHubContentsObjectBackend("invalid-repository", "main", "test-token")
 
 
+    def test_request_retries_installation_rate_limit_403_using_reset_header(self):
+        import io
+        from email.message import Message
+        from unittest.mock import MagicMock
+
+        backend = GitHubContentsObjectBackend("owner/repo", "main", "test-token")
+        headers = Message()
+        headers["X-RateLimit-Remaining"] = "0"
+        headers["X-RateLimit-Reset"] = "102"
+        error = __import__("urllib.error", fromlist=["HTTPError"]).HTTPError(
+            "https://api.github.com/test", 403, "Forbidden", headers,
+            io.BytesIO(b'{"message":"API rate limit exceeded for installation"}')
+        )
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = b"{}"
+        with patch("artifact_store.urllib.request.urlopen", side_effect=[error, response]) as request, \
+             patch("artifact_store.time.time", return_value=100), \
+             patch("artifact_store.time.sleep") as sleep:
+            self.assertEqual(backend._request("GET", "https://api.github.com/test"), {})
+        self.assertEqual(request.call_count, 2)
+        sleep.assert_called_once_with(2.0)
+
+    def test_request_does_not_retry_permission_denied_403(self):
+        import io
+        from email.message import Message
+        from unittest.mock import MagicMock
+
+        backend = GitHubContentsObjectBackend("owner/repo", "main", "test-token")
+        error = __import__("urllib.error", fromlist=["HTTPError"]).HTTPError(
+            "https://api.github.com/test", 403, "Forbidden", Message(),
+            io.BytesIO(b'{"message":"Resource not accessible by integration"}')
+        )
+        with patch("artifact_store.urllib.request.urlopen", side_effect=error) as request:
+            with self.assertRaisesRegex(ArtifactError, "HTTP 403"):
+                backend._request("GET", "https://api.github.com/test")
+        self.assertEqual(request.call_count, 1)
+
+    def test_request_bounds_long_rate_limit_reset_without_retrying(self):
+        import io
+        from email.message import Message
+        from unittest.mock import MagicMock
+
+        backend = GitHubContentsObjectBackend("owner/repo", "main", "test-token")
+        headers = Message()
+        headers["X-RateLimit-Remaining"] = "0"
+        headers["X-RateLimit-Reset"] = "200"
+        error = __import__("urllib.error", fromlist=["HTTPError"]).HTTPError(
+            "https://api.github.com/test", 403, "Forbidden", headers,
+            io.BytesIO(b'{"message":"API rate limit exceeded"}')
+        )
+        with patch("artifact_store.urllib.request.urlopen", side_effect=error) as request, \
+             patch("artifact_store.time.time", return_value=100), \
+             patch("artifact_store.time.sleep") as sleep:
+            with self.assertRaisesRegex(ArtifactError, "exceeds bounded wait"):
+                backend._request("GET", "https://api.github.com/test")
+        self.assertEqual(request.call_count, 1)
+        sleep.assert_not_called()
+
     def test_put_if_absent_retries_branch_conflict_when_object_is_not_visible_yet(self):
         backend = GitHubContentsObjectBackend("owner/repo", "main", "test-token")
         payload = b"retry-after-contents-branch-conflict"
