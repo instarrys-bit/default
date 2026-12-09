@@ -3,67 +3,67 @@
   "format": "jsonl-gzip-shards-v1",
   "logical_path": "source_candidate_registry.json",
   "collection_key": "records",
-  "record_count": 57044,
-  "total_shard_bytes": 114751247,
-  "total_document_bytes": 114752938,
+  "record_count": 57179,
+  "total_shard_bytes": 114775974,
+  "total_document_bytes": 114777632,
   "max_file_bytes": 40000000,
   "max_uncompressed_file_bytes": 160000000,
   "max_total_bytes": null,
-  "shard_directory": "source_candidate_registry.json.parts-4eb52e5e4945c197-440b6210fd",
+  "shard_directory": "source_candidate_registry.json.parts-963da4ffe8417a36-1d4bc330a8",
   "metadata": {
     "registry_type": "discovered_source_candidates_non_activating",
-    "updated_at": "2026-12-08T08:56:46.980670+00:00",
+    "updated_at": "2026-12-09T02:01:28.049512+00:00",
     "latest_discovery": {
       "workflow_name": "Shadowrocket Deterministic Domain Audit (User Config Baseline)",
-      "workflow_run_id": "48020854012",
-      "workflow_head_sha": "95674114673db0414435a3d38ec8410b72d3ad0d",
-      "artifact_sha256": "c861f5485048a9fe6b0f61e9e62df6747a30544c4402359ea4a542894592e39c",
+      "workflow_run_id": "48204738038",
+      "workflow_head_sha": "67c396c2763cd62dcf26401b3123917fd22475f9",
+      "artifact_sha256": "1787520f854a1b3952028fd4cd5e9032875dfbc7efe2a372a982fbb420e056fd",
       "mode": "monolithic_fallback",
-      "recorded_at": "2026-12-08T08:56:46.980670+00:00"
+      "recorded_at": "2026-12-09T02:01:28.049512+00:00"
     },
-    "repository_count": 1878,
-    "source_file_count": 55166,
-    "pending_assessment_count": 34304,
-    "discovery_fingerprint": "36c2ba5f2aa29e2516786bd9845942a4b67fec0c1d03b10b3879b130e67127b3",
+    "repository_count": 1886,
+    "source_file_count": 55293,
+    "pending_assessment_count": 34419,
+    "discovery_fingerprint": "c599f629c433b5c39de8e5bfe4e008f63a2e0ea5f9005355e494a71ca606dcaa",
     "latest_assessment": {
-      "workflow_run_id": "48020854012",
-      "updated_at": "2026-12-08T08:56:46.980670+00:00",
+      "workflow_run_id": "48204738038",
+      "updated_at": "2026-12-09T02:01:28.049512+00:00",
       "assessed_this_run_count": 100,
-      "persisted_success_count": 64,
-      "previous_cursor_url": "https://raw.githubusercontent.com/mofanxt/shadowrocket-rules/main/flclash/rulesets/rules-02.a0986ce68b758584191d2e94ecd5a33ab3d03c87c8f07ab0152812db9f6e3e06.list",
-      "next_cursor_url": "https://raw.githubusercontent.com/adv247/dns-blocklists/main/adblock/gambling.medium.txt",
-      "last_attempted_url": "https://raw.githubusercontent.com/hippoking/sr_rules/master/sr_routine.conf",
+      "persisted_success_count": 66,
+      "previous_cursor_url": "https://raw.githubusercontent.com/adv247/dns-blocklists/main/adblock/gambling.medium.txt",
+      "next_cursor_url": "https://raw.githubusercontent.com/TechRZN-DNS/TechRZN-Blocklist-Collection/main/blocklists/techrzn_jugendschutz.txt",
+      "last_attempted_url": "https://raw.githubusercontent.com/kkeennken01/Shadowrocket-Rules/main/sr_ai_banlist.conf",
       "cursor_progress_count": 40,
       "cursor_advanced": true,
-      "batch_id": "2026-12-08T08:45:36.124583+00:00",
-      "candidate_url_count": 41363
+      "batch_id": "2026-12-09T01:50:24.935516+00:00",
+      "candidate_url_count": 41481
     },
     "policy_boundary": "This is a discovery and non-activating assessment evidence registry. It stores content hashes, parser/policy metadata and truncated domain fingerprints only; it does not activate sources, authorize routing policy or replace rule-level review.",
     "schema_version": 2,
     "storage_format": "typed-jsonl-shards-v1",
-    "record_count": 57044
+    "record_count": 57179
   },
   "shards": [
     {
       "file": "part-000000.jsonl.gz",
       "records": 20684,
-      "bytes": 39789718,
-      "sha256": "85138cb2c7fe7f7707d74cc526369926ab8f57d2512a43e40fd1b9d45e926664",
-      "uncompressed_bytes": 91482784
+      "bytes": 39790396,
+      "sha256": "533bfbd780642329ead4b29a2aa35c68bc944b1324e0df4b79ced4e20b4136dd",
+      "uncompressed_bytes": 91482392
     },
     {
       "file": "part-000001.jsonl.gz",
       "records": 21991,
-      "bytes": 39876253,
-      "sha256": "1b415f5b541bacef6f89dd284e23c9d9b24dd5089e7140960c789c20b0cbd63e",
-      "uncompressed_bytes": 92368917
+      "bytes": 39876413,
+      "sha256": "081a8c19646a6effd2253d2fef178684399e059c1055cd6b56d3834dd685be4c",
+      "uncompressed_bytes": 92368923
     },
     {
       "file": "part-000002.jsonl.gz",
-      "records": 14369,
-      "bytes": 35085276,
-      "sha256": "e8a230a7db40c58ec2a39c86ea57fd83cdc7787522182af0f27e1d0bca5166d5",
-      "uncompressed_bytes": 77563539
+      "records": 14504,
+      "bytes": 35109165,
+      "sha256": "8f6bd91529b6bf9fb199c4466e021517d51ea2a0fa195612c8555c1d0f73c867",
+      "uncompressed_bytes": 77712610
     }
   ]
 }
