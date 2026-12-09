@@ -87,8 +87,8 @@
     }
   ],
   "dns_invariants": {
-    "dns-server": "system",
-    "fallback-dns-server": "192.168.2.1, 10.0.1.3",
+    "dns-server": "https://cloudflare-dns.com/dns-query#proxy, https://dns.google/dns-query#proxy",
+    "fallback-dns-server": "https://dns.quad9.net/dns-query#proxy",
     "direct-dns-server": "https://doh.pub/dns-query",
     "proxy-dns-server": "https://dns.quad9.net/dns-query, https://cloudflare-dns.com/dns-query",
     "dns-direct-system": "false",
@@ -100,24 +100,15 @@
   },
   "managed_config_guard": {
     "path": "modules/uu.conf",
-    "approved_git_blob_sha": "7a3875f8c0057f618dc7e89b69ae9cafa3d9f2eb",
+    "approved_git_blob_sha": "43ee1a775458379a703523e73efd99546662de47",
     "description": "Authoritative owner-managed Shadowrocket config. Storage Management may automatically register baseline SHA metadata only after verifying the complete owner-authored uu.conf commit history. Automation must never rewrite modules/uu.conf bytes.",
     "last_user_approved_baseline_update": {
-      "previous_blob_sha": "44e9d8619c82f61c98b2946e4c63ef0f65d8dc6b",
-      "new_blob_sha": "7a3875f8c0057f618dc7e89b69ae9cafa3d9f2eb",
-      "reason": "User-authorized automatic metadata registration after GitHub verified every intervening uu.conf-changing commit is repository-owner-authored. Config bytes remain immutable to automation.",
-      "approval_mode": "owner_authored_config_history_with_user_authorization",
-      "config_change_commits": [
-        "e29fe48aea1ad99a2f3dc7e2e7db2a72d1c31b85",
-        "2163c1b999325723d9d061a625f9c5b9d6d24eb9",
-        "e288ae0ebb71aec604b29cf5595a5568d4ecadbe",
-        "11d05b7d022f369e33cb2e1d41c3e374e879c19d",
-        "0209d4779121d7a8d88bd3002f51a9009951100a",
-        "74fec45486e27cd4c79c8bb1ed2681fa7675a22a"
-      ],
-      "actor": "instarrys-bit",
-      "commit_sha": "e29fe48aea1ad99a2f3dc7e2e7db2a72d1c31b85",
-      "registered_at": "2026-12-09T01:22:45.461Z"
+      "previous_blob_sha": "4ccf80dd0de13a07a940efd69ebaf775c627b478",
+      "new_blob_sha": "43ee1a775458379a703523e73efd99546662de47",
+      "reason": "User explicitly authorized DNS and routing-rule updates in modules/uu.conf; registered the resulting verified Git blob SHA.",
+      "approval_mode": "explicit_user_authorized_config_edit",
+      "commit_sha": "9f1a21d07e1b986d73cf54660dd2570a0fb3472d",
+      "actor": "instarrys-bit"
     },
     "content_immutable_to_automation": true,
     "content_protection": {
