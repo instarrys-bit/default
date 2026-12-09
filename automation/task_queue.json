@@ -242,7 +242,7 @@
       "worker_id": "48365264081"
     }
   },
-  "revision": 4385,
+  "revision": 4386,
   "schema_version": 1,
   "tasks": [
     {
@@ -88787,17 +88787,9 @@
         "production_reason": "a registered production input changed; prior success for the same fingerprint does not prove current state is reconciled"
       },
       "last_error": {
-        "evidence": {
-          "conclusion": "failure",
-          "head_sha": "847d5c1747348fa6281ce02dc6b4e39adc89d9f7",
-          "head_sha_relationship": "queue_intent_commit_only",
-          "html_url": "https://github.com/instarrys-bit/default/actions/runs/48365579999",
-          "requested_head_sha": "f3f1ee52f60a175746ebebb35f6f4c95b73bdb21",
-          "run_id": 48365579999,
-          "status": "completed"
-        },
-        "message": "workflow completed with conclusion 'failure'",
-        "type": "workflow_run_failed"
+        "current_production_fingerprint": "fce5bca519f4391463dc94cb07b666a09657c3d88cc3cd3008d2d593ecf7dd4d",
+        "message": "Queued production task was cancelled before claim because its input fingerprint no longer matches current main.",
+        "type": "stale_production_input_superseded"
       },
       "lease": null,
       "max_attempts": 2,
@@ -88920,9 +88912,10 @@
         "CLAIMED",
         "VERIFYING",
         "FAILED",
-        "QUEUED"
+        "QUEUED",
+        "CANCELLED"
       ],
-      "status": "QUEUED",
+      "status": "CANCELLED",
       "target_program_id": "workflow_auto_sync",
       "task_id": "task_87af3872c59e4a018f884cb8",
       "trace_id": "1ee0e0e2223a4a4fb98fb0681cc2febc",
@@ -88948,7 +88941,11 @@
         "production_fingerprint": "230d0da080d31237cb3f2a0bb9862fbce974a0d708a1a97e82d1ea2911a84ea3",
         "production_reason": "current production input fingerprint differs from the last successful audit"
       },
-      "last_error": null,
+      "last_error": {
+        "current_production_fingerprint": "fce5bca519f4391463dc94cb07b666a09657c3d88cc3cd3008d2d593ecf7dd4d",
+        "message": "Queued production task was cancelled before claim because its input fingerprint no longer matches current main.",
+        "type": "stale_production_input_superseded"
+      },
       "lease": null,
       "max_attempts": 2,
       "not_before": "2026-12-09T17:46:14Z",
@@ -88956,9 +88953,10 @@
       "requester_program_id": "workflow_automation_watchdog",
       "result": null,
       "state_history": [
-        "QUEUED"
+        "QUEUED",
+        "CANCELLED"
       ],
-      "status": "QUEUED",
+      "status": "CANCELLED",
       "target_program_id": "workflow_auto_sync",
       "task_id": "task_d5acfb1dc65141c79a22ffeb",
       "trace_id": "4d92a32a273b4e209e44a97244f6708f"
