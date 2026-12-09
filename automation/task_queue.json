@@ -242,7 +242,7 @@
       "worker_id": "48258901362"
     }
   },
-  "revision": 4125,
+  "revision": 4126,
   "schema_version": 1,
   "tasks": [
     {
@@ -84742,17 +84742,9 @@
         "production_reason": "current production input fingerprint differs from the last successful audit"
       },
       "last_error": {
-        "evidence": {
-          "conclusion": "failure",
-          "head_sha": "34782127c04eefa8a3d5578a35dd375f45c60a80",
-          "head_sha_relationship": "queue_intent_commit_only",
-          "html_url": "https://github.com/instarrys-bit/default/actions/runs/48259039677",
-          "requested_head_sha": "c18e8b5ab76d16a4d1e0e3860c0a50c64823da2c",
-          "run_id": 48259039677,
-          "status": "completed"
-        },
-        "message": "workflow completed with conclusion 'failure'",
-        "type": "workflow_run_failed"
+        "current_production_fingerprint": "cc9a635c55a60c85742279e16da18573b53658cee0c2b50c7aad81b45e0c80c5",
+        "message": "Queued production task was cancelled before claim because its input fingerprint no longer matches current main.",
+        "type": "stale_production_input_superseded"
       },
       "lease": null,
       "max_attempts": 2,
@@ -84875,9 +84867,10 @@
         "CLAIMED",
         "VERIFYING",
         "FAILED",
-        "QUEUED"
+        "QUEUED",
+        "CANCELLED"
       ],
-      "status": "QUEUED",
+      "status": "CANCELLED",
       "target_program_id": "workflow_auto_sync",
       "task_id": "task_c84874bbcb924859a3ca8505",
       "trace_id": "fb2d74445af642f3ac6ccf318f35fe14",
