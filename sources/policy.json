@@ -100,24 +100,27 @@
   },
   "managed_config_guard": {
     "path": "modules/uu.conf",
-    "approved_git_blob_sha": "bef98178c502fa0169b6710933a5a4f16d7e93c6",
+    "approved_git_blob_sha": "e7eb985b5eb4e48e8bef89e52ac6e6605a8608cc",
     "description": "Authoritative owner-managed Shadowrocket config. Storage Management may automatically register baseline SHA metadata only after verifying the complete owner-authored uu.conf commit history. Automation must never rewrite modules/uu.conf bytes.",
     "last_user_approved_baseline_update": {
-      "previous_blob_sha": "089d4368924aa613398a4530c482e987c2da687b",
-      "new_blob_sha": "bef98178c502fa0169b6710933a5a4f16d7e93c6",
+      "previous_blob_sha": "bef98178c502fa0169b6710933a5a4f16d7e93c6",
+      "new_blob_sha": "e7eb985b5eb4e48e8bef89e52ac6e6605a8608cc",
       "reason": "User-authorized automatic metadata registration after GitHub verified every intervening uu.conf-changing commit is repository-owner-authored. Config bytes remain immutable to automation.",
       "approval_mode": "owner_authored_config_history_with_user_authorization",
       "config_change_commits": [
-        "b844242a1dcda76b5f1052158c120fc97226fdc0",
-        "023e841837ba46b4822d18ebcc4f73556092cbaf",
-        "e424f4c9e527cf725fccf17f2eab1c6ab2cee241",
-        "73a39bf6ec2c6cc6540aee62aaf335ec0abfa0e1",
-        "b7edbed016a05ddfe9bcfbc159e4af39f32e7e5e",
-        "5fe01a154014d13e9452586b64289cbedb85ce4e"
+        "ae4e385b700e9f66fdc2060ea4a4137fc45e320d",
+        "c33bc88472c0972488dcff81c6afabe460ea8c55",
+        "797cb4ba3ea6d16dd27e1dd386c21c22567be49e",
+        "a5ff5af35688d5e52310e98fb8abdc4f17d50610",
+        "62fc98781ffc7b9073da769668d9823fd7a64a67",
+        "1c1341f73047eaf94daf22274753dd9a3c64a879",
+        "e7ce562502ff5e60326ba2e9dce1decf95322cc0",
+        "ffc733ac169822a2e376ff1b48ecf05ea94b00ff",
+        "447e0fb4a8e7c5dbd77d8e3e1094b2b95a8b1b29"
       ],
       "actor": "instarrys-bit",
-      "commit_sha": "b844242a1dcda76b5f1052158c120fc97226fdc0",
-      "registered_at": "2026-12-09T18:09:42.782609+00:00"
+      "commit_sha": "ae4e385b700e9f66fdc2060ea4a4137fc45e320d",
+      "registered_at": "2026-12-09T19:12:52.919676+00:00"
     },
     "content_immutable_to_automation": true,
     "content_protection": {
