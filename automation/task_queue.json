@@ -242,7 +242,7 @@
       "worker_id": "48804692580"
     }
   },
-  "revision": 5034,
+  "revision": 5035,
   "schema_version": 1,
   "tasks": [
     {
@@ -98980,14 +98980,9 @@
         "production_reason": "current production input fingerprint differs from the last successful audit"
       },
       "last_error": {
-        "evidence": {
-          "dispatch_intent_persisted": false,
-          "owner_conclusion": "success",
-          "owner_run_id": 48804692580,
-          "owner_updated_at": "2026-12-11T14:40:33Z"
-        },
-        "message": "owning Watchdog run is terminal and no dispatch intent was persisted; no child workflow could have been submitted",
-        "type": "abandoned_watchdog_claim_before_dispatch"
+        "current_production_fingerprint": "f651f2db5318ae3bc35b93c74dad28584a2954769f2d4d009f86b56bb7d0c32e",
+        "message": "Queued production task was cancelled before claim because its input fingerprint no longer matches current main.",
+        "type": "stale_production_input_superseded"
       },
       "lease": null,
       "max_attempts": 2,
@@ -99088,9 +99083,10 @@
         "QUEUED",
         "CLAIMED",
         "FAILED",
-        "QUEUED"
+        "QUEUED",
+        "CANCELLED"
       ],
-      "status": "QUEUED",
+      "status": "CANCELLED",
       "target_program_id": "workflow_auto_sync",
       "task_id": "task_91e6e1b6cd95460fb79c2b75",
       "trace_id": "2f3d71d7b54448faa58c11f661cad0af"
