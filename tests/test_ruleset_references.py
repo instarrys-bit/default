@@ -133,10 +133,10 @@ class RuleSetReferenceAuditTests(unittest.TestCase):
             empty_rulesets(root)
             config = make_config()
             for marker in (
-                "# === Layer 2: explicit rules ===\\n",
-                "# === Layer 3: domestic domains ===\\n",
-                "# === Layer 4: overseas domains ===\\n",
-                "# === Layer 5: explicit IP exceptions ===\\n",
+                "# === Layer 2: explicit rules ===\n",
+                "# === Layer 3: domestic domains ===\n",
+                "# === Layer 4: overseas domains ===\n",
+                "# === Layer 5: explicit IP exceptions ===\n",
             ):
                 config = config.replace(marker, "")
             report = inspect(config, empty_manifest(), root)
