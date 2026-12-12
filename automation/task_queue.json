@@ -242,7 +242,7 @@
       "worker_id": "48926446912"
     }
   },
-  "revision": 5261,
+  "revision": 5262,
   "schema_version": 1,
   "tasks": [
     {
@@ -102238,6 +102238,20 @@
       "not_before": "2026-12-12T03:41:32Z",
       "priority": 100,
       "requester_program_id": "workflow_automation_watchdog",
+      "resolution": {
+        "disposition": "superseded",
+        "evidence": {
+          "original_source_sha": "c56b5a2c9222a2d484620c17c31187c601781e64",
+          "requested_head_sha": "9eff90b9262e187298f196de6f9bf0382b5d7ac0",
+          "workflow_conclusion": "failure",
+          "workflow_run_id": 48926565385
+        },
+        "reason": "completed production workflow belongs to an older main input; current Watchdog reconciliation owns the replacement decision",
+        "replacement_task_id": "task_090aa4fd07f0442e9a0cb22a",
+        "resolved_at": "2026-12-12T04:01:15Z",
+        "schema_version": 1,
+        "superseded_by_main_sha": "6dbec0a372ec2ec5eb218402efd56a14a27dbce9"
+      },
       "resource_lease": {
         "acquired_at": "2026-12-12T03:41:40Z",
         "expires_at": "2026-12-12T09:42:49Z",
@@ -102358,9 +102372,10 @@
         "CLAIMED",
         "VERIFYING",
         "FAILED",
-        "DEAD_LETTER"
+        "DEAD_LETTER",
+        "CANCELLED"
       ],
-      "status": "DEAD_LETTER",
+      "status": "CANCELLED",
       "target_program_id": "workflow_auto_sync",
       "task_id": "task_051912c48886454b814a6e45",
       "trace_id": "841c29e796e24f699fc92d734681ab17",
