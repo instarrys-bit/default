@@ -127,6 +127,22 @@ class RuleSetReferenceAuditTests(unittest.TestCase):
             self.assertEqual(len(report["references"]), 3)
 
 
+    def test_optional_layer_headings_may_be_absent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            empty_rulesets(root)
+            config = make_config()
+            for marker in (
+                "# === Layer 2: explicit rules ===\n",
+                "# === Layer 3: domestic domains ===\n",
+                "# === Layer 4: overseas domains ===\n",
+                "# === Layer 5: explicit IP exceptions ===\n",
+            ):
+                config = config.replace(marker, "")
+            report = inspect(config, empty_manifest(), root)
+            self.assertTrue(report["passed"], report["errors"])
+            self.assertTrue(report["layout"]["passed"])
+
     def test_missing_layout_marker_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
