@@ -7,17 +7,18 @@
 - 仓库：instarrys-bit/default
 - 分支：main
 - 配置文件：modules/uu.conf
-- 基准提交：edf9bd82e42a5346dfc1aa4f6cf3aedeae787dd4
-- 配置文件 Blob SHA：7e588f1abe44ebcd03026a063caa31c10d3dbae2
+- 基准提交：e2a69db123d1276d8f1c609c5ed597ae6387f16b
+- 配置文件 Blob SHA：0b5b2de8e2c649fe8cce4e2b356a534fdf768fa5
 - 文件行数：2437
 
 ## DNS 基准
 
 ```ini
 dns-server = https://cloudflare-dns.com/dns-query#proxy, https://dns.google/dns-query#proxy
-fallback-dns-server = https://cloudflare-dns.com/dns-query#proxy, https://dns.google/dns-query#proxy
 proxy-dns-server = system
 dns-direct-system = false
+
+> `fallback-dns-server` 未配置：按 Shadowrocket 手册不指定备用 DNS；不要写 `fallback-dns-server = false`，该参数值应为 DNS 服务器地址或 `system`。
 dns-direct-fallback-proxy = false
 allow-dns-svcb = true
 ```
