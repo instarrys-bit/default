@@ -2,12 +2,13 @@
 
 本仓库当前唯一认可的 Shadowrocket 主配置基准如下。
 
-- 基准日期：2026-12-14
+- 基准日期：2026-12-14（北京时间）
+- 基准标识：uu-baseline-2026-12-14
 - 仓库：instarrys-bit/default
 - 分支：main
 - 配置文件：modules/uu.conf
-- 基准提交：9aed27444115564159f1b709814ab6b3342ed8d4
-- 配置文件 Blob SHA：0e62796ade058c25c419ba1462e9c1ff48675825
+- 基准提交：27de50d54919422a0385dead0295e818c4d8276b
+- 配置文件 Blob SHA：a8d0a7c7e911318c93da8edf83a9ccbf87b3ba42
 - 文件行数：2437
 
 ## DNS 基准
@@ -21,6 +22,13 @@ dns-direct-fallback-proxy = false
 allow-dns-svcb = true
 ```
 
+## 本基准的精确 Apple 代理规则
+
+```ini
+DOMAIN,contacts.fe2.apple-dns.net,PROXY
+DOMAIN,caldav.fe2.apple-dns.net,PROXY
+```
+
 ## 保护原则
 
 1. `modules/uu.conf` 是唯一主配置文件。
@@ -31,4 +39,4 @@ allow-dns-svcb = true
 
 ## 恢复方式
 
-如需恢复此基准，应从提交 `9aed27444115564159f1b709814ab6b3342ed8d4` 取回 `modules/uu.conf`，并在覆盖前核对当前文件状态。
+如需恢复此基准，应从提交 `27de50d54919422a0385dead0295e818c4d8276b` 取回 `modules/uu.conf`，并在覆盖前核对当前文件状态。
