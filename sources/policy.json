@@ -100,19 +100,34 @@
   },
   "managed_config_guard": {
     "path": "modules/uu.conf",
-    "approved_git_blob_sha": "011a4c742eafb16f716160659ddce9fb4ba9ce29",
+    "approved_git_blob_sha": "9d323ea9f8fcdb6fec1475580be5ec8ffc45de6e",
     "description": "Authoritative owner-managed Shadowrocket config. Storage Management may automatically register baseline SHA metadata only after verifying the complete owner-authored uu.conf commit history. Automation must never rewrite modules/uu.conf bytes.",
     "last_user_approved_baseline_update": {
-      "previous_blob_sha": "51274f771620f575392098fca5db1564f63c0c03",
-      "new_blob_sha": "011a4c742eafb16f716160659ddce9fb4ba9ce29",
+      "previous_blob_sha": "011a4c742eafb16f716160659ddce9fb4ba9ce29",
+      "new_blob_sha": "9d323ea9f8fcdb6fec1475580be5ec8ffc45de6e",
       "reason": "User-authorized automatic metadata registration after GitHub verified every intervening uu.conf-changing commit is repository-owner-authored. Config bytes remain immutable to automation.",
       "approval_mode": "owner_authored_config_history_with_user_authorization",
       "config_change_commits": [
-        "a7a1fac5801437fc0fb22a70bb4b500f45800cd7"
+        "1d6a45fccc1aac37c491386b3ac54d7f75808d75",
+        "d62ac713a47865b92fc41bcf623c139e46a507a8",
+        "40d4304cfbadcaecd0f6793f7e3983bbae56bf98",
+        "2b035c7831f8152f92cbd9de4c5ec3d5efc64f77",
+        "3ebc8c35e94c96c6b906344c8e32df47fcf60857",
+        "7b890ddbf3680dcd4f2064f102bb0d19a9b20154",
+        "7fd7e1ddd96614f0f89012dbd83c1c8c098cc5a9",
+        "8dbbaeba7f78298b5b43e146f4a14fccc98d2e80",
+        "3b37a42be76a65cb7e6a557294a93f6a8a7c4235",
+        "8af4d625297b3dd424390871f499d53fab834623",
+        "f7bdf411e8a5b189fc9cb9aa4d4e1788bf3ccfc8",
+        "9dcc946e56a23b82da63575ea49eafce6dd20d5e",
+        "1c50cbdb7ec262f7888c5ce00d0530a72cbdc17e",
+        "3b2be4afd74aad4740e408f33eab9e15c5776310",
+        "c4a1b0836abfc06ef571c261e64146f7565f098a",
+        "9213d3e5cf98acacb9bd7c8f479c5bac11a6037f"
       ],
       "actor": "instarrys-bit",
-      "commit_sha": "a7a1fac5801437fc0fb22a70bb4b500f45800cd7",
-      "registered_at": "2026-12-12T16:07:59.909141+00:00"
+      "commit_sha": "1d6a45fccc1aac37c491386b3ac54d7f75808d75",
+      "registered_at": "2026-12-13T11:31:58.520799+00:00"
     },
     "content_immutable_to_automation": true,
     "content_protection": {
