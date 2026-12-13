@@ -242,7 +242,7 @@
       "worker_id": "49114867842"
     }
   },
-  "revision": 5808,
+  "revision": 5809,
   "schema_version": 1,
   "tasks": [
     {
@@ -110819,6 +110819,36 @@
       "target_program_id": "workflow_auto_sync",
       "task_id": "task_99d2b7a7773949eb899f6b68",
       "trace_id": "3a85ee626f8f426e97ddb2e01a9af1a0"
+    },
+    {
+      "attempts": 0,
+      "capability": "deterministic_audit",
+      "created_at": "2026-12-13T13:25:55Z",
+      "execution_backend": "github_contents",
+      "idempotency_key": "production:input:59685e78a96fd376bec7db38a9a64486afa33dffe8039a1427cc72de7ee3e618:859667954aa192a5b86946376bfa91d20fe58c19",
+      "input": {
+        "baseline_source_actor": "instarrys-bit",
+        "baseline_source_before": "e47ac1e92b26182db523c5b561ce986e03d2922d",
+        "baseline_source_event": "push",
+        "baseline_source_sha": "859667954aa192a5b86946376bfa91d20fe58c19",
+        "production_decision": "INPUT_CHANGED",
+        "production_fingerprint": "59685e78a96fd376bec7db38a9a64486afa33dffe8039a1427cc72de7ee3e618",
+        "production_reason": "a registered production input changed; prior success for the same fingerprint does not prove current state is reconciled"
+      },
+      "last_error": null,
+      "lease": null,
+      "max_attempts": 2,
+      "not_before": "2026-12-13T13:25:55Z",
+      "priority": 100,
+      "requester_program_id": "workflow_automation_watchdog",
+      "result": null,
+      "state_history": [
+        "QUEUED"
+      ],
+      "status": "QUEUED",
+      "target_program_id": "workflow_auto_sync",
+      "task_id": "task_b9493b82b97f4a8fad179c4a",
+      "trace_id": "1aca49870d2046618af4b07d5def4d30"
     }
   ]
 }
