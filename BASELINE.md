@@ -7,17 +7,17 @@
 - 仓库：instarrys-bit/default
 - 分支：main
 - 配置文件：modules/uu.conf
-- 基准提交：27de50d54919422a0385dead0295e818c4d8276b
-- 配置文件 Blob SHA：a8d0a7c7e911318c93da8edf83a9ccbf87b3ba42
+- 基准提交：edf9bd82e42a5346dfc1aa4f6cf3aedeae787dd4
+- 配置文件 Blob SHA：7e588f1abe44ebcd03026a063caa31c10d3dbae2
 - 文件行数：2437
 
 ## DNS 基准
 
 ```ini
 dns-server = https://cloudflare-dns.com/dns-query#proxy, https://dns.google/dns-query#proxy
-fallback-dns-server = system
+fallback-dns-server = https://cloudflare-dns.com/dns-query#proxy, https://dns.google/dns-query#proxy
 proxy-dns-server = system
-dns-direct-system = true
+dns-direct-system = false
 dns-direct-fallback-proxy = false
 allow-dns-svcb = true
 ```
@@ -39,4 +39,4 @@ DOMAIN,caldav.fe2.apple-dns.net,PROXY
 
 ## 恢复方式
 
-如需恢复此基准，应从提交 `27de50d54919422a0385dead0295e818c4d8276b` 取回 `modules/uu.conf`，并在覆盖前核对当前文件状态。
+如需恢复此基准，应从提交 `edf9bd82e42a5346dfc1aa4f6cf3aedeae787dd4` 取回 `modules/uu.conf`，并在覆盖前核对当前文件状态。
