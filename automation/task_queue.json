@@ -242,7 +242,7 @@
       "worker_id": "49338697530"
     }
   },
-  "revision": 6114,
+  "revision": 6115,
   "schema_version": 1,
   "tasks": [
     {
@@ -115638,10 +115638,46 @@
         "production_fingerprint": "f7da5cc48663ed268c3a19f59b34e48ba75760de86992cf02d8ffb8fe69762b2",
         "production_reason": "current production input fingerprint differs from the last successful audit"
       },
-      "last_error": null,
+      "last_error": {
+        "message": "Queued production task was superseded before claim because current main has a different production input fingerprint.",
+        "superseded_by_fingerprint": "44942bda2ea15b1d42a2e8d37c9149aeca5abc8833a8e740e2e29d9259ba9640",
+        "superseded_by_idempotency_key": "production:input:44942bda2ea15b1d42a2e8d37c9149aeca5abc8833a8e740e2e29d9259ba9640:947a6657093247fbdad3a1d9ac68a3c41e1737a1",
+        "type": "stale_production_input_superseded"
+      },
       "lease": null,
       "max_attempts": 2,
       "not_before": "2026-12-14T16:59:38Z",
+      "priority": 100,
+      "requester_program_id": "workflow_automation_watchdog",
+      "result": null,
+      "state_history": [
+        "QUEUED",
+        "CANCELLED"
+      ],
+      "status": "CANCELLED",
+      "target_program_id": "workflow_auto_sync",
+      "task_id": "task_47a195469d2a4ffea21efbc7",
+      "trace_id": "a0057aa2d4ee4e76911e7aeebfa69894"
+    },
+    {
+      "attempts": 0,
+      "capability": "deterministic_audit",
+      "created_at": "2026-12-14T17:00:31Z",
+      "execution_backend": "github_contents",
+      "idempotency_key": "production:input:44942bda2ea15b1d42a2e8d37c9149aeca5abc8833a8e740e2e29d9259ba9640:947a6657093247fbdad3a1d9ac68a3c41e1737a1",
+      "input": {
+        "baseline_source_actor": "instarrys-bit",
+        "baseline_source_before": "87f7d613eec95d572557767e4d6baf87f3c41b35",
+        "baseline_source_event": "push",
+        "baseline_source_sha": "947a6657093247fbdad3a1d9ac68a3c41e1737a1",
+        "production_decision": "INPUT_CHANGED",
+        "production_fingerprint": "44942bda2ea15b1d42a2e8d37c9149aeca5abc8833a8e740e2e29d9259ba9640",
+        "production_reason": "a registered production input changed; prior success for the same fingerprint does not prove current state is reconciled"
+      },
+      "last_error": null,
+      "lease": null,
+      "max_attempts": 2,
+      "not_before": "2026-12-14T17:00:31Z",
       "priority": 100,
       "requester_program_id": "workflow_automation_watchdog",
       "result": null,
@@ -115650,8 +115686,8 @@
       ],
       "status": "QUEUED",
       "target_program_id": "workflow_auto_sync",
-      "task_id": "task_47a195469d2a4ffea21efbc7",
-      "trace_id": "a0057aa2d4ee4e76911e7aeebfa69894"
+      "task_id": "task_b2801e9a1db1430cb5b80183",
+      "trace_id": "5f08d685981b4187a0fc243c888cec2c"
     }
   ]
 }
