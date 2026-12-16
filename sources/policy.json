@@ -100,24 +100,20 @@
   },
   "managed_config_guard": {
     "path": "modules/uu.conf",
-    "approved_git_blob_sha": "a864db7d0a64d6e2f69d7def61988305600eeafe",
+    "approved_git_blob_sha": "24c73ed2c532347991b5d901866ab7aa01c612ca",
     "description": "Authoritative owner-managed Shadowrocket config. Storage Management may automatically register baseline SHA metadata only after verifying the complete owner-authored uu.conf commit history. Automation must never rewrite modules/uu.conf bytes.",
     "last_user_approved_baseline_update": {
-      "previous_blob_sha": "cbd1c5760ef533f48481483b050bebc9aef17489",
-      "new_blob_sha": "a864db7d0a64d6e2f69d7def61988305600eeafe",
-      "reason": "User-authorized automatic metadata registration after GitHub verified every intervening uu.conf-changing commit is repository-owner-authored. Config bytes remain immutable to automation.",
+      "previous_blob_sha": "a864db7d0a64d6e2f69d7def61988305600eeafe",
+      "new_blob_sha": "24c73ed2c532347991b5d901866ab7aa01c612ca",
+      "reason": "User-authorized baseline metadata registration after verifying every intervening uu.conf-changing commit is authored by the repository owner. Config bytes remain unchanged by metadata registration.",
       "approval_mode": "owner_authored_config_history_with_user_authorization",
       "config_change_commits": [
-        "d8f6e4b4e1deca6391dad37abff8dc6e6d4dbd03",
-        "5a6688af82ef7e55d3cdd13fcafba3c0629a715a",
-        "3fc3eed306a28ae8843e91d9cf060eb7df87df8d",
-        "3884fa048b5965cec574058247fe56444c8da76b",
-        "4da80e4bd0bbc8a0159fa5492a61bc62cc38e75e",
-        "efb52ed5d90fbd8a764bc1b7fe277e7e882d4bcd"
+        "f2e0173f18ed1c3415548ad3e47d679489e6e734",
+        "95de106ab68680845dff4dd18634e3f43c2631cb"
       ],
       "actor": "instarrys-bit",
-      "commit_sha": "d8f6e4b4e1deca6391dad37abff8dc6e6d4dbd03",
-      "registered_at": "2026-12-15T16:40:47.855463+00:00"
+      "commit_sha": "95de106ab68680845dff4dd18634e3f43c2631cb",
+      "registered_at": "2026-12-16T13:05:53+00:00"
     },
     "content_immutable_to_automation": true,
     "content_protection": {
