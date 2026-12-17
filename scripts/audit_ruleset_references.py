@@ -26,10 +26,6 @@ REQUIRED_RULESET_PAIRS = {
 }
 LAYOUT_MARKERS = {
     "layer_1": "# === Layer 1:",
-    "layer_2": "# === Layer 2:",
-    "layer_3": "# === Layer 3:",
-    "layer_4": "# === Layer 4:",
-    "layer_5": "# === Layer 5:",
     "original_rules_end": "# --- 5E.",
     "external_rulesets": "# --- External Rule Sets:",
     "geoip_asn_start": "# --- 5F-1.",
@@ -56,15 +52,17 @@ def inspect_rule_layout(config_text: str, observed: list[dict]) -> tuple[dict, l
         else:
             positions[key] = matches[0]
 
+    # Layer 2-5 headings are descriptive comments, not structural requirements.
+    # Existing user configs may legitimately omit or rename them. Validate ordering
+    # only for structural anchors that define the managed ruleset and fallback zones.
     expected_marker_order = [
-        "layer_1", "layer_2", "layer_3", "layer_4", "layer_5",
-        "original_rules_end", "external_rulesets", "geoip_asn_start",
+        "layer_1", "original_rules_end", "external_rulesets", "geoip_asn_start",
         "geoip_asn_cn", "geoip_cn_rule", "layer_6", "final_rule",
     ]
     if all(key in positions for key in expected_marker_order):
         ordered_positions = [positions[key] for key in expected_marker_order]
         if ordered_positions != sorted(ordered_positions):
-            errors.append("routing layer markers are not in original-rules -> rule-sets -> ASN/GeoIP -> FINAL order")
+            errors.append("routing structural markers are not in original-rules -> rule-sets -> ASN/GeoIP -> FINAL order")
 
     observed_order = [(item["file"], item["policy"]) for item in sorted(observed, key=lambda x: x["line"])]
     if len(observed_order) != 3 or set(observed_order) != REQUIRED_RULESET_PAIRS:
