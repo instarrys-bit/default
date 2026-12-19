@@ -242,7 +242,7 @@
       "worker_id": "50457622045"
     }
   },
-  "revision": 7687,
+  "revision": 7688,
   "schema_version": 1,
   "tasks": [
     {
@@ -139128,7 +139128,11 @@
         "production_fingerprint": "dd1025050b6664d9f50d2b2d6b384a20a0a29b3a4a7885756e8d9cb00718b49c",
         "production_reason": "current production input fingerprint differs from the last successful audit"
       },
-      "last_error": null,
+      "last_error": {
+        "current_production_fingerprint": "ab7921652e4ea12da682eaaa9ba57874ed2bd5a8175e136bd2466b3da69f87d3",
+        "message": "Queued production task was cancelled before claim because its input fingerprint no longer matches current main.",
+        "type": "stale_production_input_superseded"
+      },
       "lease": null,
       "max_attempts": 2,
       "not_before": "2026-12-19T07:18:02Z",
@@ -139136,9 +139140,10 @@
       "requester_program_id": "workflow_automation_watchdog",
       "result": null,
       "state_history": [
-        "QUEUED"
+        "QUEUED",
+        "CANCELLED"
       ],
-      "status": "QUEUED",
+      "status": "CANCELLED",
       "target_program_id": "workflow_auto_sync",
       "task_id": "task_de21399913a54b7f9015c984",
       "trace_id": "b81f81d9708b435092b83f9fb0a9c283"
