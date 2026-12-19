@@ -242,7 +242,7 @@
       "worker_id": "50459461227"
     }
   },
-  "revision": 7712,
+  "revision": 7713,
   "schema_version": 1,
   "tasks": [
     {
@@ -139597,6 +139597,36 @@
       "target_program_id": "workflow_auto_sync",
       "task_id": "task_951c7241461c47318db309bf",
       "trace_id": "cb5a6506412c4875af453889142ca998"
+    },
+    {
+      "attempts": 0,
+      "capability": "deterministic_audit",
+      "created_at": "2026-12-19T07:25:12Z",
+      "execution_backend": "github_contents",
+      "idempotency_key": "production:input:5082ff4419b6e5fd87fa2b0344b3f5808a8085415835a1a08815ae441fbe8291:15f6df53e685c99b1ac3ac07f03e7532b265758b",
+      "input": {
+        "baseline_source_actor": "github-actions[bot]",
+        "baseline_source_before": "",
+        "baseline_source_event": "workflow_dispatch",
+        "baseline_source_sha": "15f6df53e685c99b1ac3ac07f03e7532b265758b",
+        "production_decision": "INPUT_CHANGED",
+        "production_fingerprint": "5082ff4419b6e5fd87fa2b0344b3f5808a8085415835a1a08815ae441fbe8291",
+        "production_reason": "current production input fingerprint differs from the last successful audit"
+      },
+      "last_error": null,
+      "lease": null,
+      "max_attempts": 2,
+      "not_before": "2026-12-19T07:25:12Z",
+      "priority": 100,
+      "requester_program_id": "workflow_automation_watchdog",
+      "result": null,
+      "state_history": [
+        "QUEUED"
+      ],
+      "status": "QUEUED",
+      "target_program_id": "workflow_auto_sync",
+      "task_id": "task_b001114e9d0f450095b83a4b",
+      "trace_id": "bd3b2605fd524847bd857e26f177b47c"
     }
   ]
 }
