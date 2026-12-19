@@ -242,7 +242,7 @@
       "worker_id": "50468693380"
     }
   },
-  "revision": 7782,
+  "revision": 7783,
   "schema_version": 1,
   "tasks": [
     {
@@ -140686,18 +140686,9 @@
         "production_reason": "current production input fingerprint differs from the last successful audit"
       },
       "last_error": {
-        "evidence": {
-          "conclusion": "cancelled",
-          "head_sha": "4830b131322168f8681e0b5d0e8ec42c59b8a088",
-          "head_sha_relationship": "rejected",
-          "html_url": "https://github.com/instarrys-bit/default/actions/runs/50468786506",
-          "reason": "correlated workflow run does not match the persisted workflow/ref/SHA identity; only the exact single-parent queue-intent commit is permitted",
-          "requested_head_sha": "e6e4beb7277fa1c10497e4e77951e2040a639ad2",
-          "run_id": 50468786506,
-          "status": "completed"
-        },
-        "message": "The correlated workflow ran on a main revision outside the exact authorized queue-intent SHA relationship; it was rejected and cannot publish.",
-        "type": "workflow_dispatch_stale_ref"
+        "current_production_fingerprint": "aefbd5b6286f00b063117e9ea99a72a4b2d1ac54245ec3fe328fc9df1123739b",
+        "message": "Queued production task was cancelled before claim because its input fingerprint no longer matches current main.",
+        "type": "stale_production_input_superseded"
       },
       "lease": null,
       "max_attempts": 2,
@@ -140820,9 +140811,10 @@
         "CLAIMED",
         "VERIFYING",
         "FAILED",
-        "QUEUED"
+        "QUEUED",
+        "CANCELLED"
       ],
-      "status": "QUEUED",
+      "status": "CANCELLED",
       "target_program_id": "workflow_auto_sync",
       "task_id": "task_3fa4f2f4026d4d07874280c9",
       "trace_id": "0e69dc64b68345459f17ffaa06be345c",
