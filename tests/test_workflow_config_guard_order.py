@@ -38,6 +38,13 @@ class WorkflowConfigGuardOrderTests(unittest.TestCase):
             workflow.index("Independently verify committed remote rulesets"),
         )
 
+    def test_file_inventory_runs_after_main_pushes(self):
+        workflow = STORAGE_WORKFLOW.read_text(encoding="utf-8")
+        job = workflow.split("  repository-integrity-snapshot:", 1)[1].split("\\n  ", 1)[0]
+        self.assertIn("github.event_name == 'push'", job)
+        self.assertIn("github.ref == 'refs/heads/main'", job)
+        self.assertIn("always()", job)
+
     def test_v2_four_workflow_boundary(self):
         workflow_dir = ROOT / ".github" / "workflows"
         names = sorted(p.name for p in workflow_dir.glob("*.yml"))
