@@ -143,14 +143,23 @@ class RuleSetReferenceAuditTests(unittest.TestCase):
             self.assertTrue(report["passed"], report["errors"])
             self.assertTrue(report["layout"]["passed"])
 
-    def test_missing_layout_marker_fails(self):
+    def test_missing_optional_layout_marker_is_allowed(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             empty_rulesets(root)
-            config = make_config().replace("# --- 5E. final original explicit IP rules ---\n", "")
+            config = make_config().replace("# --- 5E. final original explicit IP rules ---\\n", "")
+            report = inspect(config, empty_manifest(), root)
+            self.assertTrue(report["passed"], report["errors"])
+            self.assertNotIn("original_rules_end", report["layout"]["marker_lines"])
+
+    def test_duplicate_optional_layout_marker_fails_as_ambiguous(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            empty_rulesets(root)
+            config = make_config() + "\\n# --- 5E. duplicate marker"
             report = inspect(config, empty_manifest(), root)
             self.assertFalse(report["passed"])
-            self.assertTrue(any("original_rules_end" in x for x in report["errors"]))
+            self.assertTrue(any("original_rules_end" in x and "at most once" in x for x in report["errors"]))
 
     def test_policy_mismatch_is_detected(self):
         with tempfile.TemporaryDirectory() as tmp:
