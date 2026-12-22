@@ -24,20 +24,31 @@ REQUIRED_RULESET_PAIRS = {
     ("proxy.list", "PROXY"),
     ("direct.list", "DIRECT"),
 }
-LAYOUT_MARKERS = {
+# Structural anchors that must exist exactly once.
+REQUIRED_LAYOUT_MARKERS = {
+    "geoip_cn_rule": "GEOIP,CN,DIRECT",
+    "final_rule": "FINAL,PROXY",
+}
+# Descriptive / historical comment markers. Optional: if present, validate order;
+# if absent, do not fail (user configs may omit or rename them).
+OPTIONAL_LAYOUT_MARKERS = {
     "layer_1": "# === Layer 1:",
     "original_rules_end": "# --- 5E.",
     "external_rulesets": "# --- External Rule Sets:",
     "geoip_asn_start": "# --- 5F-1.",
     "geoip_asn_cn": "# --- 5F-2.",
-    "geoip_cn_rule": "GEOIP,CN,DIRECT",
     "layer_6": "# === Layer 6:",
-    "final_rule": "FINAL,PROXY",
 }
+LAYOUT_MARKERS = {**OPTIONAL_LAYOUT_MARKERS, **REQUIRED_LAYOUT_MARKERS}
 
 
 def inspect_rule_layout(config_text: str, observed: list[dict]) -> tuple[dict, list[str]]:
-    """Enforce original rules -> config-ordered RULE-SETs -> ASN/GeoIP -> FINAL."""
+    """Enforce original rules -> config-ordered RULE-SETs -> ASN/GeoIP -> FINAL.
+
+    Required structural anchors (GEOIP,CN,DIRECT and FINAL,PROXY) must appear
+    exactly once. Descriptive Layer/5E/5F comment markers are optional: when
+    present they participate in order checks; when absent they are ignored.
+    """
     lines = config_text.splitlines()
     positions: dict[str, int] = {}
     errors: list[str] = []
@@ -47,22 +58,31 @@ def inspect_rule_layout(config_text: str, observed: list[dict]) -> tuple[dict, l
             index + 1 for index, raw in enumerate(lines)
             if raw.strip().startswith(marker)
         ]
-        if len(matches) != 1:
-            errors.append(f"layout marker {key!r} must appear exactly once; found {len(matches)}")
+        if key in REQUIRED_LAYOUT_MARKERS:
+            if len(matches) != 1:
+                errors.append(f"layout marker {key!r} must appear exactly once; found {len(matches)}")
+            else:
+                positions[key] = matches[0]
         else:
-            positions[key] = matches[0]
+            # Optional descriptive markers: record if exactly one, ignore if zero,
+            # error only on duplicates (ambiguous structure).
+            if len(matches) > 1:
+                errors.append(f"layout marker {key!r} must appear at most once; found {len(matches)}")
+            elif len(matches) == 1:
+                positions[key] = matches[0]
 
-    # Layer 2-5 headings are descriptive comments, not structural requirements.
-    # Existing user configs may legitimately omit or rename them. Validate ordering
-    # only for structural anchors that define the managed ruleset and fallback zones.
+    # Validate ordering only among markers that are actually present.
     expected_marker_order = [
         "layer_1", "original_rules_end", "external_rulesets", "geoip_asn_start",
         "geoip_asn_cn", "geoip_cn_rule", "layer_6", "final_rule",
     ]
-    if all(key in positions for key in expected_marker_order):
-        ordered_positions = [positions[key] for key in expected_marker_order]
+    present_ordered = [key for key in expected_marker_order if key in positions]
+    if len(present_ordered) >= 2:
+        ordered_positions = [positions[key] for key in present_ordered]
         if ordered_positions != sorted(ordered_positions):
-            errors.append("routing structural markers are not in original-rules -> rule-sets -> ASN/GeoIP -> FINAL order")
+            errors.append(
+                "routing structural markers are not in original-rules -> rule-sets -> ASN/GeoIP -> FINAL order"
+            )
 
     observed_order = [(item["file"], item["policy"]) for item in sorted(observed, key=lambda x: x["line"])]
     if len(observed_order) != 3 or set(observed_order) != REQUIRED_RULESET_PAIRS:
