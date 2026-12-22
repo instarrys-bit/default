@@ -40,7 +40,7 @@ class WorkflowConfigGuardOrderTests(unittest.TestCase):
 
     def test_file_inventory_runs_after_main_pushes(self):
         workflow = STORAGE_WORKFLOW.read_text(encoding="utf-8")
-        job = workflow.split("  repository-integrity-snapshot:", 1)[1].split("\\n  ", 1)[0]
+        job = workflow.split("  repository-integrity-snapshot:", 1)[1].split("\n  ", 1)[0]
         self.assertIn("github.event_name == 'push'", job)
         self.assertIn("github.ref == 'refs/heads/main'", job)
         self.assertIn("always()", job)
