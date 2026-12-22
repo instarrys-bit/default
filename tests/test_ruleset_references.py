@@ -147,7 +147,7 @@ class RuleSetReferenceAuditTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             empty_rulesets(root)
-            config = make_config().replace("# --- 5E. final original explicit IP rules ---\\n", "")
+            config = make_config().replace("# --- 5E. final original explicit IP rules ---\n", "")
             report = inspect(config, empty_manifest(), root)
             self.assertTrue(report["passed"], report["errors"])
             self.assertNotIn("original_rules_end", report["layout"]["marker_lines"])
@@ -156,7 +156,7 @@ class RuleSetReferenceAuditTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             empty_rulesets(root)
-            config = make_config() + "\\n# --- 5E. duplicate marker"
+            config = make_config() + "\n# --- 5E. duplicate marker"
             report = inspect(config, empty_manifest(), root)
             self.assertFalse(report["passed"])
             self.assertTrue(any("original_rules_end" in x and "at most once" in x for x in report["errors"]))
