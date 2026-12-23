@@ -1938,7 +1938,10 @@
       "config_rule": "L39: DOMAIN-SUFFIX,appsflyersdk.com,REJECT [REJECT]",
       "effective_config_policy": null,
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
-      "restored_at": null
+      "restored_at": null,
+      "superseded_at": "2026-12-23T10:12:01.400909+00:00",
+      "superseded_by_config_blob_sha": "714c89368a7e76c3d482719ba4dcd29466ac2975",
+      "superseded_reason": "Current uu.conf no longer overlaps this archived external rule; it may be reconsidered by the normal evidence gate."
     },
     {
       "id": "cfg-6d5f32eb4072a15255f9",
@@ -1954,7 +1957,10 @@
       "config_rule": "L39: DOMAIN-SUFFIX,appsflyersdk.com,REJECT [REJECT]",
       "effective_config_policy": null,
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
-      "restored_at": null
+      "restored_at": null,
+      "superseded_at": "2026-12-23T10:12:01.400909+00:00",
+      "superseded_by_config_blob_sha": "714c89368a7e76c3d482719ba4dcd29466ac2975",
+      "superseded_reason": "Current uu.conf no longer overlaps this archived external rule; it may be reconsidered by the normal evidence gate."
     },
     {
       "id": "cfg-3afde265fd14e6d85fe3",
@@ -1971,7 +1977,39 @@
       "effective_config_policy": null,
       "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
       "restored_at": null
+    },
+    {
+      "id": "cfg-6dc54079dcf24a8edb12",
+      "policy": "DIRECT",
+      "rule": "DOMAIN-SUFFIX,alicloudccp.com",
+      "domain": "alicloudccp.com",
+      "scope": "suffix_candidate",
+      "origin": "published_ruleset",
+      "removed_at": "2026-12-23T10:12:01.400909+00:00",
+      "config_blob_sha": "714c89368a7e76c3d482719ba4dcd29466ac2975",
+      "config_sha256": "74c52b0e4a599d1f97bcb3d4813a1da86907ba5fc4d0c0b1e57501b9068c6e0c",
+      "config_rule_line": null,
+      "config_rule": "L1754: DOMAIN-SUFFIX,alicloudccp.com,REJECT [REJECT]",
+      "effective_config_policy": null,
+      "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
+      "restored_at": null
+    },
+    {
+      "id": "cfg-2e403e6708962c20837b",
+      "policy": "PROXY",
+      "rule": "DOMAIN-SUFFIX,cloudfront.net",
+      "domain": "cloudfront.net",
+      "scope": "suffix_candidate",
+      "origin": "published_ruleset",
+      "removed_at": "2026-12-23T10:12:01.400909+00:00",
+      "config_blob_sha": "714c89368a7e76c3d482719ba4dcd29466ac2975",
+      "config_sha256": "74c52b0e4a599d1f97bcb3d4813a1da86907ba5fc4d0c0b1e57501b9068c6e0c",
+      "config_rule_line": null,
+      "config_rule": "L857: DOMAIN-SUFFIX,cloudfront.net,PROXY [PROXY]",
+      "effective_config_policy": null,
+      "reason": "Candidate scope is fully covered by explicit user-config domain scope(s); rule order is not evaluated",
+      "restored_at": null
     }
   ],
-  "updated_at": "2026-12-08T05:59:44.939386+00:00"
+  "updated_at": "2026-12-23T10:12:01.400909+00:00"
 }
