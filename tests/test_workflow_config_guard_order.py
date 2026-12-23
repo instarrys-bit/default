@@ -41,12 +41,14 @@ class WorkflowConfigGuardOrderTests(unittest.TestCase):
 
     def test_file_inventory_runs_after_main_pushes(self):
         workflow = STORAGE_WORKFLOW.read_text(encoding="utf-8")
-        match = re.search(
-            r"(?ms)^  repository-integrity-snapshot:\n(.*?)(?=^  [A-Za-z0-9_-]+:\n|\Z)",
-            workflow,
+        job_start = workflow.find("  repository-integrity-snapshot:")
+        self.assertGreaterEqual(job_start, 0, "repository-integrity-snapshot job must exist")
+        job_lines = workflow[job_start:].splitlines()[1:]
+        job_end = next(
+            (index for index, line in enumerate(job_lines) if re.match(r"^  \\S", line)),
+            len(job_lines),
         )
-        self.assertIsNotNone(match, "repository-integrity-snapshot job must exist")
-        job = match.group(1)
+        job = "\n".join(job_lines[:job_end])
         self.assertIn("github.event_name == 'push'", job)
         self.assertIn("github.ref == 'refs/heads/main'", job)
         self.assertIn("always()", job)
