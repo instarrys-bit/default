@@ -1,3 +1,4 @@
+import re
 import unittest
 from pathlib import Path
 
@@ -40,7 +41,12 @@ class WorkflowConfigGuardOrderTests(unittest.TestCase):
 
     def test_file_inventory_runs_after_main_pushes(self):
         workflow = STORAGE_WORKFLOW.read_text(encoding="utf-8")
-        job = workflow.split("  repository-integrity-snapshot:", 1)[1].split("\n  ", 1)[0]
+        match = re.search(
+            r"(?ms)^  repository-integrity-snapshot:\n(.*?)(?=^  [A-Za-z0-9_-]+:\n|\Z)",
+            workflow,
+        )
+        self.assertIsNotNone(match, "repository-integrity-snapshot job must exist")
+        job = match.group(1)
         self.assertIn("github.event_name == 'push'", job)
         self.assertIn("github.ref == 'refs/heads/main'", job)
         self.assertIn("always()", job)
