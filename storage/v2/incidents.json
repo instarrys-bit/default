@@ -16641,6 +16641,17 @@
       "resolved_incident_ids": [],
       "verification_url": "https://github.com/instarrys-bit/default/actions/runs/52098131856",
       "workflow": "auto_sync"
+    },
+    {
+      "classification": "PIPELINE_FAILURE",
+      "event_id": "auto-sync-failure-52100705048",
+      "incident_id": "ba8ecf4f73394be18fd5-52100705048",
+      "operation": "record",
+      "run_id": "52100705048",
+      "run_url": "https://github.com/instarrys-bit/default/actions/runs/52100705048",
+      "source_sha": "3d06b0a19235e460ae9bd2d31276693dfc16b2ae",
+      "summary": "The deterministic pipeline ended with audit=failure and publish=skipped.",
+      "workflow": "auto_sync"
     }
   ],
   "incidents": [
@@ -69739,6 +69750,43 @@
       "updated_at": "auto-sync-recovery-52093197777",
       "verification_url": "https://github.com/instarrys-bit/default/actions/runs/52093197777",
       "workflow": "auto_sync"
+    },
+    {
+      "body": "The deterministic pipeline ended with audit=failure and publish=skipped.\n\n<!-- shadowrocket-incident-state:v1\n{\"classification\": \"PIPELINE_FAILURE\", \"history\": [\"DETECTED\", \"DIAGNOSING\", \"MANUAL_INTERVENTION\"], \"incident_id\": \"ba8ecf4f73394be18fd5\", \"processed_events\": [\"auto-sync-failure-52100705048\"], \"revision\": 2, \"schema_version\": 1, \"source_sha\": \"3d06b0a19235e460ae9bd2d31276693dfc16b2ae\", \"state\": \"MANUAL_INTERVENTION\", \"verification\": null, \"workflow\": \"auto_sync\"}\n-->\n",
+      "classification": "PIPELINE_FAILURE",
+      "created_at": "auto-sync-failure-52100705048",
+      "diagnosis": null,
+      "events": [
+        "auto-sync-failure-52100705048"
+      ],
+      "identity_key": "ba8ecf4f73394be18fd5",
+      "incident_id": "ba8ecf4f73394be18fd5-52100705048",
+      "incident_state": {
+        "classification": "PIPELINE_FAILURE",
+        "history": [
+          "DETECTED",
+          "DIAGNOSING",
+          "MANUAL_INTERVENTION"
+        ],
+        "incident_id": "ba8ecf4f73394be18fd5",
+        "processed_events": [
+          "auto-sync-failure-52100705048"
+        ],
+        "revision": 2,
+        "schema_version": 1,
+        "source_sha": "3d06b0a19235e460ae9bd2d31276693dfc16b2ae",
+        "state": "MANUAL_INTERVENTION",
+        "verification": null,
+        "workflow": "auto_sync"
+      },
+      "legacy_sources": [],
+      "lifecycle_status": "MANUAL_INTERVENTION",
+      "run_id": "52100705048",
+      "run_url": "https://github.com/instarrys-bit/default/actions/runs/52100705048",
+      "source_sha": "3d06b0a19235e460ae9bd2d31276693dfc16b2ae",
+      "summary": "The deterministic pipeline ended with audit=failure and publish=skipped.",
+      "updated_at": "auto-sync-failure-52100705048",
+      "workflow": "auto_sync"
     }
   ],
   "migration": {
@@ -69747,6 +69795,6 @@
     "records_imported": 85,
     "source": "GitHub Issues"
   },
-  "revision": 1411,
+  "revision": 1412,
   "schema_version": 1
 }
